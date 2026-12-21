@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
+import { CategoriesSection } from "@/features/categories/categories-section";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/server/auth/session";
 
@@ -25,11 +26,14 @@ export default async function SettingsPage() {
   const locale = await getLocale();
   const supabase = await createClient();
 
-  const [settingsRes, categoriesRes, methodsRes] = await Promise.all([
+  const [settingsRes, categoriesRes, methodsRes, usageRes] = await Promise.all([
     supabase.from("app_settings").select("*").maybeSingle(),
-    supabase.from("course_categories").select("id, name_en, name_ar, is_active").order("sort_order"),
+    supabase.from("course_categories").select("id, code, name_en, name_ar, sort_order, is_active").order("sort_order"),
     supabase.from("payment_methods").select("id, name_en, name_ar, is_active").order("sort_order"),
+    supabase.from("category_usage").select("category_id, usage_count"),
   ]);
+  const usage = new Map((usageRes.data ?? []).map((u) => [u.category_id, u.usage_count ?? 0]));
+  const categories = (categoriesRes.data ?? []).map((c) => ({ ...c, usage: usage.get(c.id) ?? 0 }));
   const settings = settingsRes.data;
   const name = (row: { name_en: string; name_ar: string }) => (locale === "ar" ? row.name_ar : row.name_en);
 
@@ -50,10 +54,9 @@ export default async function SettingsPage() {
           )}
         </section>
 
-        {[
-          { id: "categories", title: t("settings.categories"), rows: categoriesRes.data ?? [] },
-          { id: "methods", title: t("settings.paymentMethods"), rows: methodsRes.data ?? [] },
-        ].map((list) => (
+        <CategoriesSection categories={categories} />
+
+        {[{ id: "methods", title: t("settings.paymentMethods"), rows: methodsRes.data ?? [] }].map((list) => (
           <section key={list.id} className="rounded-lg border bg-card p-5" aria-labelledby={`${list.id}-heading`}>
             <h2 id={`${list.id}-heading`} className="text-sm font-semibold">{list.title}</h2>
             <ul className="mt-2 divide-y">
@@ -66,7 +69,7 @@ export default async function SettingsPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-muted-foreground">{t("settings.editingLater")}</p>
+            <p className="mt-3 text-xs text-muted-foreground">{t("settings.methodsLater")}</p>
           </section>
         ))}
       </div>

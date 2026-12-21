@@ -11,7 +11,8 @@ Personalized English Learning Management System for an independent English teach
 |---|---|
 | 0–1 Analysis and architecture | Approved |
 | 2 Foundation | Done: layout, sidebar, Arabic/English, login, database schema with RLS |
-| 3 Core business (students, assessments, plans, enrollments, groups) | Next |
+| 3 Core business | Built (branch `phase-3-core`): students and contacts, assessments with compare, learning plans, categories, enrollments, groups with members and suggestions. CSV import not built yet |
+| 4 Scheduling and Google Calendar | Next |
 
 ## Stack
 

@@ -124,10 +124,434 @@
     "paymentMethods": "Payment methods",
     "active": "Active",
     "inactive": "Inactive",
-    "editingLater": "Adding and editing these lists arrives in Phase 3."
+    "methodsLater": "Editing payment methods arrives with payments in Phase 5."
   },
   "common": {
     "loading": "Loading…",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "notSet": "Not set",
+    "optional": "Optional",
+    "phaseLater": "This tab is built in Phase {phase}."
+  },
+  "actions": {
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "add": "Add",
+    "create": "Create",
+    "archive": "Archive",
+    "restore": "Restore",
+    "delete": "Delete",
+    "back": "Back",
+    "view": "View",
+    "remove": "Remove",
+    "compare": "Compare",
+    "confirm": "Confirm"
+  },
+  "list": {
+    "search": "Search",
+    "all": "All",
+    "clear": "Clear filters",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "showing": "{from}–{to} of {total}",
+    "noResults": "No results match these filters.",
+    "showArchived": "Show archived",
+    "searchStudentName": "Search by student name"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "tooLong": "This is too long.",
+    "invalidEmail": "Enter a valid email address.",
+    "invalidPhone": "Enter a valid phone number.",
+    "invalidDate": "Enter a valid date.",
+    "invalidNumber": "Enter a whole number.",
+    "outOfRange": "This number is out of range.",
+    "invalid": "This value is not valid.",
+    "endBeforeStart": "The end date must be after the start date.",
+    "contactRequired": "Add at least a phone, an email or a social account.",
+    "codeFormat": "Use lowercase English letters, numbers and _ only."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "invalidInput": "Please fix the highlighted fields.",
+    "duplicate": "This already exists.",
+    "inUse": "This is used by other records, so it can't be deleted. Archive it instead.",
+    "overlap": "These dates overlap with an existing record.",
+    "constraint": "This change isn't allowed by the business rules.",
+    "forbidden": "You don't have permission to do this.",
+    "notFound": "This record could not be found.",
+    "notGroupEnrollment": "Only group enrollments can join a group.",
+    "alreadyInGroup": "This enrollment is already in a group for these dates.",
+    "possibleDuplicate": "A student with the same name and phone already exists.",
+    "groupClosed": "This group is closed and can't take new members.",
+    "categoryMismatch": "This enrollment is in a different course category from the group."
+  },
+  "toast": {
+    "saved": "Saved.",
+    "created": "Created.",
+    "archived": "Archived.",
+    "restored": "Restored.",
+    "deleted": "Deleted.",
+    "removed": "Removed."
+  },
+  "enums": {
+    "studentStatus": {
+      "prospect": "Prospect",
+      "assessed": "Assessed",
+      "active": "Active",
+      "inactive": "Inactive",
+      "archived": "Archived"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "relationship": {
+      "father": "Father",
+      "mother": "Mother",
+      "guardian": "Guardian",
+      "sibling": "Sibling",
+      "spouse": "Spouse",
+      "self": "Self",
+      "other": "Other"
+    },
+    "assessmentKind": {
+      "initial": "Initial",
+      "follow_up": "Follow-up"
+    },
+    "planStatus": {
+      "draft": "Draft",
+      "active": "Active",
+      "completed": "Completed",
+      "superseded": "Replaced",
+      "cancelled": "Cancelled"
+    },
+    "deliveryType": {
+      "individual": "Individual",
+      "group": "Group"
+    },
+    "enrollmentStatus": {
+      "pending": "Pending",
+      "active": "Active",
+      "paused": "Paused",
+      "completed": "Completed",
+      "withdrawn": "Withdrawn"
+    },
+    "groupStatus": {
+      "forming": "Forming",
+      "active": "Active",
+      "closed": "Closed"
+    },
+    "cefr": {
+      "A1": "A1 Beginner",
+      "A2": "A2 Elementary",
+      "B1": "B1 Intermediate",
+      "B2": "B2 Upper-Intermediate",
+      "C1": "C1 Advanced",
+      "C2": "C2 Proficient"
+    }
+  },
+  "students": {
+    "new": "New student",
+    "edit": "Edit student",
+    "searchPlaceholder": "Search by name or phone",
+    "empty": "No students yet",
+    "emptyBody": "Register the first student to get started.",
+    "fields": {
+      "fullName": "Full name",
+      "phone": "Phone",
+      "email": "Email",
+      "socialHandle": "Social account",
+      "socialHandleHint": "For example an Instagram or WhatsApp handle.",
+      "dateOfBirth": "Date of birth",
+      "gender": "Gender",
+      "address": "Address",
+      "schoolGrade": "School grade",
+      "schoolGradeHint": "Only for school students (1–12).",
+      "registrationDate": "Registration date",
+      "status": "Status",
+      "notes": "Notes",
+      "guardianName": "Guardian name",
+      "guardianPhone": "Guardian phone",
+      "relationship": "Relationship"
+    },
+    "sections": {
+      "personal": "Personal details",
+      "contact": "Contact",
+      "status": "Registration",
+      "guardian": "Guardian or contact (optional)"
+    },
+    "columns": {
+      "name": "Name",
+      "level": "Level",
+      "contact": "Contact",
+      "enrollment": "Active enrollment",
+      "status": "Status",
+      "registered": "Registered"
+    },
+    "filters": {
+      "status": "Status",
+      "level": "Level",
+      "type": "Type"
+    },
+    "none": "None",
+    "enrollmentCount": "{count, plural, one {# active} other {# active}}",
+    "age": "{age} years",
+    "grade": "Grade {grade}",
+    "archiveTitle": "Archive this student?",
+    "archiveBody": "The student is hidden from lists, but all assessments, enrollments and payments are kept. You can restore them at any time.",
+    "archivedBanner": "This student is archived.",
+    "duplicateWarning": "A student with this name and phone already exists: {name}. Check before saving a duplicate.",
+    "tabs": {
+      "overview": "Overview",
+      "assessments": "Assessments",
+      "plans": "Learning Plans",
+      "enrollments": "Enrollments",
+      "sessions": "Sessions",
+      "progress": "Progress",
+      "payments": "Payments",
+      "notes": "Notes"
+    },
+    "overview": {
+      "currentLevel": "Current level",
+      "lastAssessed": "Last assessed {date}",
+      "notAssessed": "Not assessed yet",
+      "activePlan": "Active learning plan",
+      "noPlan": "No active plan",
+      "activeEnrollments": "Active enrollments",
+      "details": "Details",
+      "goals": "Goals"
+    },
+    "noNotes": "No notes.",
+    "duplicateConfirm": "A student with the same name and phone already exists. Check the list, or save again to create them anyway.",
+    "saveAnyway": "Save anyway",
+    "guardianHint": "For children, add the parent's details. If this phone already belongs to a saved contact, that contact is reused, so siblings share one record."
+  },
+  "contacts": {
+    "title": "Guardians and contacts",
+    "add": "Add contact",
+    "empty": "No contacts linked.",
+    "primary": "Primary",
+    "makePrimary": "Make primary",
+    "unlink": "Unlink",
+    "unlinkTitle": "Unlink this contact?",
+    "unlinkBody": "The contact stays saved and remains linked to any other students.",
+    "fields": {
+      "fullName": "Name",
+      "relationship": "Relationship",
+      "isPrimary": "Primary contact"
+    },
+    "modeNew": "New contact",
+    "modeExisting": "Existing contact",
+    "searchExisting": "Search contacts by name or phone",
+    "sharedWith": "Also linked to: {names}",
+    "pick": "Select",
+    "noMatches": "No matching contacts."
+  },
+  "assessments": {
+    "new": "New assessment",
+    "edit": "Edit assessment",
+    "empty": "No assessments yet",
+    "emptyBody": "Open a student's profile to record their free assessment.",
+    "free": "Assessments are free and never create charges.",
+    "fields": {
+      "assessedOn": "Assessment date",
+      "kind": "Type",
+      "cefrLevel": "Current CEFR level",
+      "cefrLevelHint": "Your decision. The app never calculates or changes it.",
+      "targetLevel": "Target level",
+      "strengths": "Strengths",
+      "weaknesses": "Weaknesses",
+      "improvementAreas": "Areas to improve",
+      "goals": "Student's goals",
+      "recommendations": "Recommendations",
+      "notes": "Notes"
+    },
+    "sections": {
+      "result": "Result",
+      "findings": "Findings",
+      "plan": "Goals and recommendations"
+    },
+    "columns": {
+      "date": "Date",
+      "student": "Student",
+      "level": "Level",
+      "target": "Target",
+      "kind": "Type"
+    },
+    "compareTitle": "Compare assessments",
+    "compareHint": "Pick two assessments of the same student.",
+    "compareSelect": "Select two to compare",
+    "levelChange": "Level change",
+    "levelUp": "Up {n, plural, one {# level} other {# levels}}",
+    "levelDown": "Down {n, plural, one {# level} other {# levels}}",
+    "levelSame": "Same level",
+    "archiveTitle": "Archive this assessment?",
+    "archiveBody": "It is removed from the history and no longer counts as the current level. It can be restored.",
+    "createPlan": "Create learning plan",
+    "filters": {
+      "level": "Level"
+    }
+  },
+  "plans": {
+    "new": "New learning plan",
+    "edit": "Edit learning plan",
+    "empty": "No learning plans yet",
+    "emptyBody": "Create a plan from a student's assessment.",
+    "estimatesNote": "Duration and session counts are estimates only. They never create subscriptions or sessions.",
+    "fields": {
+      "basedOn": "Based on assessment",
+      "currentLevel": "Current level",
+      "targetLevel": "Target level",
+      "objectives": "Learning objectives",
+      "focusSkills": "Skills to focus on",
+      "focusSkillsHint": "Separate with commas.",
+      "weaknesses": "Weaknesses to address",
+      "category": "Recommended course",
+      "estimatedWeeks": "Estimated duration (weeks)",
+      "estimatedSessions": "Estimated sessions",
+      "sessionsPerWeek": "Sessions per week",
+      "status": "Status",
+      "notes": "Notes"
+    },
+    "sections": {
+      "levels": "Levels",
+      "goals": "Goals",
+      "estimate": "Estimate"
+    },
+    "columns": {
+      "student": "Student",
+      "levels": "Levels",
+      "category": "Course",
+      "estimate": "Estimate",
+      "status": "Status",
+      "created": "Created"
+    },
+    "weeks": "{n, plural, one {# week} other {# weeks}}",
+    "sessions": "{n, plural, one {# session} other {# sessions}}",
+    "linkedEnrollments": "Linked enrollments",
+    "noLinkedEnrollments": "Not linked to an enrollment yet.",
+    "filters": {
+      "status": "Status"
+    },
+    "noAssessment": "Without assessment"
+  },
+  "enrollments": {
+    "new": "New enrollment",
+    "edit": "Edit enrollment",
+    "empty": "No enrollments yet",
+    "emptyBody": "Enroll a student from their profile.",
+    "fields": {
+      "category": "Course category",
+      "deliveryType": "Teaching type",
+      "deliveryTypeLocked": "The teaching type can't change once saved. Create a new enrollment instead.",
+      "plan": "Learning plan",
+      "group": "Group",
+      "groupHint": "Optional. You can add the student to a group later.",
+      "enrolledOn": "Enrollment date",
+      "startsOn": "Course start date",
+      "endsOn": "End date",
+      "status": "Status",
+      "duration": "Default session length (minutes)",
+      "notes": "Notes"
+    },
+    "noPlan": "No plan",
+    "noGroup": "No group yet",
+    "columns": {
+      "student": "Student",
+      "category": "Course",
+      "type": "Type",
+      "group": "Group",
+      "start": "Start",
+      "status": "Status"
+    },
+    "pricingLater": "Subscription and pricing are set up in Phase 5.",
+    "filters": {
+      "status": "Status",
+      "type": "Type",
+      "category": "Course"
+    },
+    "archiveTitle": "Archive this enrollment?",
+    "archiveBody": "It is hidden from lists. Its group history, sessions and payments are kept."
+  },
+  "groups": {
+    "title": "Groups",
+    "new": "New group",
+    "edit": "Edit group",
+    "empty": "No groups yet",
+    "emptyBody": "Create a group, then add compatible students.",
+    "fields": {
+      "code": "Group ID",
+      "codeHint": "A short unique ID, for example GRP-2027-01.",
+      "name": "Group name",
+      "category": "Course category",
+      "cefrLevel": "CEFR level",
+      "objectives": "Learning objectives",
+      "status": "Status",
+      "createdOn": "Created on",
+      "notes": "Notes",
+      "joinedOn": "Join date",
+      "leftOn": "Leave date",
+      "leaveReason": "Reason"
+    },
+    "columns": {
+      "group": "Group",
+      "category": "Course",
+      "level": "Level",
+      "members": "Members",
+      "status": "Status"
+    },
+    "members": "Members",
+    "membersEmpty": "No members yet.",
+    "pastMembers": "Past members",
+    "joined": "Joined {date}",
+    "left": "Left {date}",
+    "addMember": "Add member",
+    "endMembership": "End membership",
+    "endTitle": "End this membership?",
+    "endBody": "The student leaves the group from the date you choose. Past attendance and payments are kept.",
+    "suggestions": "Suggested students",
+    "suggestionsHint": "Group enrollments in the same course that are not in a group. Suggestions only: you decide who joins.",
+    "noSuggestions": "No compatible group enrollments right now. Create a group enrollment from a student's profile first.",
+    "match": {
+      "same": "Same level",
+      "adjacent": "Adjacent level",
+      "far": "Different level",
+      "unknown": "Not assessed"
+    },
+    "addToGroup": "Add to group",
+    "categoryMismatch": "Different course category from this group.",
+    "scheduleLater": "The group's weekly schedule is set up in Phase 4.",
+    "searchPlaceholder": "Search by group name or ID"
+  },
+  "courses": {
+    "tabs": {
+      "enrollments": "Enrollments",
+      "groups": "Groups"
+    }
+  },
+  "categories": {
+    "title": "Course categories",
+    "add": "Add category",
+    "edit": "Edit category",
+    "fields": {
+      "nameEn": "Name in English",
+      "nameAr": "Name in Arabic",
+      "code": "Code",
+      "codeHint": "Internal ID, for example business_english. Can't change later.",
+      "sortOrder": "Order",
+      "isActive": "Active"
+    },
+    "used": "Used {n, plural, one {once} other {# times}}",
+    "unused": "Not used yet",
+    "deleteTitle": "Delete this category?",
+    "deleteBody": "It isn't used anywhere, so it will be removed permanently.",
+    "archiveTitle": "Deactivate this category?",
+    "archiveBody": "It is used by existing records, so it can't be deleted. Deactivating hides it from new forms and keeps history intact.",
+    "deactivate": "Deactivate",
+    "activate": "Activate"
   }
 }
