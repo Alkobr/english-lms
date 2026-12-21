@@ -150,6 +150,25 @@ html[lang="ar"] {
       transition-duration: 0.01ms !important;
     }
   }
+  /*
+   * Mixed Arabic and English text.
+   * - Text fields use dir="auto", so typed English keeps its own word order and punctuation.
+   * - Every field still lines up with the page: right edge in Arabic (caret and placeholder
+   *   too), left edge in English, whatever language is typed in it.
+   * - Anything else marked dir="auto" (names, notes) keeps the page alignment instead of
+   *   jumping to the left when its text happens to be English.
+   */
+  [dir="rtl"] input:not([type="checkbox"]):not([type="radio"]),
+  [dir="rtl"] textarea {
+    text-align: right;
+  }
+  [dir="ltr"] input:not([type="checkbox"]):not([type="radio"]),
+  [dir="ltr"] textarea {
+    text-align: left;
+  }
+  [dir="auto"]:not(input):not(textarea) {
+    text-align: match-parent;
+  }
   /* Numbers keep their shape and align in tables. */
   .tabular-nums {
     font-variant-numeric: tabular-nums;
