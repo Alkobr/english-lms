@@ -1,0 +1,16 @@
+# Supabase CLI configuration (local development).
+# The hosted project is "MohammedProject" (ref vqaapecrmxpjoqvkpslj).
+project_id = "english-lms"
+
+[api]
+schemas = ["public"]
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/confirm"]
+# Public sign-up is disabled: staff accounts are created by invitation only.
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+enable_confirmations = true

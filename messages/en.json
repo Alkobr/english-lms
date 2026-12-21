@@ -1,0 +1,133 @@
+{
+  "app": {
+    "name": "English LMS",
+    "tagline": "Teaching management"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "dashboard": "Dashboard",
+    "students": "Students",
+    "assessments": "Assessments",
+    "learningPlans": "Learning Plans",
+    "courses": "Courses & Groups",
+    "sessions": "Sessions & Calendar",
+    "subscriptions": "Subscriptions",
+    "payments": "Payments",
+    "reports": "Reports",
+    "settings": "Settings",
+    "teaching": "Teaching",
+    "finance": "Finance",
+    "system": "System",
+    "toggleSidebar": "Toggle sidebar"
+  },
+  "header": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home"
+  },
+  "user": {
+    "menu": "Account menu",
+    "signOut": "Sign out",
+    "language": "Language"
+  },
+  "language": {
+    "ar": "العربية",
+    "en": "English",
+    "switchTo": "Switch language"
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signInSubtitle": "Use the email and password for your account.",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "forgotPassword": "Forgot password?",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter your email and we will send you a link to set a new password.",
+    "sendLink": "Send reset link",
+    "sending": "Sending…",
+    "linkSent": "If an account exists for that email, a reset link is on its way.",
+    "backToSignIn": "Back to sign in",
+    "setPasswordTitle": "Set your password",
+    "setPasswordSubtitle": "Choose a password with at least 10 characters.",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "savePassword": "Save password",
+    "saving": "Saving…",
+    "confirming": "Confirming your link…",
+    "noAccessTitle": "No access",
+    "noAccessBody": "You are signed in as {email}, but this account has not been given access to the application.",
+    "errors": {
+      "invalidInput": "Please check the fields and try again.",
+      "invalidCredentials": "The email or password is incorrect.",
+      "passwordTooShort": "The password must be at least 10 characters.",
+      "passwordMismatch": "The passwords do not match.",
+      "linkExpired": "This link is invalid or has expired. Request a new one.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "pages": {
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Today's schedule, students, payments and reminders."
+    },
+    "students": {
+      "title": "Students",
+      "description": "Student profiles, guardians and contacts."
+    },
+    "assessments": {
+      "title": "Assessments",
+      "description": "Free placement assessments and CEFR level history."
+    },
+    "learningPlans": {
+      "title": "Learning Plans",
+      "description": "Goals, focus skills and estimated duration for each student."
+    },
+    "courses": {
+      "title": "Courses & Groups",
+      "description": "Enrollments, groups and group members."
+    },
+    "sessions": {
+      "title": "Sessions & Calendar",
+      "description": "Weekly schedules, one-off sessions, attendance and Google Calendar."
+    },
+    "subscriptions": {
+      "title": "Subscriptions",
+      "description": "Monthly price agreements and billing periods."
+    },
+    "payments": {
+      "title": "Payments",
+      "description": "Payment history, balances and student statements."
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Business reports with date filters and exports."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Preferences, categories, payment methods and integrations."
+    }
+  },
+  "empty": {
+    "comingIn": "This section is built in Phase {phase}.",
+    "dashboardWelcome": "Welcome, {name}",
+    "dashboardBody": "The dashboard will show live figures once students, sessions and payments are added. It never shows sample numbers."
+  },
+  "settings": {
+    "general": "General",
+    "timeZone": "Time zone",
+    "currency": "Currency",
+    "sessionLength": "Default session length",
+    "minutes": "{count} minutes",
+    "graceDays": "Days before a month is overdue",
+    "categories": "Course categories",
+    "paymentMethods": "Payment methods",
+    "active": "Active",
+    "inactive": "Inactive",
+    "editingLater": "Adding and editing these lists arrives in Phase 3."
+  },
+  "common": {
+    "loading": "Loading…",
+    "skipToContent": "Skip to content"
+  }
+}

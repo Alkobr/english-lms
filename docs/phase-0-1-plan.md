@@ -34,7 +34,10 @@ These answers replace the matching defaults and questions below.
 | D14 | Supabase | Existing project "MohammedProject" (eu-west-1, Postgres 17, empty) |
 | D15 | Conflict rules | Delegated to Claude; final set in 1.8 |
 
-Still open: login method, which Google calendar (main or dedicated), who owns the Google Cloud project, repository creation (needs Osama, see thread).
+| D16 | Login | Supabase Auth email + password, sign-up disabled, Mohammed invited by email |
+| D17 | Calendar | Dedicated "Classes" Google calendar created by the app |
+
+Still open: Mohammed's login email; who owns the Google Cloud project (recommended: Mohammed); free production host.
 
 ---
 
@@ -158,7 +161,7 @@ Grouped by area, highest impact first. Each has my recommended default so work c
 english-lms/
 ├─ src/
 │  ├─ app/                              # Next.js App Router (routing + composition only)
-│  │  ├─ [locale]/                      # "ar" | "en", sets dir="rtl" | "ltr"
+│  │  ├─ (language from cookie; see docs/decisions/0001)
 │  │  │  ├─ (auth)/login/
 │  │  │  └─ (app)/                      # protected layout: sidebar, header, breadcrumbs
 │  │  │     ├─ dashboard/
