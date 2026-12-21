@@ -126,6 +126,13 @@ export type Database = {
             foreignKeyName: "assessments_student_id_fkey"
             columns: ["student_id"]
             isOneToOne: false
+            referencedRelation: "student_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assessments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
             referencedRelation: "students"
             referencedColumns: ["id"]
           },
@@ -295,7 +302,21 @@ export type Database = {
             foreignKeyName: "billing_periods_enrollment_id_fkey"
             columns: ["enrollment_id"]
             isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
             referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
             referencedColumns: ["id"]
           },
           {
@@ -680,6 +701,13 @@ export type Database = {
             foreignKeyName: "enrollments_category_id_fkey"
             columns: ["category_id"]
             isOneToOne: false
+            referencedRelation: "category_usage"
+            referencedColumns: ["category_id"]
+          },
+          {
+            foreignKeyName: "enrollments_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
             referencedRelation: "course_categories"
             referencedColumns: ["id"]
           },
@@ -695,6 +723,13 @@ export type Database = {
             columns: ["learning_plan_id"]
             isOneToOne: false
             referencedRelation: "learning_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
             referencedColumns: ["id"]
           },
           {
@@ -812,7 +847,28 @@ export type Database = {
             foreignKeyName: "group_memberships_enrollment_id_fkey"
             columns: ["enrollment_id"]
             isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_memberships_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
             referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_memberships_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["group_id"]
+          },
+          {
+            foreignKeyName: "group_memberships_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "group_list"
             referencedColumns: ["id"]
           },
           {
@@ -876,6 +932,13 @@ export type Database = {
             foreignKeyName: "groups_category_id_fkey"
             columns: ["category_id"]
             isOneToOne: false
+            referencedRelation: "category_usage"
+            referencedColumns: ["category_id"]
+          },
+          {
+            foreignKeyName: "groups_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
             referencedRelation: "course_categories"
             referencedColumns: ["id"]
           },
@@ -935,6 +998,13 @@ export type Database = {
             columns: ["created_by"]
             isOneToOne: false
             referencedRelation: "staff_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "homework_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
             referencedColumns: ["id"]
           },
           {
@@ -1048,7 +1118,21 @@ export type Database = {
             foreignKeyName: "learning_plans_recommended_category_id_fkey"
             columns: ["recommended_category_id"]
             isOneToOne: false
+            referencedRelation: "category_usage"
+            referencedColumns: ["category_id"]
+          },
+          {
+            foreignKeyName: "learning_plans_recommended_category_id_fkey"
+            columns: ["recommended_category_id"]
+            isOneToOne: false
             referencedRelation: "course_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_plans_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
             referencedColumns: ["id"]
           },
           {
@@ -1179,6 +1263,13 @@ export type Database = {
             foreignKeyName: "payments_enrollment_id_fkey"
             columns: ["enrollment_id"]
             isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
             referencedRelation: "enrollments"
             referencedColumns: ["id"]
           },
@@ -1187,6 +1278,13 @@ export type Database = {
             columns: ["payment_method_id"]
             isOneToOne: false
             referencedRelation: "payment_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
             referencedColumns: ["id"]
           },
           {
@@ -1267,7 +1365,28 @@ export type Database = {
             foreignKeyName: "recurring_schedules_enrollment_id_fkey"
             columns: ["enrollment_id"]
             isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recurring_schedules_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
             referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recurring_schedules_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["group_id"]
+          },
+          {
+            foreignKeyName: "recurring_schedules_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "group_list"
             referencedColumns: ["id"]
           },
           {
@@ -1309,6 +1428,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "session_participants_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "session_participants_enrollment_id_fkey"
             columns: ["enrollment_id"]
@@ -1475,7 +1601,28 @@ export type Database = {
             foreignKeyName: "sessions_enrollment_id_fkey"
             columns: ["enrollment_id"]
             isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sessions_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
             referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sessions_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["group_id"]
+          },
+          {
+            foreignKeyName: "sessions_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "group_list"
             referencedColumns: ["id"]
           },
           {
@@ -1490,6 +1637,13 @@ export type Database = {
             columns: ["recurring_schedule_id"]
             isOneToOne: false
             referencedRelation: "recurring_schedules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sessions_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
             referencedColumns: ["id"]
           },
           {
@@ -1574,6 +1728,13 @@ export type Database = {
             columns: ["contact_id"]
             isOneToOne: false
             referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_contacts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
             referencedColumns: ["id"]
           },
           {
@@ -1719,6 +1880,13 @@ export type Database = {
             foreignKeyName: "subscriptions_enrollment_id_fkey"
             columns: ["enrollment_id"]
             isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscriptions_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
             referencedRelation: "enrollments"
             referencedColumns: ["id"]
           },
@@ -1747,7 +1915,21 @@ export type Database = {
             foreignKeyName: "billing_periods_enrollment_id_fkey"
             columns: ["enrollment_id"]
             isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
             referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
             referencedColumns: ["id"]
           },
           {
@@ -1766,6 +1948,22 @@ export type Database = {
           },
         ]
       }
+      category_usage: {
+        Row: {
+          category_id: string | null
+          usage_count: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          category_id?: string | null
+          usage_count?: never
+        }
+        Update: {
+          category_id?: string | null
+          usage_count?: never
+        }
+        Relationships: []
+      }
       enrollment_balances: {
         Row: {
           enrollment_id: string | null
@@ -1781,6 +1979,13 @@ export type Database = {
             foreignKeyName: "billing_periods_enrollment_id_fkey"
             columns: ["enrollment_id"]
             isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
             referencedRelation: "enrollments"
             referencedColumns: ["id"]
           },
@@ -1788,7 +1993,115 @@ export type Database = {
             foreignKeyName: "billing_periods_student_id_fkey"
             columns: ["student_id"]
             isOneToOne: false
+            referencedRelation: "student_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
             referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      enrollment_list: {
+        Row: {
+          archived_at: string | null
+          category_code: string | null
+          category_id: string | null
+          category_name_ar: string | null
+          category_name_en: string | null
+          created_at: string | null
+          default_duration_minutes: number | null
+          delivery_type: Database["public"]["Enums"]["delivery_type"] | null
+          ends_on: string | null
+          enrolled_on: string | null
+          group_code: string | null
+          group_id: string | null
+          group_name: string | null
+          id: string | null
+          learning_plan_id: string | null
+          membership_id: string | null
+          notes: string | null
+          starts_on: string | null
+          status: Database["public"]["Enums"]["enrollment_status"] | null
+          student_archived_at: string | null
+          student_id: string | null
+          student_level: Database["public"]["Enums"]["cefr_level"] | null
+          student_name: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "enrollments_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "category_usage"
+            referencedColumns: ["category_id"]
+          },
+          {
+            foreignKeyName: "enrollments_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "course_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollments_learning_plan_id_fkey"
+            columns: ["learning_plan_id"]
+            isOneToOne: false
+            referencedRelation: "learning_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_list: {
+        Row: {
+          archived_at: string | null
+          category_code: string | null
+          category_id: string | null
+          category_name_ar: string | null
+          category_name_en: string | null
+          cefr_level: Database["public"]["Enums"]["cefr_level"] | null
+          code: string | null
+          created_at: string | null
+          created_on: string | null
+          current_members: number | null
+          id: string | null
+          name: string | null
+          notes: string | null
+          objectives: string | null
+          status: Database["public"]["Enums"]["group_status"] | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "groups_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "category_usage"
+            referencedColumns: ["category_id"]
+          },
+          {
+            foreignKeyName: "groups_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "course_categories"
             referencedColumns: ["id"]
           },
         ]
@@ -1803,6 +2116,13 @@ export type Database = {
         }
         ComputedFields: never
         Relationships: [
+          {
+            foreignKeyName: "billing_periods_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "billing_periods_student_id_fkey"
             columns: ["student_id"]
@@ -1825,10 +2145,40 @@ export type Database = {
             foreignKeyName: "assessments_student_id_fkey"
             columns: ["student_id"]
             isOneToOne: false
+            referencedRelation: "student_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assessments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
             referencedRelation: "students"
             referencedColumns: ["id"]
           },
         ]
+      }
+      student_list: {
+        Row: {
+          active_category_ids: string[] | null
+          active_enrollments: number | null
+          archived_at: string | null
+          created_at: string | null
+          current_level: Database["public"]["Enums"]["cefr_level"] | null
+          email: string | null
+          full_name: string | null
+          has_group: boolean | null
+          has_individual: boolean | null
+          id: string | null
+          phone: string | null
+          primary_contact_name: string | null
+          primary_contact_phone: string | null
+          registration_date: string | null
+          school_grade: number | null
+          social_handle: string | null
+          status: Database["public"]["Enums"]["student_status"] | null
+        }
+        ComputedFields: never
+        Relationships: []
       }
     }
     Functions: {
@@ -1837,6 +2187,22 @@ export type Database = {
         Returns: undefined
       }
       business_today: { Args: Record<PropertyKey, never>; Returns: string }
+      create_enrollment: {
+        Args: {
+          p_category_id: string
+          p_default_duration_minutes: number
+          p_delivery_type: Database["public"]["Enums"]["delivery_type"]
+          p_ends_on: string
+          p_enrolled_on: string
+          p_group_id: string
+          p_learning_plan_id: string
+          p_notes: string
+          p_starts_on: string
+          p_status: Database["public"]["Enums"]["enrollment_status"]
+          p_student_id: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_locale: "ar" | "en"
