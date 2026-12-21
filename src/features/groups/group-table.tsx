@@ -15,7 +15,7 @@ export async function GroupTable({ rows }: { rows: Row[] }) {
     <div className="overflow-hidden rounded-lg border bg-card">
       <Table>
         <TableHeader>
-          <TableRow className="hover:bg-transparent">
+          <TableRow>
             <TableHead>{t("groups.columns.group")}</TableHead>
             <TableHead className="hidden sm:table-cell">{t("groups.columns.category")}</TableHead>
             <TableHead>{t("groups.columns.level")}</TableHead>

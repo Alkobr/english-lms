@@ -71,7 +71,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
       </div>
       {g.objectives && (
         <section className="rounded-lg border bg-card p-5">
-          <h2 className="text-sm font-semibold">{t("groups.fields.objectives")}</h2>
+          <h2 className="panel-title text-[15px] leading-[22px] font-semibold">{t("groups.fields.objectives")}</h2>
           <p className="mt-2 text-sm whitespace-pre-line" dir="auto">{g.objectives}</p>
         </section>
       )}
@@ -81,7 +81,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
       </p>
 
       <section className="space-y-3">
-        <h2 className="text-xl leading-tight font-semibold">{t("groups.members")}</h2>
+        <h2 className="text-[22px] leading-7 font-semibold">{t("groups.members")}</h2>
         {current.length === 0 ? (
           <EmptyState title={t("groups.membersEmpty")} />
         ) : (
@@ -110,7 +110,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
       {g.status !== "closed" && (
         <section className="space-y-3">
           <div>
-            <h2 className="text-xl leading-tight font-semibold">{t("groups.suggestions")}</h2>
+            <h2 className="text-[22px] leading-7 font-semibold">{t("groups.suggestions")}</h2>
             <p className="text-sm text-muted-foreground">{t("groups.suggestionsHint")}</p>
           </div>
           {suggestions.length === 0 ? (
@@ -137,7 +137,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
 
       {past.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl leading-tight font-semibold">{t("groups.pastMembers")}</h2>
+          <h2 className="text-[22px] leading-7 font-semibold">{t("groups.pastMembers")}</h2>
           <ul className="divide-y rounded-lg border bg-card">
             {past.map((m) => (
               <li key={m.id} className="flex flex-wrap items-center gap-3 p-3 text-sm text-muted-foreground">

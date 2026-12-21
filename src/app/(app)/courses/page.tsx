@@ -39,7 +39,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title={t("pages.courses.title")}
         description={t("pages.courses.description")}
@@ -79,6 +79,7 @@ async function EnrollmentsTab({ sp, page, categoryFilter }: { sp: Sp; page: numb
   return (
     <>
       <ListToolbar
+        resultCount={total}
         searchLabel={t("list.searchStudentName")}
         filters={[
           { param: "status", label: t("enrollments.filters.status"), options: enumOptions(t, "enrollmentStatus", ENROLLMENT_STATUSES) },
@@ -110,6 +111,7 @@ async function GroupsTab({ sp, page, categoryFilter }: { sp: Sp; page: number; c
   return (
     <>
       <ListToolbar
+        resultCount={total}
         searchLabel={t("groups.searchPlaceholder")}
         filters={[{ param: "status", label: t("groups.columns.status"), options: enumOptions(t, "groupStatus", GROUP_STATUSES) }, categoryFilter]}
       />

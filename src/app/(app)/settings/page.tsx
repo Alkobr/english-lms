@@ -43,7 +43,7 @@ export default async function SettingsPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-lg border bg-card p-5" aria-labelledby="general-heading">
-          <h2 id="general-heading" className="text-sm font-semibold">{t("settings.general")}</h2>
+          <h2 id="general-heading" className="panel-title text-[15px] leading-[22px] font-semibold">{t("settings.general")}</h2>
           {settings && (
             <dl className="mt-2 divide-y">
               <Row label={t("settings.timeZone")} value={<span dir="ltr">{settings.time_zone}</span>} />
@@ -58,7 +58,7 @@ export default async function SettingsPage() {
 
         {[{ id: "methods", title: t("settings.paymentMethods"), rows: methodsRes.data ?? [] }].map((list) => (
           <section key={list.id} className="rounded-lg border bg-card p-5" aria-labelledby={`${list.id}-heading`}>
-            <h2 id={`${list.id}-heading`} className="text-sm font-semibold">{list.title}</h2>
+            <h2 id={`${list.id}-heading`} className="panel-title text-[15px] leading-[22px] font-semibold">{list.title}</h2>
             <ul className="mt-2 divide-y">
               {list.rows.map((row) => (
                 <li key={row.id} className="flex items-center justify-between py-2.5 text-sm">

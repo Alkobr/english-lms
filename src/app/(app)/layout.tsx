@@ -18,10 +18,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       >
         {t("skipToContent")}
       </a>
-      <AppSidebar />
+      <AppSidebar account={{ name: staff.fullName, email: staff.email, role: staff.role }} />
       <SidebarInset>
-        <AppHeader name={staff.fullName} email={staff.email} />
-        <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <AppHeader />
+        <main id="main" className="w-full max-w-[1440px] flex-1 px-4 pt-6 pb-16 sm:px-6 lg:px-8 lg:pt-8">
           {children}
         </main>
       </SidebarInset>

@@ -28,7 +28,7 @@ export function CategoriesSection({ categories }: { categories: CategoryRow[] })
   return (
     <section className="rounded-lg border bg-card p-5" aria-labelledby="categories-heading">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="categories-heading" className="text-sm font-semibold">{t("categories.title")}</h2>
+        <h2 id="categories-heading" className="panel-title text-[15px] leading-[22px] font-semibold">{t("categories.title")}</h2>
         <CategoryDialog
           trigger={
             <Button size="sm">

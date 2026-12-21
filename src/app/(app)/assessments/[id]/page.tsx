@@ -95,7 +95,7 @@ export default async function AssessmentPage({ params }: { params: Promise<{ id:
       <div className="grid gap-4 sm:grid-cols-2">
         {sections.map(([label, value]) => (
           <section key={label} className="rounded-lg border bg-card p-5">
-            <h2 className="text-sm font-semibold">{label}</h2>
+            <h2 className="panel-title text-[15px] leading-[22px] font-semibold">{label}</h2>
             <p className="mt-2 text-sm whitespace-pre-line text-foreground/90" dir="auto">
               {value || <span className="text-muted-foreground">—</span>}
             </p>

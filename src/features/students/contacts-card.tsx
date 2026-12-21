@@ -46,7 +46,7 @@ export function ContactsCard({ studentId, links }: { studentId: string; links: C
   return (
     <section className="rounded-lg border bg-card p-5" aria-labelledby="contacts-heading">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="contacts-heading" className="text-sm font-semibold">{t("contacts.title")}</h2>
+        <h2 id="contacts-heading" className="panel-title text-[15px] leading-[22px] font-semibold">{t("contacts.title")}</h2>
         <AddContactDialog studentId={studentId} hasPrimary={links.some((l) => l.is_primary)} />
       </div>
       {links.length === 0 ? (
