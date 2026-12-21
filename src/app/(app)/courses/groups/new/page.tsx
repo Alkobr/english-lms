@@ -9,7 +9,7 @@ export default async function NewGroupPage() {
   const t = await getTranslations("groups");
   const categoryOptions = await groupCategoryOptions();
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader title={t("new")} />
       <GroupForm
         group={{ id: null, code: "", name: "", category_id: null, cefr_level: null, objectives: null, status: "forming", created_on: null, notes: null }}

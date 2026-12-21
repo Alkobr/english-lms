@@ -18,7 +18,7 @@ export async function EnrollmentTable({ rows, showStudent = true }: { rows: Row[
     <div className="overflow-hidden rounded-lg border bg-card">
       <Table>
         <TableHeader>
-          <TableRow className="bg-muted/40 hover:bg-muted/40">
+          <TableRow className="hover:bg-transparent">
             {showStudent && <TableHead>{t("enrollments.columns.student")}</TableHead>}
             <TableHead>{t("enrollments.columns.category")}</TableHead>
             <TableHead>{t("enrollments.columns.type")}</TableHead>

@@ -44,8 +44,8 @@ export function GroupForm({ group, categoryOptions }: { group: GroupValues; cate
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
-      <FormSection title={group.id ? t("groups.edit") : t("groups.new")}>
+    <form onSubmit={onSubmit} noValidate className="space-y-6">
+      <FormSection title={t("common.details")}>
         <TextField register={form.register} name="code" label={t("groups.fields.code")} description={t("groups.fields.codeHint")} required dir="ltr" error={errorOf("code")} />
         <TextField register={form.register} name="name" label={t("groups.fields.name")} required error={errorOf("name")} />
         <SelectField control={form.control} name="category_id" label={t("groups.fields.category")} required options={categoryOptions} error={errorOf("category_id")} />

@@ -23,7 +23,7 @@ export default async function EditStudentPage({ params }: { params: Promise<{ id
     : "inactive";
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader title={t("edit")} description={student.full_name} />
       <StudentForm student={{ ...student, status }} />
     </div>

@@ -54,7 +54,7 @@ export function TextField<T extends FieldValues>({
     <Field className={className} data-invalid={Boolean(error) || undefined}>
       <FieldLabel htmlFor={id}>
         {label}
-        {required && <span aria-hidden className="text-danger">*</span>}
+        {required && <span aria-hidden className="text-marker">*</span>}
       </FieldLabel>
       <Input
         id={id}
@@ -90,7 +90,7 @@ export function TextareaField<T extends FieldValues>({
     <Field className={className} data-invalid={Boolean(error) || undefined}>
       <FieldLabel htmlFor={id}>
         {label}
-        {required && <span aria-hidden className="text-danger">*</span>}
+        {required && <span aria-hidden className="text-marker">*</span>}
       </FieldLabel>
       <Textarea
         id={id}
@@ -134,7 +134,7 @@ export function SelectField<T extends FieldValues>({
     <Field className={className} data-invalid={Boolean(error) || undefined}>
       <FieldLabel htmlFor={id}>
         {label}
-        {required && <span aria-hidden className="text-danger">*</span>}
+        {required && <span aria-hidden className="text-marker">*</span>}
       </FieldLabel>
       <Controller
         control={control}
@@ -170,12 +170,15 @@ export function SelectField<T extends FieldValues>({
   );
 }
 
-/** Groups fields under a heading inside a form card. */
-export function FormSection({ title, children }: { title: string; children: React.ReactNode }) {
+/** A form section: the heading sits beside its fields on wide screens and above them on phones. */
+export function FormSection({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-4 rounded-lg border bg-card p-5">
-      <h2 className="text-sm font-semibold">{title}</h2>
-      <div className="grid gap-4 sm:grid-cols-2">{children}</div>
+    <section className="grid gap-4 border-t pt-6 first:border-t-0 first:pt-0 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:gap-8">
+      <div className="space-y-1">
+        <h2 className="text-base font-semibold">{title}</h2>
+        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+      </div>
+      <div className="grid gap-x-4 gap-y-5 rounded-lg border bg-card p-5 shadow-[0_1px_0_oklch(0_0_0/0.03)] sm:grid-cols-2">{children}</div>
     </section>
   );
 }

@@ -87,7 +87,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
           <div className="overflow-hidden rounded-lg border bg-card">
             <Table>
               <TableHeader>
-                <TableRow className="bg-muted/40 hover:bg-muted/40">
+                <TableRow className="hover:bg-transparent">
                   <TableHead>
                     <SortHeader label={t("students.columns.name")} column="name" sort={sort} dir={dir} basePath="/students" params={filters} />
                   </TableHead>

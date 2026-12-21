@@ -35,7 +35,7 @@ export default async function NewPlanPage({ params, searchParams }: { params: Pr
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader title={t("new")} description={student.full_name} />
       <PlanForm
         studentId={id}

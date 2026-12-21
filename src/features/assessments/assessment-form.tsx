@@ -63,7 +63,7 @@ export function AssessmentForm({
   const levelOptions = CEFR_LEVELS.map((l) => ({ value: l, label: t(`enums.cefr.${l}`) }));
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form onSubmit={onSubmit} noValidate className="space-y-6">
       <p className="text-sm text-muted-foreground">{t("assessments.free")}</p>
       <FormSection title={t("assessments.sections.result")}>
         <TextField register={form.register} name="assessed_on" type="date" label={t("assessments.fields.assessedOn")} required error={errorOf("assessed_on")} />

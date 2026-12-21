@@ -68,7 +68,7 @@ function CreateStudentForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form onSubmit={onSubmit} noValidate className="space-y-6">
       <StudentFields form={form} errorOf={errorOf} />
       <FormSection title={t("students.sections.guardian")}>
         <p className="text-sm text-muted-foreground sm:col-span-2">{t("students.guardianHint")}</p>
@@ -116,7 +116,7 @@ function EditStudentForm({ student }: { student: StudentFormValues }) {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form onSubmit={onSubmit} noValidate className="space-y-6">
       <StudentFields form={form} errorOf={errorOf} />
       <FormActions pending={pending} submitLabel={t("actions.save")} cancelHref={`/students/${student.id}`} />
     </form>

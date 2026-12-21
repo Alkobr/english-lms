@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Readex_Pro } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Toaster } from "@/components/ui/sonner";
 import { directionOf, isLocale, defaultLocale } from "@/i18n/config";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
+// Display face for titles: one family designed for Arabic and Latin together.
+const readex = Readex_Pro({ subsets: ["arabic", "latin"], weight: ["500", "600"], variable: "--font-readex", display: "swap" });
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-plex-arabic",
   display: "swap",
 });
@@ -27,7 +29,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = isLocale(raw) ? raw : defaultLocale;
 
   return (
-    <html lang={locale} dir={directionOf(locale)} className={`${inter.variable} ${plexArabic.variable}`}>
+    <html lang={locale} dir={directionOf(locale)} className={`${plex.variable} ${plexArabic.variable} ${readex.variable}`}>
       <body className="min-h-svh">
         <NextIntlClientProvider>
           {children}

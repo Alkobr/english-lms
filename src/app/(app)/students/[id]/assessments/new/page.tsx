@@ -13,7 +13,7 @@ export default async function NewAssessmentPage({ params }: { params: Promise<{ 
   if (!student) notFound();
   const t = await getTranslations("assessments");
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader title={t("new")} description={student.full_name} />
       <AssessmentForm studentId={id} isFirst={previous.length === 0} />
     </div>

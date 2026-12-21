@@ -64,7 +64,9 @@
       "passwordMismatch": "The passwords do not match.",
       "linkExpired": "This link is invalid or has expired. Request a new one.",
       "generic": "Something went wrong. Please try again."
-    }
+    },
+    "panelTitle": "From the first assessment to C2.",
+    "panelBody": "Students, learning plans, groups, sessions and payments for one teacher, in one place."
   },
   "pages": {
     "dashboard": {
@@ -131,7 +133,8 @@
     "skipToContent": "Skip to content",
     "notSet": "Not set",
     "optional": "Optional",
-    "phaseLater": "This tab is built in Phase {phase}."
+    "phaseLater": "This tab is built in Phase {phase}.",
+    "details": "Details"
   },
   "actions": {
     "save": "Save",

@@ -18,7 +18,7 @@ export default async function NewEnrollmentPage({ params, searchParams }: { para
   // Link the plan Mohammed came from, otherwise the student's active plan (he can change it).
   const plan = opts.plans.find((p) => p.id === str(sp.plan)) ?? opts.plans.find((p) => p.status === "active");
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader title={t("new")} description={student.full_name} />
       <EnrollmentForm
         studentId={id}

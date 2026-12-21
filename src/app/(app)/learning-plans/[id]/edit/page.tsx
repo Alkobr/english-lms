@@ -14,7 +14,7 @@ export default async function EditPlanPage({ params }: { params: Promise<{ id: s
   const t = await getTranslations("plans");
   const opts = await planFormOptions(p.student_id, p.recommended_category_id);
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader title={t("edit")} description={p.students?.full_name ?? undefined} />
       <PlanForm
         studentId={p.student_id}

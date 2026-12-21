@@ -17,7 +17,7 @@ export default async function EditEnrollmentPage({ params }: { params: Promise<{
   const t = await getTranslations();
   const opts = await enrollmentFormOptions(e.student_id, e.category_id);
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader
         title={t("enrollments.edit")}
         description={e.student_name ?? undefined}

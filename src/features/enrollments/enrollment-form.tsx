@@ -71,8 +71,8 @@ export function EnrollmentForm({
   const groupsForCategory = groupOptions.filter((g) => g.category_id === categoryId);
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
-      <FormSection title={isEdit ? t("enrollments.edit") : t("enrollments.new")}>
+    <form onSubmit={onSubmit} noValidate className="space-y-6">
+      <FormSection title={t("common.details")}>
         <SelectField
           control={form.control}
           name="category_id"

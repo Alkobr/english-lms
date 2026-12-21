@@ -8,9 +8,9 @@ export function AuthCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border bg-card p-6 shadow-sm">
-      <div className="mb-5 space-y-1">
-        <h1 className="text-lg font-semibold">{title}</h1>
+    <div>
+      <div className="mb-7 space-y-2">
+        <h1 className="text-[28px] leading-tight font-semibold">{title}</h1>
         {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
       </div>
       {children}
