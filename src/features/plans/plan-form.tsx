@@ -64,7 +64,7 @@ export function PlanForm({
   const levels = CEFR_LEVELS.map((l) => ({ value: l, label: t(`enums.cefr.${l}`) }));
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form onSubmit={onSubmit} noValidate className="space-y-6">
       <FormSection title={t("plans.sections.levels")}>
         <SelectField
           control={form.control}

@@ -13,7 +13,7 @@ export default async function NewStudentPage() {
   await requireStaff();
   const t = await getTranslations("students");
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader title={t("new")} />
       <StudentForm />
     </div>

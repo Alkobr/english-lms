@@ -1,27 +1,33 @@
 import { getTranslations } from "next-intl/server";
-import { GraduationCap } from "lucide-react";
+import { BrandMark } from "@/components/layout/brand-mark";
+import { CefrLadder } from "@/components/layout/cefr-ladder";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { HashForwarder } from "@/features/auth/hash-forwarder";
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
-  const t = await getTranslations("app");
+  const t = await getTranslations();
   return (
-    <div className="flex min-h-svh flex-col bg-muted/40">
+    <div className="grid min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <HashForwarder />
-      <div className="flex justify-end p-4">
-        <LanguageSwitcher variant="outline" />
-      </div>
-      <main className="flex flex-1 items-center justify-center px-4 pb-16">
-        <div className="w-full max-w-sm space-y-6">
-          <div className="flex items-center justify-center gap-2">
-            <span className="flex size-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <GraduationCap className="size-5" aria-hidden />
-            </span>
-            <span className="text-base font-semibold">{t("name")}</span>
-          </div>
-          {children}
+      <div className="flex min-h-svh flex-col bg-background">
+        <div className="flex items-center justify-between p-5 sm:p-8">
+          <span className="flex items-center gap-2.5">
+            <BrandMark onLight />
+            <span className="font-display text-xl font-semibold">{t("app.name")}</span>
+          </span>
+          <LanguageSwitcher variant="outline" />
         </div>
-      </main>
+        <main className="flex flex-1 items-center px-5 pb-16 sm:px-8">
+          <div className="mx-auto w-full max-w-sm">{children}</div>
+        </main>
+      </div>
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-12 text-white lg:flex">
+        <div className="max-w-md space-y-3">
+          <p className="font-display text-5xl leading-none font-semibold">{t("auth.panelTitle")}</p>
+          <p className="text-base text-white/70">{t("auth.panelBody")}</p>
+        </div>
+        <CefrLadder />
+      </aside>
     </div>
   );
 }

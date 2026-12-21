@@ -13,7 +13,7 @@ export default async function EditAssessmentPage({ params }: { params: Promise<{
   const t = await getTranslations("assessments");
   const { students, ...assessment } = a;
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader title={t("edit")} description={students?.full_name ?? undefined} />
       <AssessmentForm studentId={a.student_id} assessment={assessment} />
     </div>

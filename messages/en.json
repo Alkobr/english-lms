@@ -64,7 +64,9 @@
       "passwordMismatch": "The passwords do not match.",
       "linkExpired": "This link is invalid or has expired. Request a new one.",
       "generic": "Something went wrong. Please try again."
-    }
+    },
+    "panelTitle": "From the first assessment to C2.",
+    "panelBody": "Students, learning plans, groups, sessions and payments for one teacher, in one place."
   },
   "pages": {
     "dashboard": {
@@ -131,7 +133,10 @@
     "skipToContent": "Skip to content",
     "notSet": "Not set",
     "optional": "Optional",
-    "phaseLater": "This tab is built in Phase {phase}."
+    "phaseLater": "This tab is built in Phase {phase}.",
+    "details": "Details",
+    "pickDate": "Pick a date",
+    "clearDate": "Clear date"
   },
   "actions": {
     "save": "Save",
@@ -553,5 +558,54 @@
     "archiveBody": "It is used by existing records, so it can't be deleted. Deactivating hides it from new forms and keeps history intact.",
     "deactivate": "Deactivate",
     "activate": "Activate"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "figures": {
+      "activeStudents": "Active students",
+      "prospects": "New prospects",
+      "activeEnrollments": "Active enrollments",
+      "formingGroups": "Groups forming"
+    },
+    "attention": {
+      "title": "Needs your attention",
+      "prospects": "waiting for an assessment",
+      "prospectsHint": "New students you haven't assessed yet. Oldest first.",
+      "assessed": "assessed but not enrolled",
+      "assessedHint": "They have a level. Enroll them in a course when they are ready.",
+      "waitingForGroup": "waiting for a group",
+      "waitingForGroupHint": "Group enrollments with no group yet. Open a group to see suggestions.",
+      "pendingEnrollments": "enrollments not started",
+      "pendingEnrollmentsHint": "Still marked Pending. Set them to Active when classes begin.",
+      "formingGroups": "groups still forming",
+      "formingGroupsHint": "Add members, then set the group to Active."
+    },
+    "actions": {
+      "assess": "Assess",
+      "enroll": "Enroll",
+      "pickGroup": "Pick a group",
+      "review": "Review",
+      "addMembers": "Add members"
+    },
+    "viewAll": "View all",
+    "registered": "Registered {date}",
+    "members": "{n, plural, one {# member} other {# members}}",
+    "allClear": "Nothing waiting",
+    "allClearBody": "Every student is assessed, enrolled and placed. New students will show up here.",
+    "recent": "Recently added",
+    "noStudents": "No students yet.",
+    "comingTitle": "Coming next",
+    "comingBody": "Today's sessions arrive with scheduling (Phase 4), and payments due with billing (Phase 5)."
+  },
+  "search": {
+    "open": "Search",
+    "placeholder": "Search students, groups, pages…",
+    "empty": "No matches.",
+    "pages": "Pages",
+    "button": "Search"
   }
 }

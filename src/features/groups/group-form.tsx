@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { FormActions } from "@/components/forms/form-actions";
-import { FormSection, SelectField, TextareaField, TextField, type Option } from "@/components/forms/fields";
+import { FormSection, SelectField, TextareaField, TextField, type Option, DateField } from "@/components/forms/fields";
 import { useActionForm } from "@/components/forms/use-action-form";
 import { businessToday } from "@/lib/dates";
 import { CEFR_LEVELS, GROUP_STATUSES, type CefrLevel } from "@/lib/enums";
@@ -44,8 +44,8 @@ export function GroupForm({ group, categoryOptions }: { group: GroupValues; cate
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
-      <FormSection title={group.id ? t("groups.edit") : t("groups.new")}>
+    <form onSubmit={onSubmit} noValidate className="space-y-6">
+      <FormSection title={t("common.details")}>
         <TextField register={form.register} name="code" label={t("groups.fields.code")} description={t("groups.fields.codeHint")} required dir="ltr" error={errorOf("code")} />
         <TextField register={form.register} name="name" label={t("groups.fields.name")} required error={errorOf("name")} />
         <SelectField control={form.control} name="category_id" label={t("groups.fields.category")} required options={categoryOptions} error={errorOf("category_id")} />
@@ -58,7 +58,7 @@ export function GroupForm({ group, categoryOptions }: { group: GroupValues; cate
           emptyLabel={t("common.notSet")}
         />
         <SelectField control={form.control} name="status" label={t("groups.fields.status")} required options={enumOptions(t, "groupStatus", GROUP_STATUSES)} />
-        <TextField register={form.register} name="created_on" type="date" required label={t("groups.fields.createdOn")} error={errorOf("created_on")} />
+        <DateField control={form.control} name="created_on" required label={t("groups.fields.createdOn")} error={errorOf("created_on")} />
         <TextareaField register={form.register} name="objectives" label={t("groups.fields.objectives")} className="sm:col-span-2" error={errorOf("objectives")} />
         <TextareaField register={form.register} name="notes" label={t("groups.fields.notes")} className="sm:col-span-2" error={errorOf("notes")} />
       </FormSection>

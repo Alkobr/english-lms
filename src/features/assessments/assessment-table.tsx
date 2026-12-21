@@ -22,7 +22,7 @@ export async function AssessmentTable({ rows, showStudent = true }: { rows: Row[
     <div className="overflow-hidden rounded-lg border bg-card">
       <Table>
         <TableHeader>
-          <TableRow className="bg-muted/40 hover:bg-muted/40">
+          <TableRow className="hover:bg-transparent">
             <TableHead>{t("assessments.columns.date")}</TableHead>
             {showStudent && <TableHead>{t("assessments.columns.student")}</TableHead>}
             <TableHead>{t("assessments.columns.level")}</TableHead>

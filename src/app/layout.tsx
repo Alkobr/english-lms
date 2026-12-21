@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
+import { Markazi_Text, Public_Sans, Vazirmatn } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Toaster } from "@/components/ui/sonner";
 import { directionOf, isLocale, defaultLocale } from "@/i18n/config";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plex-arabic",
-  display: "swap",
-});
+// Body: Vazirmatn for Arabic, Public Sans for Latin. Titles: Markazi Text (Arabic and Latin in one family).
+const vazir = Vazirmatn({ subsets: ["arabic", "latin"], weight: ["400", "500", "600"], variable: "--font-body-ar", display: "swap" });
+const publicSans = Public_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body-en", display: "swap" });
+const markazi = Markazi_Text({ subsets: ["arabic", "latin"], weight: ["500", "600"], variable: "--font-title", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("app");
@@ -27,7 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = isLocale(raw) ? raw : defaultLocale;
 
   return (
-    <html lang={locale} dir={directionOf(locale)} className={`${inter.variable} ${plexArabic.variable}`}>
+    <html lang={locale} dir={directionOf(locale)} className={`${vazir.variable} ${publicSans.variable} ${markazi.variable}`}>
       <body className="min-h-svh">
         <NextIntlClientProvider>
           {children}

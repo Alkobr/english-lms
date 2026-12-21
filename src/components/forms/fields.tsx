@@ -1,5 +1,16 @@
 "use client";
 
+import { useState } from "react";
+import { useLocale } from "next-intl";
+import { CalendarDays, X } from "lucide-react";
+import { format } from "date-fns";
+import { ar as arLocale, enGB } from "date-fns/locale";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import type { Locale } from "@/i18n/config";
+import { formatDate } from "@/lib/dates";
+
 import { Controller, type Control, type FieldPath, type FieldValues, type UseFormRegister } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
@@ -54,7 +65,7 @@ export function TextField<T extends FieldValues>({
     <Field className={className} data-invalid={Boolean(error) || undefined}>
       <FieldLabel htmlFor={id}>
         {label}
-        {required && <span aria-hidden className="text-danger">*</span>}
+        {required && <span aria-hidden className="text-marker">*</span>}
       </FieldLabel>
       <Input
         id={id}
@@ -90,7 +101,7 @@ export function TextareaField<T extends FieldValues>({
     <Field className={className} data-invalid={Boolean(error) || undefined}>
       <FieldLabel htmlFor={id}>
         {label}
-        {required && <span aria-hidden className="text-danger">*</span>}
+        {required && <span aria-hidden className="text-marker">*</span>}
       </FieldLabel>
       <Textarea
         id={id}
@@ -134,7 +145,7 @@ export function SelectField<T extends FieldValues>({
     <Field className={className} data-invalid={Boolean(error) || undefined}>
       <FieldLabel htmlFor={id}>
         {label}
-        {required && <span aria-hidden className="text-danger">*</span>}
+        {required && <span aria-hidden className="text-marker">*</span>}
       </FieldLabel>
       <Controller
         control={control}
@@ -170,12 +181,108 @@ export function SelectField<T extends FieldValues>({
   );
 }
 
-/** Groups fields under a heading inside a form card. */
-export function FormSection({ title, children }: { title: string; children: React.ReactNode }) {
+/** A form section: the heading sits beside its fields on wide screens and above them on phones. */
+export function FormSection({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-4 rounded-lg border bg-card p-5">
-      <h2 className="text-sm font-semibold">{title}</h2>
-      <div className="grid gap-4 sm:grid-cols-2">{children}</div>
+    <section className="grid gap-4 border-t pt-6 first:border-t-0 first:pt-0 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:gap-8">
+      <div className="space-y-1">
+        <h2 className="text-xl leading-tight font-semibold">{title}</h2>
+        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+      </div>
+      <div className="grid gap-x-4 gap-y-5 rounded-lg border bg-card p-5 shadow-[0_1px_0_oklch(0_0_0/0.03)] sm:grid-cols-2">{children}</div>
     </section>
+  );
+}
+
+function toDate(iso: string): Date {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+function toIso(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/**
+ * Date field with a calendar that speaks the user's language and direction (Western digits).
+ * Stores "YYYY-MM-DD". Replaces the browser date input, whose format follows the OS, not the app.
+ */
+export function DateField<T extends FieldValues>({
+  name,
+  label,
+  description,
+  error,
+  required,
+  className,
+  control,
+  yearRange,
+}: BaseProps<T> & {
+  control: Control<T>;
+  /** Show month and year dropdowns over this range (for birth dates). */
+  yearRange?: [number, number];
+}) {
+  const id = `f-${name}`;
+  const locale = useLocale();
+  const tc = useTranslations("common");
+  const [open, setOpen] = useState(false);
+  return (
+    <Field className={className} data-invalid={Boolean(error) || undefined}>
+      <FieldLabel htmlFor={id}>
+        {label}
+        {required && <span aria-hidden className="text-marker">*</span>}
+      </FieldLabel>
+      <Controller
+        control={control}
+        name={name}
+        render={({ field }) => {
+          const value = typeof field.value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(field.value) ? field.value : null;
+          return (
+            <Popover open={open} onOpenChange={setOpen}>
+              <div className="flex w-full items-center gap-1 sm:w-56">
+                <PopoverTrigger asChild>
+                  <Button
+                    id={id}
+                    type="button"
+                    variant="outline"
+                    className={cn("h-9 flex-1 justify-start gap-2 px-3 font-normal tabular-nums", !value && "text-muted-foreground")}
+                    aria-invalid={Boolean(error) || undefined}
+                    aria-describedby={error ? `${id}-error` : undefined}
+                    onBlur={field.onBlur}
+                  >
+                    <CalendarDays aria-hidden className="text-muted-foreground" />
+                    {value ? formatDate(value, locale as Locale, "long") : tc("pickDate")}
+                  </Button>
+                </PopoverTrigger>
+                {value && !required && (
+                  <Button type="button" variant="ghost" size="icon" className="size-9" aria-label={tc("clearDate")} onClick={() => field.onChange("")}>
+                    <X aria-hidden />
+                  </Button>
+                )}
+              </div>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  dir={locale === "ar" ? "rtl" : "ltr"}
+                  locale={locale === "ar" ? arLocale : enGB}
+                  numerals="latn"
+                  formatters={locale === "ar" ? { formatWeekdayName: (d) => format(d, "EEEEE", { locale: arLocale }) } : undefined}
+                  selected={value ? toDate(value) : undefined}
+                  defaultMonth={value ? toDate(value) : yearRange ? new Date(yearRange[1] - 10, 0, 1) : undefined}
+                  captionLayout={yearRange ? "dropdown" : "label"}
+                  startMonth={yearRange ? new Date(yearRange[0], 0) : undefined}
+                  endMonth={yearRange ? new Date(yearRange[1], 11) : undefined}
+                  onSelect={(d) => {
+                    if (d) field.onChange(toIso(d));
+                    setOpen(false);
+                  }}
+                  autoFocus
+                />
+              </PopoverContent>
+            </Popover>
+          );
+        }}
+      />
+      {description && <FieldDescription>{description}</FieldDescription>}
+      <FieldMessage id={`${id}-error`} messageKey={error} />
+    </Field>
   );
 }

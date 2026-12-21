@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { GraduationCap } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -16,6 +15,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
+import { BrandMark } from "./brand-mark";
 import { navGroups } from "./nav-items";
 
 export function AppSidebar() {
@@ -31,12 +31,10 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/dashboard">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                  <GraduationCap className="size-4" aria-hidden />
-                </span>
+                <BrandMark />
                 <span className="flex min-w-0 flex-col leading-tight">
-                  <span className="truncate text-sm font-semibold">{tApp("name")}</span>
-                  <span className="truncate text-xs text-muted-foreground">{tApp("tagline")}</span>
+                  <span className="truncate font-display text-lg leading-none font-semibold text-white">{tApp("name")}</span>
+                  <span className="truncate text-xs text-sidebar-foreground/70">{tApp("tagline")}</span>
                 </span>
               </Link>
             </SidebarMenuButton>
