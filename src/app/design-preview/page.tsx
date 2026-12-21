@@ -14,6 +14,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EnrollmentTable } from "@/features/enrollments/enrollment-table";
 import { GroupForm } from "@/features/groups/group-form";
+import { AttentionGroup } from "@/features/dashboard/attention-list";
 import { CEFR_LEVELS } from "@/lib/enums";
 
 /**
@@ -51,6 +52,40 @@ export default async function DesignPreview() {
         <AppHeader name="Sample Teacher" email="teacher@example.com" />
         <main className="mx-auto w-full max-w-7xl flex-1 space-y-10 px-4 py-6 sm:px-6 lg:px-8">
           <p className="text-xs text-muted-foreground">Design preview · sample data · development only</p>
+          <section className="space-y-6">
+            <PageHeader title={t("dashboard.greeting.evening", { name: "Sample" })} description="Monday 21 December 2026" />
+            <dl className="grid grid-cols-2 overflow-hidden rounded-lg border bg-card lg:grid-cols-4">
+              {[["dashboard.figures.activeStudents", 18], ["dashboard.figures.prospects", 4], ["dashboard.figures.activeEnrollments", 22], ["dashboard.figures.formingGroups", 1]].map(([k, v], i) => (
+                <div key={k} className={`p-5 ${i % 2 === 1 ? "border-s" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-s" : ""}`}>
+                  <dt className="text-sm text-muted-foreground">{t(k as string)}</dt>
+                  <dd className="mt-2 font-display text-4xl leading-none font-semibold tabular-nums">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="divide-y rounded-lg border bg-card p-5">
+              <AttentionGroup
+                title={t("dashboard.attention.prospects")}
+                hint={t("dashboard.attention.prospectsHint")}
+                total={4}
+                viewAllHref="#"
+                viewAllLabel={t("dashboard.viewAll")}
+                rtl
+                rows={[
+                  { key: "a", href: "#", name: "Rami Saca", meta: "Registered 14 Dec 2026", actionHref: "#", actionLabel: t("dashboard.actions.assess") },
+                  { key: "b", href: "#", name: "سلمى ناصر", meta: "Registered 18 Dec 2026", actionHref: "#", actionLabel: t("dashboard.actions.assess") },
+                ]}
+              />
+              <AttentionGroup
+                title={t("dashboard.attention.waitingForGroup")}
+                hint={t("dashboard.attention.waitingForGroupHint")}
+                total={1}
+                viewAllHref="#"
+                viewAllLabel={t("dashboard.viewAll")}
+                rtl
+                rows={[{ key: "c", href: "#", name: "Lina Haddad", level: "B1", meta: "Conversation", actionHref: "#", actionLabel: t("dashboard.actions.pickGroup") }]}
+              />
+            </div>
+          </section>
           <section className="space-y-5">
             <PageHeader
               title={t("pages.students.title")}

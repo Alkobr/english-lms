@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { QuickSearch } from "@/features/search/quick-search";
 import { LanguageSwitcher } from "./language-switcher";
 import { findNavItem } from "./nav-items";
 import { UserMenu } from "./user-menu";
@@ -46,7 +47,8 @@ export function AppHeader({ name, email }: { name: string; email: string }) {
           )}
         </BreadcrumbList>
       </Breadcrumb>
-      <div className="ms-auto flex items-center gap-1">
+      <div className="ms-auto flex items-center gap-2">
+        <QuickSearch />
         <LanguageSwitcher />
         <UserMenu name={name} email={email} />
       </div>

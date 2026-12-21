@@ -29,3 +29,9 @@ export function ageFrom(dateOfBirth: string | null | undefined, today = business
   if (tm < bm || (tm === bm && td < bd)) age -= 1;
   return age >= 0 ? age : null;
 }
+
+/** Part of the day in the business time zone, for greetings. */
+export function partOfDay(now: Date = new Date()): "morning" | "afternoon" | "evening" {
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: BUSINESS_TIME_ZONE, hour: "2-digit", hour12: false }).format(now));
+  return hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening";
+}
