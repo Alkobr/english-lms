@@ -175,7 +175,7 @@ export function FormSection({ title, description, children }: { title: string; d
   return (
     <section className="grid gap-4 border-t pt-6 first:border-t-0 first:pt-0 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:gap-8">
       <div className="space-y-1">
-        <h2 className="text-base font-semibold">{title}</h2>
+        <h2 className="text-xl leading-tight font-semibold">{title}</h2>
         {description && <p className="text-sm text-muted-foreground">{description}</p>}
       </div>
       <div className="grid gap-x-4 gap-y-5 rounded-lg border bg-card p-5 shadow-[0_1px_0_oklch(0_0_0/0.03)] sm:grid-cols-2">{children}</div>

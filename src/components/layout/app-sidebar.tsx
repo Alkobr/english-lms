@@ -33,7 +33,7 @@ export function AppSidebar() {
               <Link href="/dashboard">
                 <BrandMark />
                 <span className="flex min-w-0 flex-col leading-tight">
-                  <span className="truncate font-display text-sm font-semibold text-white">{tApp("name")}</span>
+                  <span className="truncate font-display text-lg leading-none font-semibold text-white">{tApp("name")}</span>
                   <span className="truncate text-xs text-sidebar-foreground/70">{tApp("tagline")}</span>
                 </span>
               </Link>

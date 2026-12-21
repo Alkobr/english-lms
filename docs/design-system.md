@@ -35,10 +35,12 @@ Neutrals are tinted (warm paper, violet ink). Never pure grey, black or white te
 
 | Role | Face | Size |
 |---|---|---|
-| Page title | Readex Pro 600 (Arabic and Latin in one family) | 28px desktop, 24px phone |
-| Section heading | Readex Pro 600 | 16px |
-| Body, tables, forms (Arabic) | IBM Plex Sans Arabic 400/500 | 14px tables, 16px inputs |
-| Body (Latin) | IBM Plex Sans 400/500 | same |
+| Page title | Markazi Text 600 (Arabic and Latin in one family, naskh-inspired) | 36px desktop, 30px phone |
+| Section heading | Markazi Text 600 | 20px |
+| Body, tables, forms (Arabic) | Vazirmatn 400/500 | 14px tables, 16px inputs |
+| Body (Latin) | Public Sans 400/500 | same |
+
+Markazi has a small x-height, so it is only used at 20px and above. Small card labels stay in the body face.
 
 Three weights at most per screen. No letter spacing on Arabic. Numbers use tabular figures.
 

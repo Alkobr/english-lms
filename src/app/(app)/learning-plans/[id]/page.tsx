@@ -112,7 +112,7 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
       </div>
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-semibold">{t("plans.linkedEnrollments")}</h2>
+          <h2 className="text-xl leading-tight font-semibold">{t("plans.linkedEnrollments")}</h2>
           <Button size="sm" variant="outline" asChild>
             <Link href={`/students/${p.student_id}/enrollments/new?plan=${p.id}`}>
               <Plus aria-hidden />

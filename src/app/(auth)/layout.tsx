@@ -13,7 +13,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <div className="flex items-center justify-between p-5 sm:p-8">
           <span className="flex items-center gap-2.5">
             <BrandMark onLight />
-            <span className="font-display text-base font-semibold">{t("app.name")}</span>
+            <span className="font-display text-xl font-semibold">{t("app.name")}</span>
           </span>
           <LanguageSwitcher variant="outline" />
         </div>
@@ -23,7 +23,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
       </div>
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-12 text-white lg:flex">
         <div className="max-w-md space-y-3">
-          <p className="font-display text-3xl leading-tight font-semibold">{t("auth.panelTitle")}</p>
+          <p className="font-display text-5xl leading-none font-semibold">{t("auth.panelTitle")}</p>
           <p className="text-base text-white/70">{t("auth.panelBody")}</p>
         </div>
         <CefrLadder />

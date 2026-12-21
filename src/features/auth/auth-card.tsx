@@ -10,7 +10,7 @@ export function AuthCard({
   return (
     <div>
       <div className="mb-7 space-y-2">
-        <h1 className="text-[28px] leading-tight font-semibold">{title}</h1>
+        <h1 className="text-[38px] leading-none font-semibold">{title}</h1>
         {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
       </div>
       {children}

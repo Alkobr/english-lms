@@ -65,8 +65,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-plex), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-readex), var(--font-plex), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body-en), var(--font-body-ar), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-title), Georgia, "Times New Roman", serif;
   --color-marker: var(--marker);
   --color-cefr-a1: var(--cefr-a1);
   --color-cefr-a2: var(--cefr-a2);
@@ -116,7 +116,7 @@
 
 /* Arabic text reads best in the Arabic face first. */
 html[lang="ar"] {
-  --font-sans: var(--font-plex-arabic), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body-ar), var(--font-body-en), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -127,9 +127,9 @@ html[lang="ar"] {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
   }
+  /* Small card labels (h2.text-sm) stay in the body face; Markazi needs size to read well. */
   h1,
-  h2,
-  h3,
+  h2:not(.text-sm),
   .font-display {
     font-family: var(--font-display);
     letter-spacing: 0;

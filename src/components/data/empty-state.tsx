@@ -12,7 +12,7 @@ export function EmptyState({
 }) {
   return (
     <div className="rounded-lg border border-dashed border-input bg-card/60 px-5 py-8 sm:px-8">
-      <p className="font-display text-base font-medium text-foreground">{title}</p>
+      <p className="font-display text-xl font-semibold text-foreground">{title}</p>
       {description && <p className="mt-1 max-w-prose text-sm text-muted-foreground">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
