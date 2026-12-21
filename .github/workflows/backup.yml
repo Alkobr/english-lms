@@ -1,0 +1,45 @@
+name: Weekly database backup
+
+# The Supabase free plan has no automatic backups (decision D5), so this job
+# dumps the database every week and keeps it as a private workflow artifact.
+# Requires the repository secret SUPABASE_DB_URL (Project Settings > Database >
+# Connection string, "Session pooler"). The job is skipped until it is set.
+
+on:
+  schedule:
+    - cron: "0 1 * * 6" # Saturdays 01:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secret
+        id: check
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: echo "configured=$([ -n "$DB_URL" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Install PostgreSQL client
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+      - name: Dump database
+        if: steps.check.outputs.configured == 'true'
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir -p backup
+          /usr/lib/postgresql/17/bin/pg_dump "$DB_URL" --schema=public --schema=auth \
+            --no-owner --no-privileges --format=custom --file "backup/db-$(date -u +%F).dump"
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.configured == 'true'
+        with:
+          name: db-backup
+          path: backup/
+          retention-days: 90
