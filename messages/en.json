@@ -134,7 +134,9 @@
     "notSet": "Not set",
     "optional": "Optional",
     "phaseLater": "This tab is built in Phase {phase}.",
-    "details": "Details"
+    "details": "Details",
+    "pickDate": "Pick a date",
+    "clearDate": "Clear date"
   },
   "actions": {
     "save": "Save",

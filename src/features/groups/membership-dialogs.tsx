@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { TextareaField, TextField } from "@/components/forms/fields";
+import { DateField, TextareaField } from "@/components/forms/fields";
 import { useActionForm } from "@/components/forms/use-action-form";
 import { businessToday } from "@/lib/dates";
 import { addMember, endMembership } from "./actions";
@@ -47,7 +47,7 @@ export function AddMemberDialog({
             <DialogTitle>{t("groups.addMember")}</DialogTitle>
             <DialogDescription dir="auto">{studentName}</DialogDescription>
           </DialogHeader>
-          <TextField register={form.register} name="joined_on" type="date" required label={t("groups.fields.joinedOn")} error={errorOf("joined_on")} />
+          <DateField control={form.control} name="joined_on" required label={t("groups.fields.joinedOn")} error={errorOf("joined_on")} />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>{t("actions.cancel")}</Button>
             <Button type="submit" disabled={pending}>{pending ? t("actions.saving") : t("actions.confirm")}</Button>
@@ -85,7 +85,7 @@ export function EndMembershipDialog({ membershipId, studentName }: { membershipI
               <span className="font-medium text-foreground" dir="auto">{studentName}</span>. {t("groups.endBody")}
             </DialogDescription>
           </DialogHeader>
-          <TextField register={form.register} name="left_on" type="date" required label={t("groups.fields.leftOn")} error={errorOf("left_on")} />
+          <DateField control={form.control} name="left_on" required label={t("groups.fields.leftOn")} error={errorOf("left_on")} />
           <TextareaField register={form.register} name="leave_reason" label={t("groups.fields.leaveReason")} error={errorOf("leave_reason")} />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>{t("actions.cancel")}</Button>

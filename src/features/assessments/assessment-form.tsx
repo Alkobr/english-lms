@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { FormActions } from "@/components/forms/form-actions";
-import { FormSection, SelectField, TextareaField, TextField } from "@/components/forms/fields";
+import { DateField, FormSection, SelectField, TextareaField } from "@/components/forms/fields";
 import { useActionForm } from "@/components/forms/use-action-form";
 import { ASSESSMENT_KINDS, CEFR_LEVELS, type CefrLevel } from "@/lib/enums";
 import { enumOptions } from "@/lib/i18n-options";
@@ -66,7 +66,7 @@ export function AssessmentForm({
     <form onSubmit={onSubmit} noValidate className="space-y-6">
       <p className="text-sm text-muted-foreground">{t("assessments.free")}</p>
       <FormSection title={t("assessments.sections.result")}>
-        <TextField register={form.register} name="assessed_on" type="date" label={t("assessments.fields.assessedOn")} required error={errorOf("assessed_on")} />
+        <DateField control={form.control} name="assessed_on" label={t("assessments.fields.assessedOn")} required error={errorOf("assessed_on")} />
         <SelectField control={form.control} name="kind" label={t("assessments.fields.kind")} required options={enumOptions(t, "assessmentKind", ASSESSMENT_KINDS)} error={errorOf("kind")} />
         <SelectField
           control={form.control}

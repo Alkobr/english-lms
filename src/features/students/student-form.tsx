@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { TriangleAlert } from "lucide-react";
 import { FormActions } from "@/components/forms/form-actions";
-import { FormSection, SelectField, TextareaField, TextField } from "@/components/forms/fields";
+import { FormSection, SelectField, TextareaField, TextField, DateField } from "@/components/forms/fields";
 import { useActionForm } from "@/components/forms/use-action-form";
 import { GENDERS, RELATIONSHIPS } from "@/lib/enums";
 import { enumOptions } from "@/lib/i18n-options";
@@ -130,7 +130,7 @@ function StudentFields({ form, errorOf }: { form: any; errorOf: (n: string) => s
     <>
       <FormSection title={t("students.sections.personal")}>
         <TextField register={form.register} name="full_name" label={t("students.fields.fullName")} required error={errorOf("full_name")} className="sm:col-span-2" />
-        <TextField register={form.register} name="date_of_birth" type="date" label={t("students.fields.dateOfBirth")} error={errorOf("date_of_birth")} />
+        <DateField control={form.control} name="date_of_birth" yearRange={[1940, new Date().getFullYear()]} label={t("students.fields.dateOfBirth")} error={errorOf("date_of_birth")} />
         <SelectField
           control={form.control}
           name="gender"
@@ -163,7 +163,7 @@ function StudentFields({ form, errorOf }: { form: any; errorOf: (n: string) => s
         />
       </FormSection>
       <FormSection title={t("students.sections.status")}>
-        <TextField register={form.register} name="registration_date" type="date" label={t("students.fields.registrationDate")} required error={errorOf("registration_date")} />
+        <DateField control={form.control} name="registration_date" label={t("students.fields.registrationDate")} required error={errorOf("registration_date")} />
         <SelectField
           control={form.control}
           name="status"

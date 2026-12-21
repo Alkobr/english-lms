@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { FormActions } from "@/components/forms/form-actions";
-import { FormSection, SelectField, TextareaField, TextField, type Option } from "@/components/forms/fields";
+import { FormSection, SelectField, TextareaField, TextField, type Option, DateField } from "@/components/forms/fields";
 import { useActionForm } from "@/components/forms/use-action-form";
 import { businessToday } from "@/lib/dates";
 import { DELIVERY_TYPES, ENROLLMENT_STATUSES } from "@/lib/enums";
@@ -120,7 +120,7 @@ export function EnrollmentForm({
           className="sm:col-span-2"
           error={errorOf("learning_plan_id")}
         />
-        <TextField register={form.register} name="enrolled_on" type="date" required label={t("enrollments.fields.enrolledOn")} error={errorOf("enrolled_on")} />
+        <DateField control={form.control} name="enrolled_on" required label={t("enrollments.fields.enrolledOn")} error={errorOf("enrolled_on")} />
         <SelectField
           control={form.control}
           name="status"
@@ -128,8 +128,8 @@ export function EnrollmentForm({
           required
           options={enumOptions(t, "enrollmentStatus", ENROLLMENT_STATUSES)}
         />
-        <TextField register={form.register} name="starts_on" type="date" label={t("enrollments.fields.startsOn")} error={errorOf("starts_on")} />
-        <TextField register={form.register} name="ends_on" type="date" label={t("enrollments.fields.endsOn")} error={errorOf("ends_on")} />
+        <DateField control={form.control} name="starts_on" label={t("enrollments.fields.startsOn")} error={errorOf("starts_on")} />
+        <DateField control={form.control} name="ends_on" label={t("enrollments.fields.endsOn")} error={errorOf("ends_on")} />
         <TextField
           register={form.register}
           name="default_duration_minutes"

@@ -134,7 +134,9 @@
     "notSet": "غير محدد",
     "optional": "اختياري",
     "phaseLater": "يُبنى هذا التبويب في المرحلة {phase}.",
-    "details": "التفاصيل"
+    "details": "التفاصيل",
+    "pickDate": "اختر تاريخًا",
+    "clearDate": "مسح التاريخ"
   },
   "actions": {
     "save": "حفظ",
