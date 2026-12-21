@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Plus } from "lucide-react";
-import { LevelBadge, StatusBadge, statusTone } from "@/components/data/status-badge";
+import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
+import { EmptyState } from "@/components/data/empty-state";
+import { LevelDistribution } from "@/components/data/level-distribution";
+import { StatCard, StatGrid } from "@/components/data/stat-card";
+import { LevelBadge, StatusBadge } from "@/components/data/status-badge";
+import { Panel, PanelHeader, Section } from "@/components/layout/panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { AttentionGroup, type AttentionRow } from "@/features/dashboard/attention-list";
 import { directionOf, type Locale } from "@/i18n/config";
-import { businessToday, formatDate, partOfDay } from "@/lib/dates";
+import { businessToday, formatDate, formatSessionTime, partOfDay } from "@/lib/dates";
+import { formatMinor } from "@/lib/money";
 import { localizedName } from "@/lib/i18n-options";
 import { requireStaff } from "@/server/auth/session";
-import { dashboardData } from "@/server/queries/dashboard";
+import { dashboardData, type ActivityItem } from "@/server/queries/dashboard";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pages.dashboard");
@@ -27,12 +32,7 @@ export default async function DashboardPage() {
   const cat = (r: { category_name_en: string | null; category_name_ar: string | null }) =>
     localizedName({ name_en: r.category_name_en, name_ar: r.category_name_ar }, locale);
 
-  const figures = [
-    { label: t("dashboard.figures.activeStudents"), value: d.counts.activeStudents, href: "/students?status=active" },
-    { label: t("dashboard.figures.prospects"), value: d.counts.prospects, href: "/students?status=prospect" },
-    { label: t("dashboard.figures.activeEnrollments"), value: d.counts.activeEnrollments, href: "/courses?status=active" },
-    { label: t("dashboard.figures.formingGroups"), value: d.counts.formingGroups, href: "/courses?tab=groups&status=forming" },
-  ];
+  const c = d.counts;
 
   const a = d.attention;
   const groups: { key: string; title: string; hint: string; total: number; rows: AttentionRow[]; viewAllHref: string }[] = [
@@ -116,11 +116,31 @@ export default async function DashboardPage() {
     },
   ].filter((g) => g.total > 0);
 
+  const Arrow = rtl ? ArrowLeft : ArrowRight;
+  const more = (href: string, label: string) => (
+    <Link href={href} className="inline-flex items-center gap-1 rounded-md text-[13px] font-medium text-primary hover:underline">
+      {label}
+      <Arrow className="size-3.5" aria-hidden />
+    </Link>
+  );
+  const activityText = (a: ActivityItem) => {
+    switch (a.kind) {
+      case "student":
+        return t("dashboard.activity.student");
+      case "assessment":
+        return t("dashboard.activity.assessment", { level: a.level ?? "—" });
+      case "plan":
+        return a.level ? t("dashboard.activity.plan", { level: a.level }) : t("dashboard.activity.planNoLevel");
+      case "payment":
+        return t("dashboard.activity.payment", { amount: formatMinor(a.amountMinor ?? 0, locale, a.currency) });
+    }
+  };
+
   return (
     <div className="space-y-8">
       <PageHeader
         title={t(`dashboard.greeting.${partOfDay()}`, { name: firstName })}
-        description={formatDate(businessToday(), locale, "long")}
+        description={t("dashboard.subtitle", { date: formatDate(businessToday(), locale, "long"), active: c.activeStudents })}
         actions={
           <>
             <Button variant="outline" asChild>
@@ -136,63 +156,129 @@ export default async function DashboardPage() {
         }
       />
 
-      <dl className="grid grid-cols-2 overflow-hidden rounded-lg border bg-card lg:grid-cols-4">
-        {figures.map((f, i) => (
-          <Link
-            key={f.label}
-            href={f.href}
-            className={`group block p-5 transition-colors hover:bg-accent/40 ${i % 2 === 1 ? "border-s" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-s" : ""}`}
-          >
-            <dt className="text-sm text-muted-foreground group-hover:text-accent-foreground">{f.label}</dt>
-            <dd className="mt-2 font-display text-4xl leading-none font-semibold tabular-nums">{f.value}</dd>
-          </Link>
-        ))}
-      </dl>
+      <StatGrid>
+        <StatCard label={t("dashboard.figures.totalStudents")} value={c.totalStudents} context={t("dashboard.figures.totalContext", { n: c.activeStudents })} href="/students" />
+        <StatCard label={t("dashboard.figures.newThisMonth")} value={c.newThisMonth} context={t("dashboard.figures.newContext", { n: c.prospects })} href="/students?sort=registered&dir=desc" />
+        <StatCard label={t("dashboard.figures.activeEnrollments")} value={c.activeEnrollments} href="/courses?status=active" />
+        <StatCard label={t("dashboard.figures.activeGroups")} value={c.activeGroups} context={t("dashboard.figures.groupsContext", { n: c.formingGroups })} href="/courses?tab=groups&status=active" />
+        <StatCard label={t("dashboard.figures.upcomingSessions")} value={c.upcomingSessions} context={t("dashboard.figures.sessionsContext")} href="/sessions" />
+        <StatCard label={t("dashboard.figures.paymentsDue")} value={c.paymentsDue} context={t("dashboard.figures.paymentsContext")} href="/payments" tone="attention" />
+      </StatGrid>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <section aria-labelledby="attention" className="space-y-4">
-          <h2 id="attention" className="text-xl leading-tight font-semibold">{t("dashboard.attention.title")}</h2>
-          {groups.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-input bg-card/60 px-5 py-8">
-              <p className="font-display text-xl font-semibold">{t("dashboard.allClear")}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{t("dashboard.allClearBody")}</p>
-            </div>
-          ) : (
-            <div className="divide-y rounded-lg border bg-card p-5">
-              {groups.map((g) => (
-                <AttentionGroup key={g.key} title={g.title} hint={g.hint} total={g.total} rows={g.rows} viewAllHref={g.viewAllHref} viewAllLabel={t("dashboard.viewAll")} rtl={rtl} />
-              ))}
-            </div>
-          )}
-        </section>
-
-        <aside className="space-y-8">
-          <section aria-labelledby="recent" className="space-y-4">
-            <h2 id="recent" className="text-xl leading-tight font-semibold">{t("dashboard.recent")}</h2>
-            {d.recent.length === 0 ? (
-              <p className="text-sm text-muted-foreground">{t("dashboard.noStudents")}</p>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
+        <div className="min-w-0 space-y-8">
+          <Section id="upcoming" title={t("dashboard.upcoming.title")} description={t("dashboard.upcoming.description")} actions={more("/sessions", t("dashboard.upcoming.viewAll"))}>
+            {d.upcoming.length === 0 ? (
+              <EmptyState compact title={t("dashboard.upcoming.empty")} description={t("dashboard.upcoming.emptyBody")} />
             ) : (
-              <ul className="divide-y rounded-lg border bg-card">
-                {d.recent.map((s) => (
-                  <li key={s.id}>
-                    <Link href={`/students/${s.id}`} className="flex items-center gap-2 px-4 py-3 text-sm hover:bg-accent/40">
-                      <span className="min-w-0 truncate font-medium" dir="auto">{s.full_name}</span>
-                      <LevelBadge level={s.current_level} />
-                      {s.status && (
-                        <StatusBadge tone={statusTone[s.status] ?? "neutral"} className="ms-auto">
-                          {t(`enums.studentStatus.${s.status}`)}
-                        </StatusBadge>
-                      )}
-                    </Link>
+              <Panel flush>
+                <ul className="divide-y">
+                  {d.upcoming.map((s) => {
+                    const start = formatSessionTime(s.startsAt, locale);
+                    const end = formatSessionTime(s.endsAt, locale);
+                    const who = s.groupLabel ?? s.studentName ?? s.title ?? "";
+                    const href = s.groupId ? `/courses/groups/${s.groupId}` : s.studentId ? `/students/${s.studentId}` : "/sessions";
+                    return (
+                      <li key={s.id} className="flex items-center gap-4 px-5 py-3.5">
+                        <div className="w-28 shrink-0 tabular-nums">
+                          <p className="text-[13px] text-muted-foreground">{start.day}</p>
+                          <p className="text-sm font-medium" dir="ltr">
+                            {start.time}–{end.time}
+                          </p>
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <Link href={href} className="block truncate text-sm font-medium hover:underline" dir="auto">
+                            {who}
+                          </Link>
+                          <p className="text-[13px] text-muted-foreground">
+                            {t(`dashboard.upcoming.type.${s.type}`)}{t("dashboard.upcoming.comma")}{s.groupId ? t("dashboard.upcoming.group") : t("dashboard.upcoming.individual")}
+                          </p>
+                        </div>
+                        {s.groupLevel && <LevelBadge level={s.groupLevel} />}
+                      </li>
+                    );
+                  })}
+                </ul>
+                {c.upcomingSessions > d.upcoming.length && (
+                  <p className="border-t px-5 py-3 text-[13px] text-muted-foreground">
+                    {t("dashboard.upcoming.more", { n: c.upcomingSessions - d.upcoming.length })}
+                  </p>
+                )}
+              </Panel>
+            )}
+          </Section>
+
+          <Section id="attention" title={t("dashboard.attention.title")}>
+            {groups.length === 0 ? (
+              <EmptyState compact title={t("dashboard.allClear")} description={t("dashboard.allClearBody")} />
+            ) : (
+              <Panel className="divide-y">
+                {groups.map((g) => (
+                  <AttentionGroup key={g.key} title={g.title} hint={g.hint} total={g.total} rows={g.rows} viewAllHref={g.viewAllHref} viewAllLabel={t("dashboard.viewAll")} rtl={rtl} />
+                ))}
+              </Panel>
+            )}
+          </Section>
+        </div>
+
+        <aside className="min-w-0 space-y-6">
+          <Panel flush>
+            <PanelHeader title={t("dashboard.money.title")} description={t("dashboard.money.description")} action={c.paymentsDue > 0 ? more("/payments", t("dashboard.money.viewAll")) : undefined} />
+            {d.paymentsDue.length === 0 ? (
+              <div className="px-5 py-4">
+                <p className="text-sm font-medium">{t("dashboard.money.empty")}</p>
+                <p className="mt-0.5 text-[13px] text-muted-foreground">{t("dashboard.money.emptyBody")}</p>
+              </div>
+            ) : (
+              <ul className="divide-y">
+                {d.paymentsDue.map((p) => (
+                  <li key={p.key} className="flex items-center gap-3 px-5 py-3 text-sm">
+                    <div className="min-w-0 flex-1">
+                      <Link href={`/students/${p.studentId}`} className="block truncate font-medium hover:underline" dir="auto">
+                        {p.studentName}
+                      </Link>
+                      <p className="text-[13px] text-muted-foreground tabular-nums">{t("dashboard.money.dueOn", { date: formatDate(p.dueDate, locale) })}</p>
+                    </div>
+                    <div className="flex shrink-0 flex-col items-end gap-1">
+                      <span className="font-medium tabular-nums">{formatMinor(p.remainingMinor, locale, p.currency)}</span>
+                      <StatusBadge tone={p.overdue ? "danger" : "warning"}>{p.overdue ? t("dashboard.money.overdue") : t("dashboard.money.dueToday")}</StatusBadge>
+                    </div>
                   </li>
                 ))}
               </ul>
             )}
-          </section>
-          <section className="space-y-2 rounded-lg border border-dashed border-input p-4 text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">{t("dashboard.comingTitle")}</p>
-            <p>{t("dashboard.comingBody")}</p>
-          </section>
+          </Panel>
+
+          <Panel flush>
+            <PanelHeader title={t("dashboard.levelsTitle")} description={t("dashboard.levelsDescription")} />
+            <div className="p-5">
+              <LevelDistribution counts={d.levels.counts} unassessed={d.levels.unassessed} />
+            </div>
+          </Panel>
+
+          <Panel flush>
+            <PanelHeader title={t("dashboard.activity.title")} />
+            {d.activity.length === 0 ? (
+              <p className="px-5 py-4 text-sm text-muted-foreground">{t("dashboard.activity.empty")}</p>
+            ) : (
+              <ol className="divide-y">
+                {d.activity.map((a) => (
+                  <li key={a.key} className="flex items-start gap-3 px-5 py-3 text-sm">
+                    <span aria-hidden className={`mt-[7px] size-1.5 shrink-0 rounded-full ${a.kind === "payment" ? "bg-success" : a.kind === "student" ? "bg-marker" : "bg-primary"}`} />
+                    <div className="min-w-0 flex-1">
+                      <Link href={`/students/${a.studentId}`} className="block truncate font-medium hover:underline" dir="auto">
+                        {a.studentName}
+                      </Link>
+                      <p className="text-[13px] text-muted-foreground">{activityText(a)}</p>
+                    </div>
+                    <time dateTime={a.at} className="shrink-0 text-[13px] text-muted-foreground tabular-nums">
+                      {formatSessionTime(a.at, locale).day}
+                    </time>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </Panel>
         </aside>
       </div>
     </div>

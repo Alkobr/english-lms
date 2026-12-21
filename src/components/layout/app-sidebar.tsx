@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -17,8 +18,9 @@ import {
 } from "@/components/ui/sidebar";
 import { BrandMark } from "./brand-mark";
 import { navGroups } from "./nav-items";
+import { UserMenu, type AccountInfo } from "./user-menu";
 
-export function AppSidebar() {
+export function AppSidebar({ account }: { account: AccountInfo }) {
   const pathname = usePathname();
   const locale = useLocale();
   const t = useTranslations("nav");
@@ -53,7 +55,12 @@ export function AppSidebar() {
                   const label = t(item.key);
                   return (
                     <SidebarMenuItem key={item.key}>
-                      <SidebarMenuButton asChild isActive={active} tooltip={label}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={active}
+                        tooltip={label}
+                        className="relative text-sidebar-foreground before:absolute before:inset-y-2 before:start-0 before:w-[3px] before:rounded-e-full before:bg-sidebar-primary before:opacity-0 before:transition-opacity data-[active=true]:text-white data-[active=true]:before:opacity-100 group-data-[collapsible=icon]:before:hidden"
+                      >
                         <Link href={item.href} aria-current={active ? "page" : undefined}>
                           <item.icon aria-hidden />
                           <span>{label}</span>
@@ -67,6 +74,9 @@ export function AppSidebar() {
           </SidebarGroup>
         ))}
       </SidebarContent>
+      <SidebarFooter className="border-t border-sidebar-border">
+        <UserMenu account={account} />
+      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );

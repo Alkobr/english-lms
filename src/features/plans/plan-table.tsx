@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LevelBadge, StatusBadge, statusTone } from "@/components/data/status-badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -25,7 +26,7 @@ export async function PlanTable({ rows, showStudent = true }: { rows: Row[]; sho
     <div className="overflow-hidden rounded-lg border bg-card">
       <Table>
         <TableHeader>
-          <TableRow className="hover:bg-transparent">
+          <TableRow>
             {showStudent && <TableHead>{t("plans.columns.student")}</TableHead>}
             <TableHead>{t("plans.columns.levels")}</TableHead>
             <TableHead className="hidden md:table-cell">{t("plans.columns.estimate")}</TableHead>
@@ -46,7 +47,7 @@ export async function PlanTable({ rows, showStudent = true }: { rows: Row[]; sho
               <TableCell>
                 <Link href={`/learning-plans/${p.id}`} className="inline-flex items-center gap-1.5 hover:underline">
                   <LevelBadge level={p.current_cefr_level} />
-                  <span aria-hidden className="text-muted-foreground rtl:rotate-180">→</span>
+                  <ArrowRight className="size-3.5 text-muted-foreground rtl:rotate-180" aria-hidden />
                   <LevelBadge level={p.target_cefr_level} />
                 </Link>
               </TableCell>

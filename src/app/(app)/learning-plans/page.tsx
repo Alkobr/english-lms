@@ -26,9 +26,10 @@ export default async function LearningPlansPage({ searchParams }: { searchParams
   const { rows, total } = await listPlans({ ...filters, page });
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader title={t("pages.learningPlans.title")} description={t("pages.learningPlans.description")} />
       <ListToolbar
+        resultCount={total}
         searchLabel={t("list.searchStudentName")}
         filters={[{ param: "status", label: t("plans.filters.status"), options: enumOptions(t, "planStatus", PLAN_STATUSES) }]}
       />

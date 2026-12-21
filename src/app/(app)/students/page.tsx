@@ -41,7 +41,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
   const filtered = Boolean(filters.q || filters.status || filters.level || filters.type);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title={t("pages.students.title")}
         description={t("pages.students.description")}
@@ -56,6 +56,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
       />
 
       <ListToolbar
+        resultCount={total}
         searchLabel={t("students.searchPlaceholder")}
         filters={[
           { param: "status", label: t("students.filters.status"), options: enumOptions(t, "studentStatus", STUDENT_STATUSES) },
@@ -87,7 +88,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
           <div className="overflow-hidden rounded-lg border bg-card">
             <Table>
               <TableHeader>
-                <TableRow className="hover:bg-transparent">
+                <TableRow>
                   <TableHead>
                     <SortHeader label={t("students.columns.name")} column="name" sort={sort} dir={dir} basePath="/students" params={filters} />
                   </TableHead>

@@ -15,6 +15,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { EnrollmentTable } from "@/features/enrollments/enrollment-table";
 import { GroupForm } from "@/features/groups/group-form";
 import { AttentionGroup } from "@/features/dashboard/attention-list";
+import { AssessmentTable } from "@/features/assessments/assessment-table";
+import { LevelDistribution } from "@/components/data/level-distribution";
+import { LevelTrack } from "@/components/data/level-track";
+import { StatCard, StatGrid } from "@/components/data/stat-card";
+import { Panel, PanelHeader } from "@/components/layout/panel";
+import { PlannedSection } from "@/components/layout/planned-section";
 import { CEFR_LEVELS } from "@/lib/enums";
 
 /**
@@ -47,22 +53,43 @@ export default async function DesignPreview() {
 
   return (
     <SidebarProvider>
-      <AppSidebar />
+      <AppSidebar account={{ name: "Sample Teacher", email: "teacher@example.com", role: "owner" }} />
       <SidebarInset>
-        <AppHeader name="Sample Teacher" email="teacher@example.com" />
-        <main className="mx-auto w-full max-w-7xl flex-1 space-y-10 px-4 py-6 sm:px-6 lg:px-8">
+        <AppHeader />
+        <main className="w-full max-w-[1440px] flex-1 space-y-10 px-4 pt-6 pb-16 sm:px-6 lg:px-8 lg:pt-8">
           <p className="text-xs text-muted-foreground">Design preview · sample data · development only</p>
           <section className="space-y-6">
             <PageHeader title={t("dashboard.greeting.evening", { name: "Sample" })} description="Monday 21 December 2026" />
-            <dl className="grid grid-cols-2 overflow-hidden rounded-lg border bg-card lg:grid-cols-4">
-              {[["dashboard.figures.activeStudents", 18], ["dashboard.figures.prospects", 4], ["dashboard.figures.activeEnrollments", 22], ["dashboard.figures.formingGroups", 1]].map(([k, v], i) => (
-                <div key={k} className={`p-5 ${i % 2 === 1 ? "border-s" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-s" : ""}`}>
-                  <dt className="text-sm text-muted-foreground">{t(k as string)}</dt>
-                  <dd className="mt-2 font-display text-4xl leading-none font-semibold tabular-nums">{v}</dd>
+            <StatGrid>
+              <StatCard label={t("dashboard.figures.totalStudents")} value={26} context={t("dashboard.figures.totalContext", { n: 18 })} href="#" />
+              <StatCard label={t("dashboard.figures.newThisMonth")} value={5} context={t("dashboard.figures.newContext", { n: 4 })} href="#" />
+              <StatCard label={t("dashboard.figures.activeEnrollments")} value={22} href="#" />
+              <StatCard label={t("dashboard.figures.activeGroups")} value={3} context={t("dashboard.figures.groupsContext", { n: 1 })} href="#" />
+              <StatCard label={t("dashboard.figures.upcomingSessions")} value={0} context={t("dashboard.figures.sessionsContext")} href="#" />
+              <StatCard label={t("dashboard.figures.paymentsDue")} value={2} context={t("dashboard.figures.paymentsContext")} href="#" tone="attention" />
+            </StatGrid>
+            <div className="grid gap-6 lg:grid-cols-2">
+              <Panel flush>
+                <PanelHeader title={t("dashboard.levelsTitle")} description={t("dashboard.levelsDescription")} />
+                <div className="p-5">
+                  <LevelDistribution counts={{ A1: 3, A2: 6, B1: 8, B2: 4, C1: 2 }} unassessed={3} />
                 </div>
-              ))}
-            </dl>
-            <div className="divide-y rounded-lg border bg-card p-5">
+              </Panel>
+              <Panel className="space-y-3">
+                <LevelTrack current="B1" target="C1" label={t("plans.journey")} />
+                <LevelTrack current="A2" label={t("plans.journey")} />
+              </Panel>
+            </div>
+            <EmptyState compact title={t("dashboard.upcoming.empty")} description={t("dashboard.upcoming.emptyBody")} />
+            <AssessmentTable
+              detailed
+              rows={[
+                { id: "a1", student_id: "1", student_name: "Lina Haddad", assessed_on: "2026-12-18", kind: "follow_up", cefr_level: "B1", target_cefr_level: "B2", previous_level: "A2", weaknesses: "Past tenses in speaking; long reading texts" },
+                { id: "a2", student_id: "2", student_name: "يوسف خوري", assessed_on: "2026-12-10", kind: "initial", cefr_level: "A2", target_cefr_level: "B1", previous_level: null, weaknesses: "المفردات والاستماع" },
+              ]}
+            />
+            <PlannedSection phase={5} module="payments" />
+            <Panel className="divide-y">
               <AttentionGroup
                 title={t("dashboard.attention.prospects")}
                 hint={t("dashboard.attention.prospectsHint")}
@@ -84,7 +111,7 @@ export default async function DesignPreview() {
                 rtl
                 rows={[{ key: "c", href: "#", name: "Lina Haddad", level: "B1", meta: "Conversation", actionHref: "#", actionLabel: t("dashboard.actions.pickGroup") }]}
               />
-            </div>
+            </Panel>
           </section>
           <section className="space-y-5">
             <PageHeader
@@ -96,11 +123,11 @@ export default async function DesignPreview() {
                 </Button>
               }
             />
-            <ListToolbar searchLabel={t("students.searchPlaceholder")} filters={[{ param: "status", label: t("students.filters.status"), options: [] }]} />
+            <ListToolbar searchLabel={t("students.searchPlaceholder")} filters={[{ param: "status", label: t("students.filters.status"), options: [] }]} dateRange={{ from: "from", to: "to" }} resultCount={4} />
             <div className="overflow-hidden rounded-lg border bg-card">
               <Table>
                 <TableHeader>
-                  <TableRow className="hover:bg-transparent">
+                  <TableRow>
                     <TableHead>{t("students.columns.name")}</TableHead>
                     <TableHead>{t("students.columns.level")}</TableHead>
                     <TableHead>{t("students.columns.status")}</TableHead>

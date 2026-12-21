@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { Locale } from "@/i18n/config";
-import { formatDate } from "@/lib/dates";
+import { dateToIso, formatDate, isoToDate } from "@/lib/dates";
 
 import { Controller, type Control, type FieldPath, type FieldValues, type UseFormRegister } from "react-hook-form";
 import { useTranslations } from "next-intl";
@@ -186,7 +186,7 @@ export function FormSection({ title, description, children }: { title: string; d
   return (
     <section className="grid gap-4 border-t pt-6 first:border-t-0 first:pt-0 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:gap-8">
       <div className="space-y-1">
-        <h2 className="text-xl leading-tight font-semibold">{title}</h2>
+        <h2 className="text-[22px] leading-7 font-semibold">{title}</h2>
         {description && <p className="text-sm text-muted-foreground">{description}</p>}
       </div>
       <div className="grid gap-x-4 gap-y-5 rounded-lg border bg-card p-5 shadow-[0_1px_0_oklch(0_0_0/0.03)] sm:grid-cols-2">{children}</div>
@@ -194,13 +194,6 @@ export function FormSection({ title, description, children }: { title: string; d
   );
 }
 
-function toDate(iso: string): Date {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d);
-}
-function toIso(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
 
 /**
  * Date field with a calendar that speaks the user's language and direction (Western digits).
@@ -265,13 +258,13 @@ export function DateField<T extends FieldValues>({
                   locale={locale === "ar" ? arLocale : enGB}
                   numerals="latn"
                   formatters={locale === "ar" ? { formatWeekdayName: (d) => format(d, "EEEEE", { locale: arLocale }) } : undefined}
-                  selected={value ? toDate(value) : undefined}
-                  defaultMonth={value ? toDate(value) : yearRange ? new Date(yearRange[1] - 10, 0, 1) : undefined}
+                  selected={value ? isoToDate(value) : undefined}
+                  defaultMonth={value ? isoToDate(value) : yearRange ? new Date(yearRange[1] - 10, 0, 1) : undefined}
                   captionLayout={yearRange ? "dropdown" : "label"}
                   startMonth={yearRange ? new Date(yearRange[0], 0) : undefined}
                   endMonth={yearRange ? new Date(yearRange[1], 11) : undefined}
                   onSelect={(d) => {
-                    if (d) field.onChange(toIso(d));
+                    if (d) field.onChange(dateToIso(d));
                     setOpen(false);
                   }}
                   autoFocus

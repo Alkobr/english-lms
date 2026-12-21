@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Archive, ArchiveRestore, GitCompare, Pencil, Plus } from "lucide-react";
+import { Archive, ArchiveRestore, ClipboardCheck, ArrowRight, GitCompare, Pencil, Plus } from "lucide-react";
 import { ConfirmButton } from "@/components/data/confirm-button";
 import { EmptyState } from "@/components/data/empty-state";
+import { LevelTrack } from "@/components/data/level-track";
 import { LevelBadge, StatusBadge, statusTone } from "@/components/data/status-badge";
 import { PlannedSection } from "@/components/layout/planned-section";
 import { TabLinks } from "@/components/layout/tab-links";
@@ -21,7 +22,16 @@ import { requireStaff } from "@/server/auth/session";
 import { str, type SearchParams } from "@/server/queries/common";
 import { getStudentProfile } from "@/server/queries/students";
 
-const TABS = ["overview", "assessments", "plans", "enrollments", "sessions", "progress", "payments", "notes"] as const;
+const TABS = [
+  "overview",
+  "assessments",
+  "plans",
+  "enrollments",
+  "sessions",
+  "progress",
+  "payments",
+  "notes",
+] as const;
 type Tab = (typeof TABS)[number];
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -86,15 +96,27 @@ export default async function StudentProfilePage({
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 space-y-2">
-          <h1 className="text-xl font-semibold tracking-tight" dir="auto">{student.full_name}</h1>
+          <h1 className="text-[30px] leading-[1.15] font-semibold sm:text-[36px]">
+            <bdi>{student.full_name}</bdi>
+          </h1>
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <LevelBadge level={level?.cefr_level} />
-            <StatusBadge tone={statusTone[student.status]}>{t(`enums.studentStatus.${student.status}`)}</StatusBadge>
+            <StatusBadge tone={statusTone[student.status]}>
+              {t(`enums.studentStatus.${student.status}`)}
+            </StatusBadge>
             {age !== null && <span>{t("students.age", { age })}</span>}
             {student.school_grade && <span>{t("students.grade", { grade: student.school_grade })}</span>}
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
+          {!archived && (
+            <Button size="sm" asChild>
+              <Link href={`${base}/assessments/new`}>
+                <ClipboardCheck aria-hidden />
+                {t("assessments.new")}
+              </Link>
+            </Button>
+          )}
           <Button variant="outline" size="sm" asChild>
             <Link href={`${base}/edit`}>
               <Pencil aria-hidden />
@@ -144,53 +166,68 @@ export default async function StudentProfilePage({
       {tab === "overview" && (
         <div className="grid gap-5 lg:grid-cols-3">
           <div className="space-y-5 lg:col-span-2">
-            <section className="grid gap-4 rounded-lg border bg-card p-5 sm:grid-cols-3">
-              <div>
-                <p className="text-xs text-muted-foreground">{t("students.overview.currentLevel")}</p>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <LevelBadge level={level?.cefr_level} />
+            <section className="space-y-5 rounded-lg border bg-card p-5">
+              <LevelTrack
+                current={level?.cefr_level}
+                target={activePlan?.target_cefr_level ?? assessments[0]?.target_cefr_level}
+                label={t("plans.journey")}
+                className="max-w-xl"
+              />
+              <div className="grid gap-4 border-t pt-5 sm:grid-cols-3">
+                <div>
+                  <p className="text-xs text-muted-foreground">{t("students.overview.currentLevel")}</p>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <LevelBadge level={level?.cefr_level} />
+                  </div>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {level?.assessed_on
+                      ? t("students.overview.lastAssessed", { date: formatDate(level.assessed_on, locale) })
+                      : t("students.overview.notAssessed")}
+                  </p>
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {level?.assessed_on
-                    ? t("students.overview.lastAssessed", { date: formatDate(level.assessed_on, locale) })
-                    : t("students.overview.notAssessed")}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">{t("students.overview.activePlan")}</p>
-                {activePlan ? (
-                  <Link href={`/learning-plans/${activePlan.id}`} className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium hover:underline">
-                    <LevelBadge level={activePlan.current_cefr_level} />
-                    <span aria-hidden>→</span>
-                    <LevelBadge level={activePlan.target_cefr_level} />
-                  </Link>
-                ) : (
-                  <p className="mt-1.5 text-sm">{t("students.overview.noPlan")}</p>
-                )}
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">{t("students.overview.activeEnrollments")}</p>
-                {activeEnrollments.length > 0 ? (
-                  <ul className="mt-1.5 space-y-1 text-sm">
-                    {activeEnrollments.map((e) => (
-                      <li key={e.id} className="flex flex-wrap items-center gap-1.5">
-                        <span dir="auto">{categoryName(e.category_id)}</span>
-                        <StatusBadge tone={e.delivery_type === "group" ? "info" : "brand"}>
-                          {e.delivery_type === "group" && e.group_name ? e.group_name : t(`enums.deliveryType.${e.delivery_type}`)}
-                        </StatusBadge>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-1.5 text-sm">{t("students.none")}</p>
-                )}
+                <div>
+                  <p className="text-xs text-muted-foreground">{t("students.overview.activePlan")}</p>
+                  {activePlan ? (
+                    <Link
+                      href={`/learning-plans/${activePlan.id}`}
+                      className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+                    >
+                      <LevelBadge level={activePlan.current_cefr_level} />
+                      <ArrowRight className="size-3.5 text-muted-foreground rtl:rotate-180" aria-hidden />
+                      <LevelBadge level={activePlan.target_cefr_level} />
+                    </Link>
+                  ) : (
+                    <p className="mt-1.5 text-sm">{t("students.overview.noPlan")}</p>
+                  )}
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">{t("students.overview.activeEnrollments")}</p>
+                  {activeEnrollments.length > 0 ? (
+                    <ul className="mt-1.5 space-y-1 text-sm">
+                      {activeEnrollments.map((e) => (
+                        <li key={e.id} className="flex flex-wrap items-center gap-1.5">
+                          <span dir="auto">{categoryName(e.category_id)}</span>
+                          <StatusBadge tone={e.delivery_type === "group" ? "info" : "brand"}>
+                            {e.delivery_type === "group" && e.group_name
+                              ? e.group_name
+                              : t(`enums.deliveryType.${e.delivery_type}`)}
+                          </StatusBadge>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-1.5 text-sm">{t("students.none")}</p>
+                  )}
+                </div>
               </div>
             </section>
 
             {assessments[0]?.goals && (
               <section className="rounded-lg border bg-card p-5">
-                <h2 className="text-sm font-semibold">{t("students.overview.goals")}</h2>
-                <p className="mt-2 text-sm whitespace-pre-line" dir="auto">{assessments[0].goals}</p>
+                <h2 className="panel-title text-[15px] leading-[22px] font-semibold">{t("students.overview.goals")}</h2>
+                <p className="mt-2 text-sm whitespace-pre-line" dir="auto">
+                  {assessments[0].goals}
+                </p>
               </section>
             )}
 
@@ -198,16 +235,26 @@ export default async function StudentProfilePage({
           </div>
 
           <section className="rounded-lg border bg-card p-5" aria-labelledby="details-heading">
-            <h2 id="details-heading" className="text-sm font-semibold">{t("students.overview.details")}</h2>
+            <h2 id="details-heading" className="panel-title text-[15px] leading-[22px] font-semibold">
+              {t("students.overview.details")}
+            </h2>
             <dl className="mt-2 divide-y text-sm">
               {[
                 [t("students.fields.phone"), student.phone, "ltr"],
                 [t("students.fields.email"), student.email, "ltr"],
                 [t("students.fields.socialHandle"), student.social_handle, "ltr"],
                 [t("students.fields.dateOfBirth"), formatDate(student.date_of_birth, locale), "auto"],
-                [t("students.fields.gender"), student.gender ? t(`enums.gender.${student.gender}`) : null, "auto"],
+                [
+                  t("students.fields.gender"),
+                  student.gender ? t(`enums.gender.${student.gender}`) : null,
+                  "auto",
+                ],
                 [t("students.fields.address"), student.address, "auto"],
-                [t("students.fields.registrationDate"), formatDate(student.registration_date, locale), "auto"],
+                [
+                  t("students.fields.registrationDate"),
+                  formatDate(student.registration_date, locale),
+                  "auto",
+                ],
               ].map(([label, value, dir]) => (
                 <div key={label} className="flex justify-between gap-4 py-2.5">
                   <dt className="text-muted-foreground">{label}</dt>
@@ -244,7 +291,10 @@ export default async function StudentProfilePage({
           {assessments.length === 0 ? (
             <EmptyState title={t("assessments.empty")} description={t("assessments.free")} />
           ) : (
-            <AssessmentTable rows={assessments.map((a) => ({ ...a, student_name: null }))} showStudent={false} />
+            <AssessmentTable
+              rows={assessments.map((a) => ({ ...a, student_name: null }))}
+              showStudent={false}
+            />
           )}
         </div>
       )}
@@ -254,7 +304,9 @@ export default async function StudentProfilePage({
           {!archived && (
             <div className="flex justify-end">
               <Button size="sm" asChild>
-                <Link href={`${base}/learning-plans/new${assessments[0] ? `?assessment=${assessments[0].id}` : ""}`}>
+                <Link
+                  href={`${base}/learning-plans/new${assessments[0] ? `?assessment=${assessments[0].id}` : ""}`}
+                >
                   <Plus aria-hidden />
                   {t("plans.new")}
                 </Link>
@@ -289,14 +341,16 @@ export default async function StudentProfilePage({
         </div>
       )}
 
-      {tab === "sessions" && <PlannedSection phase={4} />}
+      {tab === "sessions" && <PlannedSection phase={4} module="sessions" />}
       {tab === "progress" && <PlannedSection phase={6} />}
-      {tab === "payments" && <PlannedSection phase={5} />}
+      {tab === "payments" && <PlannedSection phase={5} module="payments" />}
 
       {tab === "notes" && (
         <section className="rounded-lg border bg-card p-5">
           {student.notes ? (
-            <p className="text-sm whitespace-pre-line" dir="auto">{student.notes}</p>
+            <p className="text-sm whitespace-pre-line" dir="auto">
+              {student.notes}
+            </p>
           ) : (
             <p className="text-sm text-muted-foreground">{t("students.noNotes")}</p>
           )}

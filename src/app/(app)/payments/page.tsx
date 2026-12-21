@@ -13,7 +13,7 @@ export default async function Page() {
   return (
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description")} />
-      <PlannedSection phase={5} />
+      <PlannedSection phase={5} module="payments" />
     </div>
   );
 }

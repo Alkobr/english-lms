@@ -35,3 +35,30 @@ export function partOfDay(now: Date = new Date()): "morning" | "afternoon" | "ev
   const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: BUSINESS_TIME_ZONE, hour: "2-digit", hour12: false }).format(now));
   return hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening";
 }
+
+/** Parse a YYYY-MM-DD string as a local calendar date (no time-zone shift). */
+export function isoToDate(iso: string): Date {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+/** Format a local calendar date as YYYY-MM-DD. */
+export function dateToIso(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** A moment (timestamptz) as weekday, date and time in the business time zone, e.g. "Mon 21 Dec, 16:30". */
+export function formatSessionTime(value: string, locale: Locale): { day: string; time: string } {
+  const date = new Date(value);
+  const intl = intlLocaleOf(locale);
+  const day = new Intl.DateTimeFormat(intl, { timeZone: BUSINESS_TIME_ZONE, weekday: "short", day: "numeric", month: "short" }).format(date);
+  const time = new Intl.DateTimeFormat(intl, { timeZone: BUSINESS_TIME_ZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(date);
+  return { day, time };
+}
+
+/** The business-time-zone calendar date (YYYY-MM-DD) of a timestamptz. */
+export function businessDateOf(value: string): string {
+  return businessToday(new Date(value));
+}

@@ -22,12 +22,20 @@
   },
   "header": {
     "breadcrumb": "Breadcrumb",
-    "home": "Home"
+    "home": "Home",
+    "new": "New",
+    "edit": "Edit",
+    "details": "Details"
   },
   "user": {
     "menu": "Account menu",
     "signOut": "Sign out",
-    "language": "Language"
+    "language": "Language",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Administrator",
+      "teacher": "Teacher"
+    }
   },
   "language": {
     "ar": "العربية",
@@ -164,7 +172,12 @@
     "showing": "{from}–{to} of {total}",
     "noResults": "No results match these filters.",
     "showArchived": "Show archived",
-    "searchStudentName": "Search by student name"
+    "searchStudentName": "Search by student name",
+    "results": "{count, plural, one {# result} other {# results}}",
+    "dateRange": "Date range",
+    "anyDate": "Any date",
+    "clearDates": "Clear dates",
+    "apply": "Apply"
   },
   "validation": {
     "required": "This field is required.",
@@ -192,7 +205,11 @@
     "alreadyInGroup": "This enrollment is already in a group for these dates.",
     "possibleDuplicate": "A student with the same name and phone already exists.",
     "groupClosed": "This group is closed and can't take new members.",
-    "categoryMismatch": "This enrollment is in a different course category from the group."
+    "categoryMismatch": "This enrollment is in a different course category from the group.",
+    "pageTitle": "This page didn't load",
+    "pageBody": "Something went wrong while loading it. Your saved data is safe. Try again, or go back to the dashboard.",
+    "retry": "Try again",
+    "home": "Go to dashboard"
   },
   "toast": {
     "saved": "Saved.",
@@ -385,7 +402,9 @@
       "student": "Student",
       "level": "Level",
       "target": "Target",
-      "kind": "Type"
+      "kind": "Type",
+      "needs": "Main needs",
+      "actions": "Actions"
     },
     "compareTitle": "Compare assessments",
     "compareHint": "Pick two assessments of the same student.",
@@ -398,7 +417,19 @@
     "archiveBody": "It is removed from the history and no longer counts as the current level. It can be restored.",
     "createPlan": "Create learning plan",
     "filters": {
-      "level": "Level"
+      "level": "Level",
+      "kind": "Type"
+    },
+    "assessStudent": "Assess a student",
+    "emptyGuide": "An assessment records a student's CEFR level, strengths and needs. It is free and never creates a charge. Start from a student who is waiting, or add a new student first.",
+    "firstAssessment": "First assessment",
+    "overview": {
+      "total": "Assessments recorded",
+      "thisMonth": "This month",
+      "followUps": "Follow-ups",
+      "followUpsContext": "Re-assessments after teaching",
+      "waiting": "Waiting for assessment",
+      "waitingContext": "New students not assessed yet"
     }
   },
   "plans": {
@@ -442,7 +473,10 @@
     "filters": {
       "status": "Status"
     },
-    "noAssessment": "Without assessment"
+    "noAssessment": "Without assessment",
+    "journey": "Level journey",
+    "detailSubtitle": "Learning plan",
+    "studentProfile": "Student profile"
   },
   "enrollments": {
     "new": "New enrollment",
@@ -569,7 +603,17 @@
       "activeStudents": "Active students",
       "prospects": "New prospects",
       "activeEnrollments": "Active enrollments",
-      "formingGroups": "Groups forming"
+      "formingGroups": "Groups forming",
+      "totalStudents": "Students",
+      "totalContext": "{n} active",
+      "newThisMonth": "New this month",
+      "newContext": "{n, plural, =0 {No prospects waiting} one {# prospect waiting} other {# prospects waiting}}",
+      "activeGroups": "Active groups",
+      "groupsContext": "{n, plural, =0 {None forming} other {# forming}}",
+      "upcomingSessions": "Sessions, next 7 days",
+      "sessionsContext": "Scheduled only",
+      "paymentsDue": "Payments due",
+      "paymentsContext": "Due today or overdue"
     },
     "attention": {
       "title": "Needs your attention",
@@ -599,7 +643,45 @@
     "recent": "Recently added",
     "noStudents": "No students yet.",
     "comingTitle": "Coming next",
-    "comingBody": "Today's sessions arrive with scheduling (Phase 4), and payments due with billing (Phase 5)."
+    "comingBody": "Today's sessions arrive with scheduling (Phase 4), and payments due with billing (Phase 5).",
+    "subtitle": "{date}. {active, plural, =0 {No active students yet.} one {# active student.} other {# active students.}}",
+    "upcoming": {
+      "title": "Upcoming sessions",
+      "description": "The next seven days.",
+      "empty": "No sessions scheduled",
+      "emptyBody": "Scheduled lessons will appear here once weekly schedules are set up in Sessions.",
+      "group": "Group",
+      "individual": "Individual",
+      "type": {
+        "lesson": "Lesson",
+        "assessment": "Assessment",
+        "makeup": "Make-up"
+      },
+      "viewAll": "Open calendar",
+      "more": "{n, plural, one {# more this week} other {# more this week}}",
+      "comma": ", "
+    },
+    "money": {
+      "title": "Payments to follow up",
+      "description": "Months due today or overdue, oldest first.",
+      "empty": "Nothing due",
+      "emptyBody": "Unpaid months will appear here on their due date.",
+      "overdue": "Overdue",
+      "dueToday": "Due",
+      "dueOn": "Due {date}",
+      "viewAll": "All payments"
+    },
+    "levelsTitle": "Students by level",
+    "levelsDescription": "Current CEFR level of every student who isn't archived.",
+    "activity": {
+      "title": "Recent activity",
+      "empty": "Nothing recorded yet.",
+      "student": "Student added",
+      "assessment": "Assessed at {level}",
+      "plan": "Learning plan towards {level}",
+      "planNoLevel": "Learning plan created",
+      "payment": "Payment of {amount}"
+    }
   },
   "search": {
     "open": "Search",
@@ -607,5 +689,45 @@
     "empty": "No matches.",
     "pages": "Pages",
     "button": "Search"
+  },
+  "levels": {
+    "barLabel": "{n} assessed students by CEFR level",
+    "unassessed": "{n, plural, one {# student has} other {# students have}} no level yet."
+  },
+  "planned": {
+    "phase": "Arrives in Phase {phase}",
+    "noData": "Nothing here is sample data. This page fills in from real records once the module is built.",
+    "sessions": {
+      "title": "What this module will do",
+      "items": {
+        "i1": "Weekly schedules for individual students and groups, plus one-off and make-up sessions.",
+        "i2": "Attendance for every session.",
+        "i3": "Sync with a dedicated \"Classes\" calendar in Google Calendar. Cancelling here deletes the event, rescheduling moves it.",
+        "i4": "Warnings before two sessions overlap."
+      }
+    },
+    "subscriptions": {
+      "title": "What this module will do",
+      "items": {
+        "i1": "A monthly price per student, set by you. The app never changes fees on its own.",
+        "i2": "Prepaid billing months, due on the first day of each month.",
+        "i3": "Manual adjustments for discounts, refunds and special cases."
+      }
+    },
+    "payments": {
+      "title": "What this module will do",
+      "items": {
+        "i1": "Record a payment for one student and one month, in shekels.",
+        "i2": "See what each student owes, and which months are overdue.",
+        "i3": "Mistakes are voided, never deleted, so the history stays complete."
+      }
+    },
+    "reports": {
+      "title": "What this module will do",
+      "items": {
+        "i1": "Income, balances and attendance for any date range.",
+        "i2": "Export to a spreadsheet."
+      }
+    }
   }
 }

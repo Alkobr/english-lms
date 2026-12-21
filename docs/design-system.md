@@ -1,61 +1,90 @@
-# Design system: "ink and paper"
+# Design system: "Study"
 
-The app is a working tool for one teacher, used daily, in Arabic first and English second.
-It should feel like a well-kept teacher's notebook: calm, dense where it needs to be, and clearly
-not a generic template.
+The app is a working tool for one teacher, used every day, in Arabic first and English second.
+It should feel like a calm, well-organised study: dense where it needs to be, clear about what
+needs doing, and clearly not a generic template.
+
+Source of truth for values: `src/app/globals.css`. Full audit and rationale: the
+"English LMS redesign" doc linked from the redesign pull request.
 
 ## Principles
 
-1. **Content first.** Tables and forms are the product. No decorative icons above headings,
-   no icon bubbles in empty states, no gradients, no glow, no cards inside cards.
-2. **One action colour.** Ultramarine marks what you can do (buttons, links, focus, selection).
-   Everything else is ink on paper.
-3. **Colour means something.** Status colours are only for status. The CEFR ladder is the only
-   decorative use of colour, and it still carries meaning (deeper = higher level).
-4. **Arabic is not a translation.** Every layout is built with logical properties (start/end),
-   tested right to left, with Western digits.
-5. **State things once.** A page title is not repeated in the first section. Hints sit beside
-   the field they explain.
+1. **Content first.** Tables and forms are the product. No decorative icons, no icon bubbles,
+   no gradients, no glass, no cards inside cards. Shadows only on overlays (menus, dialogs).
+2. **One action colour.** Ultramarine marks what you can do: buttons, links, focus, active
+   filters, the active nav item. Everything else is ink on a warm workspace.
+3. **Colour means something.** Status colours are only for status. The CEFR ladder is the one
+   memorable visual element, and it still carries meaning (deeper = higher level).
+4. **Real data only.** Figures come from stored records. No invented trends, no sample numbers
+   outside the development-only `/design-preview` page. Modules that are not built yet say so
+   and list what they will do; they never show fake controls.
+5. **Arabic is not a translation.** Logical properties (start/end) everywhere, tested right to
+   left, Western digits. The CEFR ladder always reads A1 to C2 left to right.
 
-## Colour
+## Colour tokens
 
-| Token | Use |
-|---|---|
-| `--foreground` ink `oklch(0.2 0.014 285)` | Text, headings, the sidebar ground |
-| `--background` paper `oklch(0.974 0.004 85)` | Page ground (warm, not blue-grey) |
-| `--card` white | Working surfaces: tables, form panels, dialogs |
-| `--primary` ultramarine `oklch(0.47 0.21 268)` | Primary buttons, links, focus ring, active nav icon |
-| `--marker` vermilion `oklch(0.63 0.2 33)` | Brand dot and required-field asterisks only |
-| `--success` / `--warning` / `--danger` / `--info` | Status dots and messages only |
-| `--cefr-a1` … `--cefr-c2` | The CEFR ladder, light to deep ultramarine |
+| Token | Value | Use |
+|---|---|---|
+| `--background` | `#f6f5f1` | Workspace ground |
+| `--card` | `#ffffff` | Panels, tables, forms, dialogs |
+| `--surface-sunken` | `#f1efe9` | Table headers, quiet wells |
+| `--foreground` | `#1a1d29` | Text and headings |
+| `--muted-foreground` | `#5f6372` | Secondary text (meets 4.5:1 on white and workspace) |
+| `--border` / `--input` | `#e3e1da` / `#d6d3ca` | Dividers / control borders |
+| `--primary` / `--primary-hover` | `#2f43d8` / `#2536b8` | Actions, links, focus ring |
+| `--accent` / `--accent-foreground` | `#eceefc` / `#2536b8` | Hover rows, active filters, selection |
+| `--marker` | `#e0533d` | Brand dot, required asterisks, "new student" activity dot |
+| `--success` `--warning` `--danger` `--info` (+ `-soft`) | | Status only |
+| `--cefr-a1` … `--cefr-c2` | `#e9ecfd` → `#18237a` | The CEFR ladder |
+| `--sidebar*` | `#141826` ground | Navy-charcoal sidebar |
 
-Neutrals are tinted (warm paper, violet ink). Never pure grey, black or white text on colour.
+States: hover darkens (`primary-hover`) or tints (`accent`); focus is a 3px ring in `--ring`
+at 50%; disabled is 50% opacity with a not-allowed cursor; active filters use the accent tint
+with a primary border.
 
 ## Type
 
-| Role | Face | Size |
+| Role | Face | Size / line height |
 |---|---|---|
-| Page title | Markazi Text 600 (Arabic and Latin in one family, naskh-inspired) | 36px desktop, 30px phone |
-| Section heading | Markazi Text 600 | 20px |
-| Body, tables, forms (Arabic) | Vazirmatn 400/500 | 14px tables, 16px inputs |
-| Body (Latin) | Public Sans 400/500 | same |
+| Page title (h1) | Markazi Text 600 | 36/41, 30 on phones |
+| Section heading (h2) | Markazi Text 600 | 22/28 |
+| Panel title (`.panel-title`, h3) | Body face 600 | 15/22 |
+| Body, tables, forms | Public Sans (Latin), Vazirmatn (Arabic) | 14/22; Arabic line height 1.65 |
+| Meta, hints, captions | Body face | 13/20 |
+| Figures | Markazi Text 600, tabular | 40/40 |
 
-Markazi has a small x-height, so it is only used at 20px and above. Small card labels stay in the body face.
+## Spacing and layout
 
-Three weights at most per screen. No letter spacing on Arabic. Numbers use tabular figures.
+- 4px base. Page padding 24px (16px on phones). Sections 32px apart. Panels padded 20px.
+- Controls 36px tall (40px on touch). Table rows about 52px. Top bar 56px.
+- Radii: 4px chips and level badges, 6px controls, 10px panels, 14px dialogs.
+- Content is start-aligned, up to 1440px wide, beside a collapsible sidebar.
 
 ## Components
 
-- **Status:** a coloured dot plus a word (`StatusBadge`). No filled pills.
-- **CEFR level:** a small square chip on the ladder scale (`LevelBadge`).
-- **Tables:** white panel, small muted column headings, 48px+ rows, hover tint in ultramarine.
-- **Forms:** sections with the heading beside the fields on wide screens (`FormSection`),
-  fields in a white panel, required marked with a vermilion asterisk.
-- **Empty states:** start-aligned text in a dashed panel: what is missing and what to do next.
-- **Navigation:** ink sidebar, active item on a lighter ink tile with an ultramarine icon.
-- **Sign-in:** split screen; the ink panel shows the A1 to C2 ladder, the app's one picture.
+| Component | File |
+|---|---|
+| Page header | `components/layout/page-header.tsx` |
+| Section, Panel, PanelHeader | `components/layout/panel.tsx` |
+| StatGrid, StatCard | `components/data/stat-card.tsx` |
+| TableFrame (+ sunken header in `ui/table.tsx`) | `components/data/table-frame.tsx` |
+| ListToolbar: search, filters, date range, result count | `components/data/list-toolbar.tsx` |
+| Pagination, SortHeader | `components/data/` |
+| StatusBadge (dot + word), LevelBadge | `components/data/status-badge.tsx` |
+| LevelTrack (current to target on the ladder) | `components/data/level-track.tsx` |
+| LevelDistribution | `components/data/level-distribution.tsx` |
+| EmptyState (full and compact) | `components/data/empty-state.tsx` |
+| PlannedSection (honest "arrives in Phase N") | `components/layout/planned-section.tsx` |
+| ConfirmButton (confirm dialog + toast) | `components/data/confirm-button.tsx` |
+| Form fields incl. localized date picker | `components/forms/fields.tsx` |
+| Sidebar with account footer, top bar with breadcrumb | `components/layout/` |
+| Page loading skeleton, page error | `app/(app)/loading.tsx`, `error.tsx` |
+| Quick search (Ctrl+K) | `features/search/quick-search.tsx` |
 
-## Preview
+Primitives (button, input, select, dialog, sheet, dropdown, tooltip, tabs, popover, calendar,
+skeleton, avatar, breadcrumb) are shadcn/ui, converted to logical properties.
 
-In development, `/design-preview` renders the real components with sample data so the design
-can be reviewed without signing in. It returns 404 in production.
+## Motion
+
+150–200ms colour and opacity transitions only. No entrance animations. Everything respects
+`prefers-reduced-motion`.

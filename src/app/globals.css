@@ -4,70 +4,71 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design tokens: "ink and paper".
- * - Ink (near-black, slightly violet) carries the frame: sidebar, headings, text.
- * - Ultramarine is the one action colour: buttons, links, focus, selection.
- * - Vermilion is a rare marker for the brand mark and required fields only.
- * - Warm paper-grey ground with white working surfaces; neutrals are tinted, never pure grey.
- * - Status colours carry meaning only (green active, amber needs attention, red problem).
- * See docs/design-system.md.
+ * Design tokens: "Study". See docs/design-system.md.
+ * - Navy-charcoal sidebar is the only dark surface.
+ * - Warm neutral workspace, white working surfaces, sunken tone for table headers.
+ * - Ultramarine is the single action colour (actions, links, focus, selection).
+ * - Status colours carry meaning only. The CEFR ramp is the one decorative scale, and it is data.
+ * Components use these tokens only, never raw colour values.
  */
 :root {
-  --radius: 0.5rem;
+  --radius: 0.625rem; /* panels 10px; controls use radius-md (6px); chips 4px */
 
-  --background: oklch(0.974 0.004 85);
-  --foreground: oklch(0.2 0.014 285);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.014 285);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.014 285);
+  --background: #f6f5f1;
+  --foreground: #1a1d29;
+  --card: #ffffff;
+  --card-foreground: #1a1d29;
+  --popover: #ffffff;
+  --popover-foreground: #1a1d29;
+  --surface-sunken: #f1efe9;
 
-  --primary: oklch(0.47 0.21 268);
-  --primary-foreground: oklch(0.99 0.005 268);
-  --secondary: oklch(0.95 0.006 85);
-  --secondary-foreground: oklch(0.25 0.014 285);
-  --muted: oklch(0.955 0.005 85);
-  --muted-foreground: oklch(0.49 0.012 285);
-  --accent: oklch(0.95 0.022 268);
-  --accent-foreground: oklch(0.36 0.17 268);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.905 0.007 85);
-  --input: oklch(0.855 0.009 85);
-  --ring: oklch(0.55 0.19 268);
-  --marker: oklch(0.63 0.2 33);
+  --primary: #2f43d8;
+  --primary-hover: #2536b8;
+  --primary-foreground: #ffffff;
+  --secondary: #efede7;
+  --secondary-foreground: #1a1d29;
+  --muted: #efede7;
+  --muted-foreground: #5f6372;
+  --accent: #eceefc;
+  --accent-foreground: #2536b8;
+  --destructive: #c8312b;
+  --border: #e3e1da;
+  --input: #d6d3ca;
+  --ring: #2f43d8;
+  --marker: #e0533d;
 
-  /* Status colours (badges, reminders). Text shades meet 4.5:1 on white. */
-  --success: oklch(0.5 0.12 155);
-  --success-soft: oklch(0.955 0.035 155);
-  --warning: oklch(0.52 0.12 65);
-  --warning-soft: oklch(0.96 0.05 85);
-  --danger: oklch(0.53 0.2 27);
-  --danger-soft: oklch(0.955 0.03 27);
-  --info: oklch(0.5 0.15 250);
-  --info-soft: oklch(0.955 0.025 250);
+  --success: #18794e;
+  --success-soft: #e7f4ec;
+  --warning: #9a5b00;
+  --warning-soft: #fbf1dc;
+  --danger: #c8312b;
+  --danger-soft: #fbe9e7;
+  --info: #1f63b8;
+  --info-soft: #e6effa;
 
-  /* CEFR ladder: A1 light to C2 deep, so level reads at a glance. */
-  --cefr-a1: oklch(0.95 0.03 268);
-  --cefr-a2: oklch(0.89 0.06 268);
-  --cefr-b1: oklch(0.8 0.1 268);
-  --cefr-b2: oklch(0.62 0.17 268);
-  --cefr-c1: oklch(0.47 0.21 268);
-  --cefr-c2: oklch(0.3 0.13 270);
+  --cefr-a1: #e9ecfd;
+  --cefr-a2: #cdd3fa;
+  --cefr-b1: #a3aef4;
+  --cefr-b2: #6575e6;
+  --cefr-c1: #2f43d8;
+  --cefr-c2: #18237a;
 
-  --sidebar: oklch(0.205 0.014 285);
-  --sidebar-foreground: oklch(0.83 0.01 285);
-  --sidebar-primary: oklch(0.72 0.13 268);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.28 0.018 285);
-  --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(0.29 0.014 285);
-  --sidebar-ring: oklch(0.72 0.13 268);
+  --sidebar: #141826;
+  --sidebar-foreground: #c3c7d4;
+  --sidebar-primary: #8f9cf5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #222839;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #262c3d;
+  --sidebar-ring: #8f9cf5;
 }
 
 @theme inline {
   --font-sans: var(--font-body-en), var(--font-body-ar), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-title), Georgia, "Times New Roman", serif;
   --color-marker: var(--marker);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-primary-hover: var(--primary-hover);
   --color-cefr-a1: var(--cefr-a1);
   --color-cefr-a2: var(--cefr-a2);
   --color-cefr-b1: var(--cefr-b1);
@@ -108,10 +109,10 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: 4px;
+  --radius-md: 6px;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: 14px;
 }
 
 /* Arabic text reads best in the Arabic face first. */
@@ -129,7 +130,7 @@ html[lang="ar"] {
   }
   /* Small card labels (h2.text-sm) stay in the body face; Markazi needs size to read well. */
   h1,
-  h2:not(.text-sm),
+  h2:not(.text-sm):not(.panel-title),
   .font-display {
     font-family: var(--font-display);
     letter-spacing: 0;
@@ -137,6 +138,17 @@ html[lang="ar"] {
   ::selection {
     background: var(--accent);
     color: var(--accent-foreground);
+  }
+  html[lang="ar"] body {
+    line-height: 1.65;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   /* Numbers keep their shape and align in tables. */
   .tabular-nums {
