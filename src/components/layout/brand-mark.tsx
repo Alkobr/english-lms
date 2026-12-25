@@ -7,7 +7,7 @@ export function BrandMark({ className, onLight = false }: { className?: string; 
       aria-hidden
       dir="ltr"
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-md font-display text-sm font-semibold",
+        "relative flex size-8 shrink-0 items-center justify-center rounded-[10px] font-display text-sm font-semibold",
         "bg-primary text-primary-foreground",
         className,
       )}
