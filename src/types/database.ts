@@ -219,6 +219,13 @@ export type Database = {
             foreignKeyName: "billing_adjustments_billing_period_id_fkey"
             columns: ["billing_period_id"]
             isOneToOne: false
+            referencedRelation: "billing_month_list"
+            referencedColumns: ["billing_period_id"]
+          },
+          {
+            foreignKeyName: "billing_adjustments_billing_period_id_fkey"
+            columns: ["billing_period_id"]
+            isOneToOne: false
             referencedRelation: "billing_period_balances"
             referencedColumns: ["billing_period_id"]
           },
@@ -245,12 +252,12 @@ export type Database = {
           created_by: string | null
           currency: string
           due_date: string
-          enrollment_id: string
+          enrollment_id: string | null
           id: string
           notes: string | null
           period_end: string
           period_start: string
-          student_id: string
+          student_id: string | null
           subscription_id: string
           updated_at: string
           void_reason: string | null
@@ -265,12 +272,12 @@ export type Database = {
           created_by?: string | null
           currency?: string
           due_date: string
-          enrollment_id: string
+          enrollment_id?: string | null
           id?: string
           notes?: string | null
           period_end: string
           period_start: string
-          student_id: string
+          student_id?: string | null
           subscription_id: string
           updated_at?: string
           void_reason?: string | null
@@ -284,12 +291,12 @@ export type Database = {
           created_by?: string | null
           currency?: string
           due_date?: string
-          enrollment_id?: string
+          enrollment_id?: string | null
           id?: string
           notes?: string | null
           period_end?: string
           period_start?: string
-          student_id?: string
+          student_id?: string | null
           subscription_id?: string
           updated_at?: string
           void_reason?: string | null
@@ -331,6 +338,13 @@ export type Database = {
             columns: ["student_id"]
             isOneToOne: false
             referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_list"
             referencedColumns: ["id"]
           },
           {
@@ -1277,6 +1291,13 @@ export type Database = {
             foreignKeyName: "payments_billing_period_id_fkey"
             columns: ["billing_period_id"]
             isOneToOne: false
+            referencedRelation: "billing_month_list"
+            referencedColumns: ["billing_period_id"]
+          },
+          {
+            foreignKeyName: "payments_billing_period_id_fkey"
+            columns: ["billing_period_id"]
+            isOneToOne: false
             referencedRelation: "billing_period_balances"
             referencedColumns: ["billing_period_id"]
           },
@@ -1936,6 +1957,74 @@ export type Database = {
       }
     }
     Views: {
+      billing_month_list: {
+        Row: {
+          adjustment_count: number | null
+          billing_period_id: string | null
+          category_name_ar: string | null
+          category_name_en: string | null
+          currency: string | null
+          due_date: string | null
+          enrollment_id: string | null
+          notes: string | null
+          paid_minor: number | null
+          period_end: string | null
+          period_start: string | null
+          remaining_minor: number | null
+          status: Database["public"]["Enums"]["payment_status"] | null
+          student_id: string | null
+          student_name: string | null
+          subscription_id: string | null
+          total_due_minor: number | null
+          waive_reason: string | null
+          waived: boolean | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "billing_periods_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       billing_period_balances: {
         Row: {
           billing_period_id: string | null
@@ -1979,6 +2068,13 @@ export type Database = {
             columns: ["student_id"]
             isOneToOne: false
             referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_periods_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_list"
             referencedColumns: ["id"]
           },
           {
@@ -2148,6 +2244,89 @@ export type Database = {
           },
         ]
       }
+      payment_list: {
+        Row: {
+          amount_minor: number | null
+          billing_period_id: string | null
+          category_name_ar: string | null
+          category_name_en: string | null
+          created_at: string | null
+          currency: string | null
+          enrollment_id: string | null
+          id: string | null
+          method_name_ar: string | null
+          method_name_en: string | null
+          notes: string | null
+          paid_on: string | null
+          payment_method_id: string | null
+          period_end: string | null
+          period_start: string | null
+          reference: string | null
+          student_id: string | null
+          student_name: string | null
+          void_reason: string | null
+          voided_at: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "payments_billing_period_id_fkey"
+            columns: ["billing_period_id"]
+            isOneToOne: false
+            referencedRelation: "billing_month_list"
+            referencedColumns: ["billing_period_id"]
+          },
+          {
+            foreignKeyName: "payments_billing_period_id_fkey"
+            columns: ["billing_period_id"]
+            isOneToOne: false
+            referencedRelation: "billing_period_balances"
+            referencedColumns: ["billing_period_id"]
+          },
+          {
+            foreignKeyName: "payments_billing_period_id_fkey"
+            columns: ["billing_period_id"]
+            isOneToOne: false
+            referencedRelation: "billing_periods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_payment_method_id_fkey"
+            columns: ["payment_method_id"]
+            isOneToOne: false
+            referencedRelation: "payment_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       session_list: {
         Row: {
           attended_count: number | null
@@ -2299,11 +2478,88 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      subscription_list: {
+        Row: {
+          billing_day: number | null
+          category_id: string | null
+          category_name_ar: string | null
+          category_name_en: string | null
+          created_at: string | null
+          currency: string | null
+          delivery_type: Database["public"]["Enums"]["delivery_type"] | null
+          effective_from: string | null
+          effective_to: string | null
+          enrollment_id: string | null
+          enrollment_status:
+            | Database["public"]["Enums"]["enrollment_status"]
+            | null
+          expected_sessions_per_cycle: number | null
+          id: string | null
+          monthly_amount_minor: number | null
+          next_due_date: string | null
+          open_minor: number | null
+          overdue_count: number | null
+          pricing_model: Database["public"]["Enums"]["pricing_model"] | null
+          pricing_notes: string | null
+          status: Database["public"]["Enums"]["subscription_status"] | null
+          student_id: string | null
+          student_name: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "enrollments_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "category_usage"
+            referencedColumns: ["category_id"]
+          },
+          {
+            foreignKeyName: "enrollments_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "course_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscriptions_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscriptions_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       attach_standard_triggers: {
         Args: { p_table: unknown }
         Returns: undefined
+      }
+      billing_anchor_on_or_before: {
+        Args: { p_billing_day: number; p_date: string }
+        Returns: string
       }
       business_today: { Args: Record<PropertyKey, never>; Returns: string }
       calendar_claim_jobs: {
@@ -2371,6 +2627,15 @@ export type Database = {
         }
         Returns: string
       }
+      change_subscription_price: {
+        Args: {
+          p_amount_minor: number
+          p_from: string
+          p_notes: string
+          p_subscription_id: string
+        }
+        Returns: string
+      }
       create_enrollment: {
         Args: {
           p_category_id: string
@@ -2407,9 +2672,25 @@ export type Database = {
         Args: { p_last_date: string; p_schedule_id: string }
         Returns: undefined
       }
+      generate_billing_periods: {
+        Args: { p_subscription_id?: string }
+        Returns: number
+      }
       generate_sessions: { Args: { p_schedule_id?: string }; Returns: number }
       local_to_instant: {
         Args: { p_date: string; p_time: string; p_tz: string }
+        Returns: string
+      }
+      record_payment: {
+        Args: {
+          p_amount_minor: number
+          p_billing_period_id: string
+          p_idempotency_key: string
+          p_notes: string
+          p_paid_on: string
+          p_payment_method_id: string
+          p_reference: string
+        }
         Returns: string
       }
       reschedule_session: {
@@ -2435,6 +2716,10 @@ export type Database = {
       }
       sync_session_participants: {
         Args: { p_session_ids?: string[] }
+        Returns: undefined
+      }
+      void_billing_period: {
+        Args: { p_billing_period_id: string; p_reason: string }
         Returns: undefined
       }
     }

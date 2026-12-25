@@ -5,6 +5,7 @@ import { ConfirmButton } from "@/components/data/confirm-button";
 import { PageHeader } from "@/components/layout/page-header";
 import { setEnrollmentArchived } from "@/features/enrollments/actions";
 import { EnrollmentForm } from "@/features/enrollments/enrollment-form";
+import { EnrollmentPricePanel } from "@/features/finance/enrollment-price-panel";
 import { enrollmentFormOptions } from "@/features/enrollments/enrollment-options";
 import { SchedulePanel } from "@/features/sessions/schedule-panel";
 import { requireStaff } from "@/server/auth/session";
@@ -38,6 +39,7 @@ export default async function EditEnrollmentPage({ params }: { params: Promise<{
           )
         }
       />
+      {!e.archived_at && <EnrollmentPricePanel enrollmentId={e.id} startsOn={e.starts_on ?? e.enrolled_on} />}
       <EnrollmentForm
         studentId={e.student_id}
         enrollment={{

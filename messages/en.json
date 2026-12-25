@@ -197,7 +197,11 @@
     "invalidTime": "Choose a time.",
     "invalidUrl": "Enter a full link starting with https://",
     "pastTime": "This time has already passed. Pick a later time.",
-    "pastDate": "This date has passed. Pick today or a later date."
+    "pastDate": "This date has passed. Pick today or a later date.",
+    "invalidAmount": "Enter an amount like 250 or 250.50.",
+    "billingDay": "Pick a day from 1 to 28.",
+    "futureDate": "This date can't be in the future.",
+    "overpay": "More than this month still owes."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -222,7 +226,21 @@
     "statusNotAllowed": "This status change isn't allowed. A session with attendance can't be cancelled, and a past cancelled session can't be restored.",
     "attendanceCancelled": "Attendance can't be recorded for a cancelled session.",
     "calendarNotConfigured": "Google Calendar isn't set up on this computer yet.",
-    "calendarSyncFailed": "Couldn't reach Google Calendar. Your changes are saved and will be sent later."
+    "calendarSyncFailed": "Couldn't reach Google Calendar. Your changes are saved and will be sent later.",
+    "finance": {
+      "overpay": "That is more than this month still owes. One payment covers one month.",
+      "hasPayments": "This month has payments. Void them first.",
+      "periodWaived": "This month is waived, so it can't take payments.",
+      "periodUnavailable": "This month is no longer open.",
+      "futureDate": "The payment date can't be in the future.",
+      "notBillingDate": "The new price must start on a billing date (the billing day).",
+      "changeTooEarly": "The new price must start after the current price started.",
+      "termEnded": "This price has already ended.",
+      "paidAfterChange": "A month after this date is already paid. Pick a later date or void that payment first.",
+      "subscriptionCancelled": "This subscription is cancelled.",
+      "overlap": "This course already has a price for these dates.",
+      "possibleDuplicate": "This looks like a payment you already recorded."
+    }
   },
   "toast": {
     "saved": "Saved.",
@@ -956,5 +974,168 @@
       "failed": "Connecting failed. Check the Google settings and try again.",
       "notConfigured": "Google Calendar isn't set up on this computer yet."
     }
+  },
+  "finance": {
+    "fields": {
+      "enrollment": "Course",
+      "monthlyAmount": "Monthly price",
+      "effectiveFrom": "Starts on",
+      "billingDay": "Billing day",
+      "sessionsPerMonth": "Lessons per month (optional)",
+      "notes": "Notes",
+      "newAmount": "New monthly price",
+      "changeFrom": "New price from",
+      "amount": "Amount",
+      "paidOn": "Paid on",
+      "method": "Method",
+      "reference": "Reference",
+      "reason": "Reason",
+      "kind": "Type"
+    },
+    "subscription": {
+      "new": "New subscription",
+      "newHint": "Set what this student pays each month. Each month is billed on the billing day and is due that day.",
+      "pickEnrollment": "Choose a student's course",
+      "billingDayHint": "Day of the month, 1 to 28. Defaults to the start day.",
+      "create": "Create subscription",
+      "changePrice": "Change price",
+      "changePriceHint": "The new price starts on a billing date. Months before it keep their price.",
+      "changeFromHint": "Must be a billing date (the billing day of a month).",
+      "pause": "Pause",
+      "pauseTitle": "Pause this subscription?",
+      "pauseBody": "No new months will be billed while it is paused. Months already billed stay as they are.",
+      "resume": "Resume",
+      "resumeTitle": "Resume billing?",
+      "resumeBody": "Billing starts again from the next billing date, and any missing month up to now is created.",
+      "cancel": "Cancel subscription",
+      "cancelTitle": "Cancel this subscription?",
+      "cancelBody": "No more months will be billed. Months and payments already recorded are kept.",
+      "terms": "Price history",
+      "termsHint": "Every price this student has had for this course. Old prices are kept for the record.",
+      "ended": "Ended",
+      "now": "now",
+      "fromTo": "{from} to {to}",
+      "billedOn": "Billed on day {day}",
+      "priceTitle": "Monthly price",
+      "perMonth": "per month",
+      "since": "since {date}",
+      "noPrice": "No price set yet, so no months are being billed.",
+      "setPrice": "Set monthly price",
+      "openMonths": "Months and payments",
+      "empty": "No subscriptions yet",
+      "emptyBody": "A subscription sets the monthly price for one student's course. Months are then billed automatically."
+    },
+    "month": {
+      "title": "Billing months",
+      "hint": "Each month shows what was owed, what was paid and what is left. New months appear a week before they are due.",
+      "dueOn": "due {date}",
+      "owed": "Owed",
+      "paid": "Paid",
+      "left": "Left",
+      "waivedBecause": "Waived: {reason}",
+      "waive": "Waive",
+      "waiveTitle": "Waive this month?",
+      "waiveHint": "The student won't owe anything for this month. The reason is kept.",
+      "void": "Remove month",
+      "voidTitle": "Remove this month?",
+      "voidHint": "Use this only for a month that should not have been billed. It is hidden from balances but kept in the history with the reason.",
+      "empty": "No months billed yet",
+      "emptyBody": "Months appear here automatically from the start date."
+    },
+    "payment": {
+      "one": "Payment",
+      "record": "Record payment",
+      "recordHint": "For {month}. Still owed: {remaining}.",
+      "referenceHint": "Receipt or transfer number, if any.",
+      "save": "Save payment",
+      "duplicateWarning": "A payment with the same amount and date is already recorded for this month. Is this a second payment?",
+      "saveAnyway": "Yes, save it",
+      "voidTitle": "Void this payment?",
+      "voidHint": "The payment stays in the history, crossed out, with your reason. The month will show as owed again.",
+      "listTitle": "Payments received",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "empty": "No payments in {month}",
+      "emptyBody": "Payments you record from a student's month appear here."
+    },
+    "adjustment": {
+      "add": "Discount or charge",
+      "hint": "For {month}. This changes what is owed for this month only.",
+      "discount": "Discount",
+      "discountHint": "Lowers what is owed",
+      "charge": "Extra charge",
+      "chargeHint": "Adds to what is owed",
+      "voidTitle": "Void this line?"
+    },
+    "status": {
+      "paid": "Paid",
+      "partial": "Partly paid",
+      "pending": "Not due yet",
+      "overdue": "Overdue",
+      "waived": "Waived"
+    },
+    "subStatus": {
+      "active": "Active",
+      "paused": "Paused",
+      "cancelled": "Cancelled",
+      "expired": "Ended"
+    },
+    "stats": {
+      "open": "Still owed",
+      "openContext": "All months not fully paid",
+      "overdue": "Overdue",
+      "overdueContext": "{count, plural, =0 {No overdue months} one {# month past due} other {# months past due}}",
+      "unpriced": "Courses without a price",
+      "unpricedContext": "Active or pending, not billed yet",
+      "received": "Received in {month}"
+    },
+    "statement": {
+      "open": "Statement",
+      "hint": "Every month charged, every discount and every payment for this student.",
+      "print": "Print",
+      "printedOn": "Statement printed on {date}",
+      "charged": "Charged",
+      "paid": "Paid",
+      "left": "Still owed",
+      "overdue": "Overdue months",
+      "empty": "No billing yet",
+      "emptyBody": "Set a monthly price on one of this student's courses to start billing."
+    },
+    "overdue": {
+      "title": "Overdue",
+      "hint": "Months past their due date that are not fully paid, oldest first."
+    },
+    "filters": {
+      "status": "Status",
+      "owing": "Owing",
+      "voided": "Voided",
+      "showVoided": "Show voided"
+    },
+    "columns": {
+      "student": "Student",
+      "course": "Course",
+      "monthly": "Monthly",
+      "billingDay": "Billing day",
+      "nextDue": "Next due",
+      "owed": "Owed now",
+      "status": "Status",
+      "paidOn": "Date",
+      "forMonth": "For month",
+      "method": "Method",
+      "amount": "Amount"
+    },
+    "toast": {
+      "subscriptionCreated": "Subscription created",
+      "priceChanged": "New price saved",
+      "paymentRecorded": "Payment recorded",
+      "adjustmentAdded": "Saved",
+      "voided": "Voided",
+      "waived": "Month waived",
+      "saved": "Saved"
+    },
+    "void": "Void",
+    "voided": "Voided",
+    "voidedBecause": "Voided: {reason}",
+    "voidHint": "It stays in the history, crossed out, with your reason."
   }
 }

@@ -174,3 +174,18 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Printing a statement: only the page content, no navigation or buttons. */
+@media print {
+  [data-slot="sidebar"],
+  [data-slot="sidebar-gap"],
+  [data-slot="sidebar-container"],
+  header,
+  button,
+  nav[aria-label] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

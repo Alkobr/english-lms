@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { AssessmentTable } from "@/features/assessments/assessment-table";
 import { EnrollmentTable } from "@/features/enrollments/enrollment-table";
 import { PlanTable } from "@/features/plans/plan-table";
+import { StudentStatement } from "@/features/finance/student-statement";
 import { StudentSessions } from "@/features/sessions/student-sessions";
 import { setStudentArchived } from "@/features/students/actions";
 import { ContactsCard, type ContactLink } from "@/features/students/contacts-card";
@@ -352,7 +353,7 @@ export default async function StudentProfilePage({
         />
       )}
       {tab === "progress" && <PlannedSection phase={6} />}
-      {tab === "payments" && <PlannedSection phase={5} module="payments" />}
+      {tab === "payments" && <StudentStatement studentId={id} studentName={student.full_name} />}
 
       {tab === "notes" && (
         <section className="rounded-lg border bg-card p-5">
