@@ -40,12 +40,12 @@ export function UserMenu({ account }: { account: AccountInfo }) {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton size="lg" aria-label={t("menu")} tooltip={account.name} className="data-[state=open]:bg-sidebar-accent">
               <Avatar className="size-8 rounded-md">
-                <AvatarFallback className="rounded-md bg-sidebar-accent text-xs font-medium text-white">
+                <AvatarFallback className="rounded-full bg-sidebar-accent text-xs font-semibold text-sidebar-accent-foreground">
                   {initials(account.name)}
                 </AvatarFallback>
               </Avatar>
               <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                <span className="truncate text-sm font-medium text-white" dir="auto">
+                <span className="truncate text-sm font-medium text-foreground" dir="auto">
                   {account.name}
                 </span>
                 <span className="truncate text-xs text-sidebar-foreground/75">{t(`roles.${account.role}`)}</span>

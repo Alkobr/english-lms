@@ -4,68 +4,71 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design tokens: "Study". See docs/design-system.md.
- * - Navy-charcoal sidebar is the only dark surface.
- * - Warm neutral workspace, white working surfaces, sunken tone for table headers.
- * - Ultramarine is the single action colour (actions, links, focus, selection).
+ * Design tokens: "Friendly school". See docs/design-system.md.
+ * - Warm cream workspace, white cards with a soft shadow, white sidebar that stays in the background.
+ * - Violet is the single action colour (actions, links, focus, selection).
  * - Status colours carry meaning only. The CEFR ramp is the one decorative scale, and it is data.
+ * - Round shapes: cards 18px, controls 12px, buttons are pills.
  * Components use these tokens only, never raw colour values.
  */
 :root {
-  --radius: 0.625rem; /* panels 10px; controls use radius-md (6px); chips 4px */
+  --radius: 1.125rem;
 
-  --background: #f6f5f1;
-  --foreground: #1a1d29;
+  --background: #fbf7f0;
+  --foreground: #231d33;
   --card: #ffffff;
-  --card-foreground: #1a1d29;
+  --card-foreground: #231d33;
   --popover: #ffffff;
-  --popover-foreground: #1a1d29;
-  --surface-sunken: #f1efe9;
+  --popover-foreground: #231d33;
+  --surface-sunken: #f7f2e9;
 
-  --primary: #2f43d8;
-  --primary-hover: #2536b8;
+  --primary: #5b3df5;
+  --primary-hover: #4a2ee0;
   --primary-foreground: #ffffff;
-  --secondary: #efede7;
-  --secondary-foreground: #1a1d29;
-  --muted: #efede7;
-  --muted-foreground: #5f6372;
-  --accent: #eceefc;
-  --accent-foreground: #2536b8;
-  --destructive: #c8312b;
-  --border: #e3e1da;
-  --input: #d6d3ca;
-  --ring: #2f43d8;
-  --marker: #e0533d;
+  --secondary: #f3eee5;
+  --secondary-foreground: #231d33;
+  --muted: #f3eee5;
+  --muted-foreground: #6f6884;
+  --accent: #efeaff;
+  --accent-foreground: #4527d4;
+  --destructive: #d23a32;
+  --border: #ede7dc;
+  --input: #e3dccf;
+  --ring: #5b3df5;
+  --marker: #f26b3a;
 
-  --success: #18794e;
-  --success-soft: #e7f4ec;
-  --warning: #9a5b00;
-  --warning-soft: #fbf1dc;
+  --success: #16794a;
+  --success-soft: #e3f6ea;
+  --warning: #9a5800;
+  --warning-soft: #fdf1d8;
   --danger: #c8312b;
-  --danger-soft: #fbe9e7;
+  --danger-soft: #fde8e6;
   --info: #1f63b8;
-  --info-soft: #e6effa;
+  --info-soft: #e5effb;
 
-  --cefr-a1: #e9ecfd;
-  --cefr-a2: #cdd3fa;
-  --cefr-b1: #a3aef4;
-  --cefr-b2: #6575e6;
-  --cefr-c1: #2f43d8;
-  --cefr-c2: #18237a;
+  --cefr-a1: #f1edff;
+  --cefr-a2: #ddd4ff;
+  --cefr-b1: #bba9fb;
+  --cefr-b2: #8a6ff7;
+  --cefr-c1: #5b3df5;
+  --cefr-c2: #2f1d8f;
 
-  --sidebar: #141826;
-  --sidebar-foreground: #c3c7d4;
-  --sidebar-primary: #8f9cf5;
+  --shadow-card: 0 1px 2px rgb(35 29 51 / 0.04), 0 8px 24px -14px rgb(35 29 51 / 0.14);
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #5b5470;
+  --sidebar-primary: #5b3df5;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #222839;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #262c3d;
-  --sidebar-ring: #8f9cf5;
+  --sidebar-accent: #efeaff;
+  --sidebar-accent-foreground: #4527d4;
+  --sidebar-border: #ede7dc;
+  --sidebar-ring: #5b3df5;
 }
 
 @theme inline {
-  --font-sans: var(--font-body-en), var(--font-body-ar), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-title), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow-card);
   --color-marker: var(--marker);
   --color-surface-sunken: var(--surface-sunken);
   --color-primary-hover: var(--primary-hover);
@@ -109,16 +112,12 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius-lg: var(--radius);
-  --radius-xl: 14px;
+  --radius-xl: 22px;
 }
 
-/* Arabic text reads best in the Arabic face first. */
-html[lang="ar"] {
-  --font-sans: var(--font-body-ar), var(--font-body-en), ui-sans-serif, system-ui, sans-serif;
-}
 
 @layer base {
   * {
@@ -128,12 +127,13 @@ html[lang="ar"] {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
   }
-  /* Small card labels (h2.text-sm) stay in the body face; Markazi needs size to read well. */
   h1,
-  h2:not(.text-sm):not(.panel-title),
+  h2,
+  h3,
   .font-display {
     font-family: var(--font-display);
     letter-spacing: 0;
+    font-weight: 600;
   }
   ::selection {
     background: var(--accent);

@@ -1,25 +1,30 @@
-# Design system: "Study"
+# Design system: "Friendly school"
 
+Chosen by Osama on 2026-12-25 from three researched directions (calm / friendly school / editorial).
 The app is a working tool for one teacher, used every day, in Arabic first and English second.
-It should feel like a calm, well-organised study: dense where it needs to be, clear about what
-needs doing, and clearly not a generic template.
+It should feel warm and inviting like a good classroom, while staying clear about what needs doing.
 
-Source of truth for values: `src/app/globals.css`. Full audit and rationale: the
-"English LMS redesign" doc linked from the redesign pull request.
+Source of truth for values: `src/app/globals.css`.
 
 ## Principles
 
-1. **Content first.** Tables and forms are the product. No decorative icons, no icon bubbles,
-   no gradients, no glass, no cards inside cards. Shadows only on overlays (menus, dialogs).
-2. **One action colour.** Ultramarine marks what you can do: buttons, links, focus, active
-   filters, the active nav item. Everything else is ink on a warm workspace.
-3. **Colour means something.** Status colours are only for status. The CEFR ladder is the one
-   memorable visual element, and it still carries meaning (deeper = higher level).
-4. **Real data only.** Figures come from stored records. No invented trends, no sample numbers
-   outside the development-only `/design-preview` page. Modules that are not built yet say so
-   and list what they will do; they never show fake controls.
-5. **Arabic is not a translation.** Logical properties (start/end) everywhere, tested right to
-   left, Western digits. The CEFR ladder always reads A1 to C2 left to right.
+1. **Content first.** Tables and forms are the product. No gradients, no glass, no cards inside cards.
+2. **One action colour.** Violet `#5b3df5` marks what you can do: buttons, links, focus, active
+   filters, the active nav item. Secondary actions are neutral.
+3. **The sidebar stays in the background.** White, muted text; the active item is a soft violet pill.
+4. **Soft and round.** Cream workspace `#fbf7f0`, white cards (18px radius, soft shadow, faint border),
+   controls 12px, buttons are pills.
+5. **One typeface.** Rubik for Arabic and Latin, titles and body (400/500/600/700). No letter spacing on Arabic.
+6. **Colour means something.** Status colours are only for status. The CEFR ramp (violet, light to deep) is data.
+7. **Real data only.** No sample numbers outside the development-only `/design-preview` page.
+8. **Arabic is not a translation.** Logical properties (start/end), tested right to left, Western digits.
+
+Research used: Linear's 2024 refresh notes (dim navigation, fewer borders), "why shadcn looks generic"
+(change neutrals, radius, font and add one signature token: here the soft card shadow), Arabic RTL
+guides (screen-ready Arabic face, extra line height, no tracking), SaaSFrame 2026 dashboard patterns
+(one primary question, actions beside data, 3-5 headline numbers).
+
+The token table below is from the previous "Study" system; values now live in globals.css.
 
 ## Colour tokens
 

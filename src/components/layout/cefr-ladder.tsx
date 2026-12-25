@@ -9,7 +9,7 @@ export function CefrLadder() {
       {CEFR_LEVELS.map((level, i) => (
         <div key={level} className="flex flex-1 flex-col items-start gap-2">
           <span className="font-display text-sm font-medium text-white/70">{level}</span>
-          <div className={`w-full rounded-t-md ${fill[i]} ${i === 5 ? "ring-1 ring-white/25" : ""}`} style={{ height: `${(i + 1) * 15}%`, minHeight: 24 + i * 34 }} />
+          <div className={`w-full rounded-t-xl ${i === 5 ? "bg-white" : fill[i]}`} style={{ height: `${(i + 1) * 15}%`, minHeight: 24 + i * 34 }} />
         </div>
       ))}
     </div>

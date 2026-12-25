@@ -35,7 +35,7 @@ export function AppSidebar({ account }: { account: AccountInfo }) {
               <Link href="/dashboard">
                 <BrandMark />
                 <span className="flex min-w-0 flex-col leading-tight">
-                  <span className="truncate font-display text-lg leading-none font-semibold text-white">{tApp("name")}</span>
+                  <span className="truncate text-base leading-tight font-semibold text-foreground">{tApp("name")}</span>
                   <span className="truncate text-xs text-sidebar-foreground/70">{tApp("tagline")}</span>
                 </span>
               </Link>
@@ -59,7 +59,7 @@ export function AppSidebar({ account }: { account: AccountInfo }) {
                         asChild
                         isActive={active}
                         tooltip={label}
-                        className="relative text-sidebar-foreground before:absolute before:inset-y-2 before:start-0 before:w-[3px] before:rounded-e-full before:bg-sidebar-primary before:opacity-0 before:transition-opacity data-[active=true]:text-white data-[active=true]:before:opacity-100 group-data-[collapsible=icon]:before:hidden"
+                        className="h-10 rounded-md font-medium text-sidebar-foreground hover:bg-muted hover:text-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:font-semibold data-[active=true]:text-sidebar-accent-foreground"
                       >
                         <Link href={item.href} aria-current={active ? "page" : undefined}>
                           <item.icon aria-hidden />

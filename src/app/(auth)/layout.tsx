@@ -21,7 +21,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           <div className="mx-auto w-full max-w-sm">{children}</div>
         </main>
       </div>
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-12 text-white lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-cefr-c2 p-12 text-white lg:flex">
         <div className="max-w-md space-y-3">
           <p className="font-display text-5xl leading-none font-semibold">{t("auth.panelTitle")}</p>
           <p className="text-base text-white/70">{t("auth.panelBody")}</p>
