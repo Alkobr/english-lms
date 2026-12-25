@@ -89,4 +89,8 @@ const known = new Set([
   "invalidUrl",
   "pastTime",
   "pastDate",
+  "invalidAmount",
+  "billingDay",
+  "futureDate",
+  "overpay",
 ]);

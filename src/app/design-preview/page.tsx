@@ -27,6 +27,7 @@ import { MonthGrid, TimeGrid } from "@/features/sessions/calendar-views";
 import { SessionForm } from "@/features/sessions/session-form";
 import { SessionList } from "@/features/sessions/session-list";
 import { AttendanceForm } from "@/features/sessions/session-controls";
+import { BillingMonths } from "@/features/finance/billing-months";
 import type { Locale } from "@/i18n/config";
 import { businessToday } from "@/lib/dates";
 import { addDays, weekDays } from "@/lib/schedule";
@@ -196,6 +197,28 @@ export default async function DesignPreview() {
           </section>
           <section className="max-w-5xl" id="session-form">
             <SessionForm targetOptions={[{ value: "e:1", label: "Lina Haddad", hint: "Conversation", group: "Individual" }, { value: "g:1", label: "G-A2 · Evening", group: "Groups" }]} studentOptions={[]} defaults={{ date: today }} defaultDuration={60} cancelHref="/design-preview" />
+          </section>
+          <section className="max-w-5xl space-y-4" id="finance">
+            <StatGrid className="md:grid-cols-4 xl:grid-cols-4">
+              <StatCard label="Charged" value="₪900" />
+              <StatCard label="Paid" value="₪550" />
+              <StatCard label="Still owed" value="₪350" tone="attention" />
+              <StatCard label="Overdue months" value={1} context="₪200" tone="attention" />
+            </StatGrid>
+            <BillingMonths
+              methods={[{ value: "m1", label: "Cash" }]}
+              months={[
+                { billing_period_id: "b3", subscription_id: "s", enrollment_id: "e", student_id: "1", student_name: "Lina Haddad", period_start: addDays(today, 5), period_end: addDays(today, 34), due_date: addDays(today, 5), currency: "ILS", total_due_minor: 35000, paid_minor: 0, remaining_minor: 35000, status: "pending", waived: false, waive_reason: null, notes: null, category_name_en: "Conversation", category_name_ar: "محادثة", adjustment_count: 0 },
+                { billing_period_id: "b2", subscription_id: "s", enrollment_id: "e", student_id: "1", student_name: "Lina Haddad", period_start: addDays(today, -25), period_end: addDays(today, 4), due_date: addDays(today, -25), currency: "ILS", total_due_minor: 25000, paid_minor: 5000, remaining_minor: 20000, status: "overdue", waived: false, waive_reason: null, notes: null, category_name_en: "Conversation", category_name_ar: "محادثة", adjustment_count: 1 },
+                { billing_period_id: "b1", subscription_id: "s", enrollment_id: "e", student_id: "1", student_name: "Lina Haddad", period_start: addDays(today, -55), period_end: addDays(today, -26), due_date: addDays(today, -55), currency: "ILS", total_due_minor: 30000, paid_minor: 30000, remaining_minor: 0, status: "paid", waived: false, waive_reason: null, notes: null, category_name_en: "Conversation", category_name_ar: "محادثة", adjustment_count: 0 },
+              ]}
+              adjustments={[{ id: "a1", billing_period_id: "b2", amount_minor: -5000, reason: "Sibling discount", voided_at: null, void_reason: null }]}
+              payments={[
+                { id: "p1", billing_period_id: "b2", enrollment_id: "e", student_id: "1", student_name: "Lina Haddad", amount_minor: 5000, currency: "ILS", paid_on: addDays(today, -20), payment_method_id: "m1", method_name_en: "Cash", method_name_ar: "نقدًا", reference: null, notes: null, voided_at: null, void_reason: null, created_at: null, period_start: null, period_end: null, category_name_en: null, category_name_ar: null },
+                { id: "p0", billing_period_id: "b1", enrollment_id: "e", student_id: "1", student_name: "Lina Haddad", amount_minor: 30000, currency: "ILS", paid_on: addDays(today, -54), payment_method_id: "m1", method_name_en: "Bank transfer", method_name_ar: "تحويل بنكي", reference: "TR-2231", notes: null, voided_at: null, void_reason: null, created_at: null, period_start: null, period_end: null, category_name_en: null, category_name_ar: null },
+                { id: "p9", billing_period_id: "b1", enrollment_id: "e", student_id: "1", student_name: "Lina Haddad", amount_minor: 30000, currency: "ILS", paid_on: addDays(today, -54), payment_method_id: "m1", method_name_en: "Cash", method_name_ar: "نقدًا", reference: null, notes: null, voided_at: "x", void_reason: "Entered twice", created_at: null, period_start: null, period_end: null, category_name_en: null, category_name_ar: null },
+              ]}
+            />
           </section>
           <section className="max-w-3xl">
             <GroupForm group={{ id: null, code: "", name: "", category_id: null, cefr_level: null, objectives: null, status: "forming", created_on: null, notes: null }} categoryOptions={[{ value: "c", label: "Conversation" }]} />

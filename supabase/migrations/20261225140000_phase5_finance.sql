@@ -190,7 +190,105 @@ join public.billing_periods bp on bp.id = p.billing_period_id
 join public.enrollments e on e.id = p.enrollment_id
 join public.course_categories c on c.id = e.category_id;
 
+-- Records one payment for one billing month in one step. The month is locked so two clicks cannot
+-- both pass the checks. Refuses: a voided or waived month, a date in the future, and more money than
+-- the month still owes (one payment belongs to one month, D11). The same idempotency key returns
+-- the payment already saved instead of creating a second one.
+create or replace function public.record_payment(
+  p_billing_period_id uuid,
+  p_amount_minor bigint,
+  p_paid_on date,
+  p_payment_method_id uuid,
+  p_reference text,
+  p_notes text,
+  p_idempotency_key uuid
+)
+returns uuid
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  v_existing uuid;
+  v_period public.billing_periods;
+  v_remaining bigint;
+  v_id uuid;
+begin
+  select id into v_existing from public.payments where idempotency_key = p_idempotency_key;
+  if v_existing is not null then
+    return v_existing;
+  end if;
+
+  select * into v_period from public.billing_periods where id = p_billing_period_id for update;
+  if v_period.id is null or v_period.voided_at is not null then
+    raise exception 'period_unavailable' using errcode = '23514';
+  end if;
+  if v_period.waived then
+    raise exception 'period_waived' using errcode = '23514';
+  end if;
+  if p_amount_minor is null or p_amount_minor <= 0 then
+    raise exception 'amount_invalid' using errcode = '23514';
+  end if;
+  if p_paid_on > public.business_today() then
+    raise exception 'future_date' using errcode = '23514';
+  end if;
+
+  select b.remaining_minor into v_remaining from public.billing_period_balances b where b.billing_period_id = p_billing_period_id;
+  if p_amount_minor > coalesce(v_remaining, 0) then
+    raise exception 'overpay' using errcode = '23514';
+  end if;
+
+  insert into public.payments (billing_period_id, enrollment_id, student_id, amount_minor, paid_on, payment_method_id, reference, notes, idempotency_key)
+  values (p_billing_period_id, v_period.enrollment_id, v_period.student_id, p_amount_minor, p_paid_on, p_payment_method_id,
+          nullif(trim(p_reference), ''), nullif(trim(p_notes), ''), p_idempotency_key)
+  returning id into v_id;
+  return v_id;
+end;
+$$;
+
+-- Voids a billing month with a reason. Refused while it still has a payment that is not voided,
+-- so money received is never hidden.
+create or replace function public.void_billing_period(p_billing_period_id uuid, p_reason text)
+returns void
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  if coalesce(trim(p_reason), '') = '' then
+    raise exception 'reason_required' using errcode = '23514';
+  end if;
+  perform 1 from public.billing_periods where id = p_billing_period_id for update;
+  if exists (select 1 from public.payments where billing_period_id = p_billing_period_id and voided_at is null) then
+    raise exception 'has_payments' using errcode = '23514';
+  end if;
+  update public.billing_periods
+  set voided_at = now(), void_reason = trim(p_reason)
+  where id = p_billing_period_id and voided_at is null;
+end;
+$$;
+
 revoke execute on function public.generate_billing_periods(uuid) from anon;
+revoke execute on function public.record_payment(uuid, bigint, date, uuid, text, text, uuid) from anon;
+revoke execute on function public.void_billing_period(uuid, text) from anon;
 revoke execute on function public.change_subscription_price(uuid, date, bigint, text) from anon;
 
 select cron.schedule('generate-billing-daily', '20 0 * * *', $$select public.generate_billing_periods()$$);
+
+-- Billing months with who, what and why, for subscription pages, statements and the payments page.
+create or replace view public.billing_month_list
+with (security_invoker = true) as
+select
+  b.*,
+  bp.waived,
+  bp.waive_reason,
+  bp.notes,
+  st.full_name as student_name,
+  c.name_en as category_name_en,
+  c.name_ar as category_name_ar,
+  (select count(*) from public.billing_adjustments ba where ba.billing_period_id = b.billing_period_id and ba.voided_at is null)::int as adjustment_count
+from public.billing_period_balances b
+join public.billing_periods bp on bp.id = b.billing_period_id
+join public.students st on st.id = b.student_id
+join public.enrollments e on e.id = b.enrollment_id
+join public.course_categories c on c.id = e.category_id;

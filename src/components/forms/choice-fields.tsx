@@ -87,7 +87,8 @@ export function ComboboxField<T extends FieldValues>({
   control,
   options,
   placeholder,
-}: Base<T> & { options: ChoiceOption[]; placeholder: string }) {
+  onValueChange,
+}: Base<T> & { options: ChoiceOption[]; placeholder: string; onValueChange?: (value: string) => void }) {
   const id = `f-${name}`;
   const t = useTranslations("common");
   const [open, setOpen] = useState(false);
@@ -144,6 +145,7 @@ export function ComboboxField<T extends FieldValues>({
                               value={o.value}
                               onSelect={() => {
                                 field.onChange(o.value);
+                                onValueChange?.(o.value);
                                 setOpen(false);
                               }}
                             >
