@@ -12,7 +12,11 @@ import {
   weekStartOf,
   weekdayOf,
 } from "@/lib/schedule";
-import { sessionFormSchema, scheduleSchema, attendanceSchema } from "@/features/sessions/schemas";
+import { sessionFormSchema, scheduleSchema, attendanceSchema, rescheduleSchema } from "@/features/sessions/schemas";
+import { businessToday } from "@/lib/dates";
+import { isPastLocal, minStartTime } from "@/lib/schedule";
+
+const future = addDays(businessToday(), 3);
 
 describe("calendar dates", () => {
   it("adds days across month and year ends", () => {
@@ -74,7 +78,7 @@ describe("session schemas", () => {
     weekday: "1",
     start_time: "16:30",
     duration_minutes: "60",
-    effective_from: "2026-12-28",
+    effective_from: future,
   };
 
   it("accepts a weekly slot for one owner", () => {
@@ -89,7 +93,7 @@ describe("session schemas", () => {
   });
 
   it("needs a student for an assessment and an enrollment or group for a lesson", () => {
-    const s = { date: "2026-12-28", start_time: "10:00", duration_minutes: "45", force: false };
+    const s = { date: future, start_time: "10:00", duration_minutes: "45", force: false };
     expect(sessionFormSchema.safeParse({ ...s, session_type: "assessment" }).success).toBe(false);
     expect(
       sessionFormSchema.safeParse({ ...s, session_type: "assessment", student_id: "6f1c1a8e-8d1a-4a43-9a52-0c8a8e1f2b3c" }).success,
@@ -101,5 +105,30 @@ describe("session schemas", () => {
     const id = "6f1c1a8e-8d1a-4a43-9a52-0c8a8e1f2b3c";
     expect(attendanceSchema.safeParse({ session_id: id, rows: [{ id, attendance: "present" }] }).success).toBe(true);
     expect(attendanceSchema.safeParse({ session_id: id, rows: [{ id, attendance: "maybe" }] }).success).toBe(false);
+  });
+});
+
+describe("no booking in the past", () => {
+  const now = new Date("2026-12-25T13:31:00Z"); // 15:31 in Palestine
+
+  it("offers only later times today, everything on later days", () => {
+    expect(minStartTime("2026-12-25", now)).toBe("15:45");
+    expect(minStartTime("2026-12-26", now)).toBeUndefined();
+    expect(minStartTime("2026-12-24", now)).toBe("24:00");
+  });
+
+  it("knows which local times have passed", () => {
+    expect(isPastLocal("2026-12-25", "15:30", now)).toBe(true);
+    expect(isPastLocal("2026-12-25", "15:45", now)).toBe(false);
+    expect(isPastLocal("2026-12-24", "23:00", now)).toBe(true);
+  });
+
+  it("refuses a past date or time when booking or moving", () => {
+    const id = "6f1c1a8e-8d1a-4a43-9a52-0c8a8e1f2b3c";
+    const yesterday = addDays(businessToday(), -1);
+    const r = rescheduleSchema.safeParse({ session_id: id, date: yesterday, start_time: "10:00", duration_minutes: 60 });
+    expect(r.success).toBe(false);
+    expect(r.error?.issues[0].message).toBe("pastDate");
+    expect(scheduleSchema.safeParse({ weekday: "1", start_time: "16:30", duration_minutes: "60", effective_from: yesterday, group_id: id }).success).toBe(false);
   });
 });

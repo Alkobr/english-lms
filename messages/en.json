@@ -144,7 +144,10 @@
     "phaseLater": "This tab is built in Phase {phase}.",
     "details": "Details",
     "pickDate": "Pick a date",
-    "clearDate": "Clear date"
+    "clearDate": "Clear date",
+    "pickTime": "Pick a time",
+    "typeToSearch": "Type to search…",
+    "noMatches": "No matches."
   },
   "actions": {
     "save": "Save",
@@ -192,7 +195,9 @@
     "contactRequired": "Add at least a phone, an email or a social account.",
     "codeFormat": "Use lowercase English letters, numbers and _ only.",
     "invalidTime": "Choose a time.",
-    "invalidUrl": "Enter a full link starting with https://"
+    "invalidUrl": "Enter a full link starting with https://",
+    "pastTime": "This time has already passed. Pick a later time.",
+    "pastDate": "This date has passed. Pick today or a later date."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -809,7 +814,20 @@
       "noTargets": "No active individual enrollments or groups yet.",
       "when": "When",
       "where": "Where",
-      "timeZone": "Times are Palestine time (Asia/Hebron)."
+      "timeZone": "Times are Palestine time (Asia/Hebron).",
+      "typeHint": {
+        "lesson": "A regular lesson",
+        "makeup": "Replaces a missed lesson",
+        "assessment": "Free placement test"
+      },
+      "otherLength": "Other length in minutes",
+      "more": "Add a title or notes",
+      "titleHint": "Shown instead of the student or group name.",
+      "summary": "Summary",
+      "notChosen": "Not chosen yet",
+      "book": "Book session",
+      "individuals": "Individual students",
+      "groups": "Groups"
     },
     "conflict": {
       "title": "This overlaps {count, plural, one {another session} other {# other sessions}}",
@@ -850,7 +868,9 @@
         "day": "Day",
         "month": "Month",
         "list": "List"
-      }
+      },
+      "bookAt": "Book a session on {when}",
+      "clickHint": "Click an empty time to book a session there, or a session to open it."
     },
     "schedule": {
       "title": "Weekly times",

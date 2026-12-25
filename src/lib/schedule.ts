@@ -171,3 +171,22 @@ export function durationMinutes(startsAt: string, endsAt: string): number {
 }
 
 export const TIME_OF_DAY = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+/**
+ * Earliest start time that can still be booked on `date`: the next quarter hour from now when the
+ * date is today, "24:00" (nothing) for a past date, and no limit for future dates.
+ */
+export function minStartTime(date: string, now: Date = new Date()): string | undefined {
+  const local = localParts(now);
+  if (date > local.date) return undefined;
+  if (date < local.date) return "24:00";
+  const next = Math.ceil((local.minutes + 1) / 15) * 15;
+  if (next >= 24 * 60) return "24:00";
+  return `${String(Math.floor(next / 60)).padStart(2, "0")}:${String(next % 60).padStart(2, "0")}`;
+}
+
+/** True when a local date + time is already in the past (or right now). */
+export function isPastLocal(date: string, time: string, now: Date = new Date()): boolean {
+  const local = localParts(now);
+  return date < local.date || (date === local.date && time <= local.time);
+}

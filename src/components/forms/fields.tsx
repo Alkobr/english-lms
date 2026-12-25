@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useLocale } from "next-intl";
-import { CalendarDays, X } from "lucide-react";
+import { CalendarDays, Clock, X } from "lucide-react";
 import { format } from "date-fns";
 import { ar as arLocale, enGB } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
@@ -208,10 +208,13 @@ export function DateField<T extends FieldValues>({
   className,
   control,
   yearRange,
+  minDate,
 }: BaseProps<T> & {
   control: Control<T>;
   /** Show month and year dropdowns over this range (for birth dates). */
   yearRange?: [number, number];
+  /** Earliest date that can be picked (YYYY-MM-DD). */
+  minDate?: string;
 }) {
   const id = `f-${name}`;
   const locale = useLocale();
@@ -259,6 +262,7 @@ export function DateField<T extends FieldValues>({
                   numerals="latn"
                   formatters={locale === "ar" ? { formatWeekdayName: (d) => format(d, "EEEEE", { locale: arLocale }) } : undefined}
                   selected={value ? isoToDate(value) : undefined}
+                  disabled={minDate ? { before: isoToDate(minDate) } : undefined}
                   defaultMonth={value ? isoToDate(value) : yearRange ? new Date(yearRange[1] - 10, 0, 1) : undefined}
                   captionLayout={yearRange ? "dropdown" : "label"}
                   startMonth={yearRange ? new Date(yearRange[0], 0) : undefined}
@@ -280,14 +284,13 @@ export function DateField<T extends FieldValues>({
   );
 }
 
-const QUARTER_HOURS = Array.from({ length: (24 - 6) * 4 }, (_, i) => {
-  const minutes = 6 * 60 + i * 15;
-  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-});
+const HOURS = Array.from({ length: 24 - 6 }, (_, i) => 6 + i);
+const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Time of day as "HH:MM" (24-hour, Western digits), picked from quarter hours. A list instead of the
- * browser time input, whose 12/24-hour format and direction follow the OS rather than the app.
+ * Time of day as "HH:MM" (24-hour, Western digits). A grid of quarter hours, one row per hour, in a
+ * popover: quicker to scan than a long list, and the same in both languages. Times before
+ * `minTime` (for example, earlier today) are shown but cannot be picked.
  */
 export function TimeField<T extends FieldValues>({
   name,
@@ -297,8 +300,11 @@ export function TimeField<T extends FieldValues>({
   required,
   className,
   control,
-}: BaseProps<T> & { control: Control<T> }) {
+  minTime,
+}: BaseProps<T> & { control: Control<T>; minTime?: string }) {
   const id = `f-${name}`;
+  const tc = useTranslations("common");
+  const [open, setOpen] = useState(false);
   return (
     <Field className={className} data-invalid={Boolean(error) || undefined}>
       <FieldLabel htmlFor={id}>
@@ -310,27 +316,65 @@ export function TimeField<T extends FieldValues>({
         name={name}
         render={({ field }) => {
           const value = typeof field.value === "string" ? field.value.slice(0, 5) : "";
-          const options = value && !QUARTER_HOURS.includes(value) ? [...QUARTER_HOURS, value].sort() : QUARTER_HOURS;
+          const tooEarly = Boolean(value && minTime && value < minTime);
           return (
-            <Select value={value} onValueChange={field.onChange}>
-              <SelectTrigger
-                id={id}
-                dir="ltr"
-                className="w-full tabular-nums sm:w-32"
-                aria-invalid={Boolean(error) || undefined}
-                aria-describedby={error ? `${id}-error` : undefined}
-                onBlur={field.onBlur}
-              >
-                <SelectValue placeholder="--:--" />
-              </SelectTrigger>
-              <SelectContent className="max-h-72">
-                {options.map((o) => (
-                  <SelectItem key={o} value={o} className="tabular-nums">
-                    {o}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <Popover open={open} onOpenChange={setOpen}>
+              <PopoverTrigger asChild>
+                <Button
+                  id={id}
+                  type="button"
+                  variant="outline"
+                  className={cn("h-9 w-full justify-start gap-2 px-3 font-normal tabular-nums sm:w-36", !value && "text-muted-foreground")}
+                  aria-invalid={Boolean(error) || tooEarly || undefined}
+                  aria-describedby={error ? `${id}-error` : undefined}
+                >
+                  <Clock aria-hidden className="text-muted-foreground" />
+                  <span dir="ltr">{value || tc("pickTime")}</span>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <div
+                  className="max-h-80 overflow-y-auto p-2"
+                  dir="ltr"
+                  role="listbox"
+                  aria-label={label}
+                  ref={(el) => {
+                    const target = el?.querySelector<HTMLElement>('[aria-selected="true"], button:not(:disabled)');
+                    target?.scrollIntoView({ block: "center" });
+                  }}
+                >
+                  {HOURS.map((h) => (
+                    <div key={h} className="flex items-center gap-1 py-0.5">
+                      <span className="w-8 shrink-0 text-end text-[11px] text-muted-foreground tabular-nums">{pad(h)}</span>
+                      {[0, 15, 30, 45].map((m) => {
+                        const t = `${pad(h)}:${pad(m)}`;
+                        const selected = t === value;
+                        const disabled = Boolean(minTime && t < minTime);
+                        return (
+                          <button
+                            key={t}
+                            type="button"
+                            role="option"
+                            aria-selected={selected}
+                            disabled={disabled}
+                            onClick={() => {
+                              field.onChange(t);
+                              setOpen(false);
+                            }}
+                            className={cn(
+                              "h-8 w-14 rounded-md text-sm tabular-nums transition-colors hover:bg-accent disabled:pointer-events-none disabled:opacity-30",
+                              selected && "bg-primary text-primary-foreground hover:bg-primary",
+                            )}
+                          >
+                            {t}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </PopoverContent>
+            </Popover>
           );
         }}
       />

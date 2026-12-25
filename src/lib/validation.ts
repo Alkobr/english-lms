@@ -87,4 +87,6 @@ const known = new Set([
   "codeFormat",
   "invalidTime",
   "invalidUrl",
+  "pastTime",
+  "pastDate",
 ]);

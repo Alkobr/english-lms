@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { optionalDate, optionalText, optionalUuid, requiredDate } from "@/lib/validation";
-import { TIME_OF_DAY } from "@/lib/schedule";
+import { isPastLocal, TIME_OF_DAY } from "@/lib/schedule";
+import { businessToday } from "@/lib/dates";
 
 export const SESSION_TYPES = ["lesson", "makeup", "assessment"] as const;
 export const ATTENDANCE = ["pending", "present", "late", "absent", "excused"] as const;
@@ -40,6 +41,7 @@ export const scheduleSchema = z
     meeting_url: optionalUrl,
   })
   .superRefine((v, ctx) => {
+    if (v.effective_from < businessToday()) ctx.addIssue({ code: "custom", path: ["effective_from"], message: "pastDate" });
     if (Boolean(v.enrollment_id) === Boolean(v.group_id)) ctx.addIssue({ code: "custom", path: ["_form"], message: "invalid" });
     if (v.effective_until && v.effective_until < v.effective_from) {
       ctx.addIssue({ code: "custom", path: ["effective_until"], message: "endBeforeStart" });
@@ -78,6 +80,7 @@ export const sessionFormSchema = z
     force: z.boolean().optional(),
   })
   .superRefine((v, ctx) => {
+    notInPast(v, ctx);
     if (v.session_type === "assessment") {
       if (!v.student_id) ctx.addIssue({ code: "custom", path: ["student_id"], message: "required" });
     } else if (!v.target || !/^(e|g):[0-9a-f-]{36}$/i.test(v.target)) {
@@ -85,13 +88,22 @@ export const sessionFormSchema = z
     }
   });
 
-export const rescheduleSchema = z.object({
-  session_id: z.uuid(),
-  date: requiredDate,
-  start_time: timeOfDay,
-  duration_minutes: duration,
-  force: z.boolean().optional(),
-});
+/** A session can only be booked or moved to a time that hasn't passed yet. */
+function notInPast(v: { date: string; start_time: string }, ctx: z.RefinementCtx) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.date) || !TIME_OF_DAY.test(v.start_time)) return;
+  if (v.date < businessToday()) ctx.addIssue({ code: "custom", path: ["date"], message: "pastDate" });
+  else if (isPastLocal(v.date, v.start_time)) ctx.addIssue({ code: "custom", path: ["start_time"], message: "pastTime" });
+}
+
+export const rescheduleSchema = z
+  .object({
+    session_id: z.uuid(),
+    date: requiredDate,
+    start_time: timeOfDay,
+    duration_minutes: duration,
+    force: z.boolean().optional(),
+  })
+  .superRefine(notInPast);
 
 export const statusSchema = z
   .object({
