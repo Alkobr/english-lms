@@ -45,7 +45,9 @@ export function AddMemberDialog({
         <form onSubmit={onSubmit} noValidate className="space-y-4">
           <DialogHeader>
             <DialogTitle>{t("groups.addMember")}</DialogTitle>
-            <DialogDescription dir="auto">{studentName}</DialogDescription>
+            <DialogDescription>
+              <bdi>{studentName}</bdi>
+            </DialogDescription>
           </DialogHeader>
           <DateField control={form.control} name="joined_on" required label={t("groups.fields.joinedOn")} error={errorOf("joined_on")} />
           <DialogFooter>

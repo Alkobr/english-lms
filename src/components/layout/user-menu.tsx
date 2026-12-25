@@ -66,7 +66,7 @@ export function UserMenu({ account }: { account: AccountInfo }) {
             <form action={signOut}>
               <DropdownMenuItem asChild>
                 <button type="submit" className="w-full">
-                  <LogOut aria-hidden />
+                  <LogOut className="rtl:rotate-180" aria-hidden />
                   {t("signOut")}
                 </button>
               </DropdownMenuItem>

@@ -43,6 +43,7 @@ export function ListToolbar({
   resultCount?: number;
 }) {
   const t = useTranslations("list");
+  const rtl = useLocale() === "ar";
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -80,7 +81,8 @@ export function ListToolbar({
           onChange={(e) => setQ(e.target.value)}
           placeholder={searchLabel ?? t("search")}
           aria-label={searchLabel ?? t("search")}
-          className="bg-card ps-8"
+          // dir="auto" flips the input's own start side, so the icon gap follows the page instead.
+          className={cn("bg-card", rtl ? "pr-8" : "pl-8")}
         />
       </div>
       {filters.map((f) => {

@@ -14,6 +14,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EnrollmentTable } from "@/features/enrollments/enrollment-table";
 import { GroupForm } from "@/features/groups/group-form";
+import { StudentForm } from "@/features/students/student-form";
 import { AttentionGroup } from "@/features/dashboard/attention-list";
 import { AssessmentTable } from "@/features/assessments/assessment-table";
 import { LevelDistribution } from "@/components/data/level-distribution";
@@ -158,6 +159,9 @@ export default async function DesignPreview() {
             <div className="flex flex-wrap gap-2"><Button>{t("actions.save")}</Button><Button variant="outline">{t("actions.cancel")}</Button><Button variant="ghost">{t("actions.edit")}</Button></div>
           </section>
           <EmptyState title={t("groups.empty")} description={t("groups.emptyBody")} />
+          <section className="max-w-4xl" id="student-form">
+            <StudentForm />
+          </section>
           <section className="max-w-3xl">
             <GroupForm group={{ id: null, code: "", name: "", category_id: null, cefr_level: null, objectives: null, status: "forming", created_on: null, notes: null }} categoryOptions={[{ value: "c", label: "Conversation" }]} />
           </section>

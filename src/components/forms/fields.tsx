@@ -70,7 +70,7 @@ export function TextField<T extends FieldValues>({
       <Input
         id={id}
         type={type}
-        dir={dir ?? (type === "email" || type === "tel" || type === "url" ? "ltr" : "auto")}
+        dir={dir ?? (type === "email" || type === "tel" || type === "url" ? "ltr" : type === "number" || type === "date" ? undefined : "auto")}
         autoComplete={autoComplete}
         inputMode={inputMode}
         placeholder={placeholder}

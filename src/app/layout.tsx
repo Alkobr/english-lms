@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Markazi_Text, Public_Sans, Vazirmatn } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { DirectionProvider } from "@/components/layout/direction-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { directionOf, isLocale, defaultLocale } from "@/i18n/config";
 import "./globals.css";
@@ -27,8 +28,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={locale} dir={directionOf(locale)} className={`${vazir.variable} ${publicSans.variable} ${markazi.variable}`}>
       <body className="min-h-svh">
         <NextIntlClientProvider>
-          {children}
-          <Toaster position={locale === "ar" ? "bottom-left" : "bottom-right"} />
+          <DirectionProvider dir={directionOf(locale)}>
+            {children}
+            <Toaster dir={directionOf(locale)} position={locale === "ar" ? "bottom-left" : "bottom-right"} />
+          </DirectionProvider>
         </NextIntlClientProvider>
       </body>
     </html>
