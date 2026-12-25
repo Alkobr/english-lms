@@ -14,7 +14,7 @@ import {
 } from "@/lib/schedule";
 import { sessionFormSchema, scheduleSchema, attendanceSchema, rescheduleSchema } from "@/features/sessions/schemas";
 import { businessToday } from "@/lib/dates";
-import { isPastLocal, minStartTime } from "@/lib/schedule";
+import { isPastLocal, minStartTime, overlapAt } from "@/lib/schedule";
 
 const future = addDays(businessToday(), 3);
 
@@ -130,5 +130,20 @@ describe("no booking in the past", () => {
     expect(r.success).toBe(false);
     expect(r.error?.issues[0].message).toBe("pastDate");
     expect(scheduleSchema.safeParse({ weekday: "1", start_time: "16:30", duration_minutes: "60", effective_from: yesterday, group_id: id }).success).toBe(false);
+  });
+});
+
+describe("taken times", () => {
+  const busy = [{ start: 4 * 60, end: 5 * 60, label: "A" }, { start: 16 * 60, end: 17 * 60 + 30, label: "B" }];
+  it("blocks any start that would overlap a booked session at the chosen length", () => {
+    expect(overlapAt("04:00", 60, busy)?.label).toBe("A");
+    expect(overlapAt("04:30", 15, busy)?.label).toBe("A");
+    expect(overlapAt("03:30", 60, busy)?.label).toBe("A");
+    expect(overlapAt("15:30", 45, busy)?.label).toBe("B");
+  });
+  it("allows back-to-back sessions", () => {
+    expect(overlapAt("03:00", 60, busy)).toBeUndefined();
+    expect(overlapAt("05:00", 60, busy)).toBeUndefined();
+    expect(overlapAt("17:30", 30, busy)).toBeUndefined();
   });
 });

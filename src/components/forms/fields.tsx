@@ -301,7 +301,13 @@ export function TimeField<T extends FieldValues>({
   className,
   control,
   minTime,
-}: BaseProps<T> & { control: Control<T>; minTime?: string }) {
+  takenBy,
+}: BaseProps<T> & {
+  control: Control<T>;
+  minTime?: string;
+  /** Who already has this start time (at the chosen length), so it can't be picked. */
+  takenBy?: (time: string) => string | undefined;
+}) {
   const id = `f-${name}`;
   const tc = useTranslations("common");
   const [open, setOpen] = useState(false);
@@ -349,7 +355,9 @@ export function TimeField<T extends FieldValues>({
                       {[0, 15, 30, 45].map((m) => {
                         const t = `${pad(h)}:${pad(m)}`;
                         const selected = t === value;
-                        const disabled = Boolean(minTime && t < minTime);
+                        const past = Boolean(minTime && t < minTime);
+                        const owner = past ? undefined : takenBy?.(t);
+                        const disabled = past || Boolean(owner);
                         return (
                           <button
                             key={t}
@@ -357,12 +365,16 @@ export function TimeField<T extends FieldValues>({
                             role="option"
                             aria-selected={selected}
                             disabled={disabled}
+                            title={owner ? tc("takenBy", { who: owner }) : undefined}
+                            aria-label={owner ? `${t} · ${tc("takenBy", { who: owner })}` : undefined}
                             onClick={() => {
                               field.onChange(t);
                               setOpen(false);
                             }}
                             className={cn(
-                              "h-8 w-14 rounded-md text-sm tabular-nums transition-colors hover:bg-accent disabled:pointer-events-none disabled:opacity-30",
+                              "h-8 w-14 rounded-md text-sm tabular-nums transition-colors hover:bg-accent disabled:opacity-30",
+                              past && "disabled:pointer-events-none",
+                              owner && "cursor-not-allowed bg-danger-soft text-danger line-through decoration-1 opacity-70 hover:bg-danger-soft",
                               selected && "bg-primary text-primary-foreground hover:bg-primary",
                             )}
                           >

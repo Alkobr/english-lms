@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { useWatch } from "react-hook-form";
 import { rescheduleSession, saveAttendance, saveSessionDetails, setSessionStatus, type ConflictSummary } from "./actions";
 import { ConflictNotice } from "./conflict-notice";
+import { useBusyTimes } from "./use-busy";
 import { ATTENDANCE, rescheduleSchema, sessionDetailsSchema } from "./schemas";
 
 function useStatusAction() {
@@ -162,8 +163,9 @@ export function RescheduleDialog({
       } else setConflicts(data?.conflicts ?? []);
     },
   });
-  const watchedDate = useWatch({ control: form.control, name: "date" });
+  const [watchedDate, watchedStart, watchedDuration] = useWatch({ control: form.control, name: ["date", "start_time", "duration_minutes"] });
   const minTime = typeof watchedDate === "string" ? minStartTime(watchedDate) : undefined;
+  const busy = useBusyTimes({ date: open ? watchedDate : null, start: watchedStart, duration: watchedDuration, exclude: sessionId });
   return (
     <Dialog
       open={open}
@@ -194,9 +196,14 @@ export function RescheduleDialog({
           </DialogHeader>
           <div className="grid gap-4 sm:grid-cols-2">
             <DateField control={form.control} name="date" required minDate={businessToday()} label={t("sessions.fields.date")} error={errorOf("date")} className="sm:col-span-2" />
-            <TimeField control={form.control} name="start_time" required minTime={minTime} label={t("sessions.fields.startTime")} error={errorOf("start_time")} />
+            <TimeField control={form.control} name="start_time" required minTime={minTime} takenBy={busy.takenBy} label={t("sessions.fields.startTime")} error={errorOf("start_time")} />
             <TextField register={form.register} name="duration_minutes" type="number" inputMode="numeric" required label={t("sessions.fields.duration")} error={errorOf("duration_minutes")} />
           </div>
+          {busy.clash && (
+            <p role="alert" className="rounded-md border border-danger/25 bg-danger-soft px-3 py-2 text-sm text-danger">
+              {t("sessions.form.clash", { who: busy.clash })}
+            </p>
+          )}
           {conflicts.length > 0 && (
             <ConflictNotice
               conflicts={conflicts}

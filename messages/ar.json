@@ -147,7 +147,8 @@
     "clearDate": "مسح التاريخ",
     "pickTime": "اختر وقتًا",
     "typeToSearch": "اكتب للبحث…",
-    "noMatches": "لا توجد نتائج."
+    "noMatches": "لا توجد نتائج.",
+    "takenBy": "محجوز: {who}"
   },
   "actions": {
     "save": "حفظ",
@@ -845,7 +846,8 @@
       "notChosen": "لم يُحدَّد بعد",
       "book": "حجز الحصة",
       "individuals": "طلاب فرديون",
-      "groups": "مجموعات"
+      "groups": "مجموعات",
+      "clash": "هذا الوقت يتداخل مع {who}. اختر وقتًا آخر أو مدة أقصر."
     },
     "conflict": {
       "title": "هذا الموعد يتداخل مع {count, plural, one {حصة أخرى} other {# حصص أخرى}}",

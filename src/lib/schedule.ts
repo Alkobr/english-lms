@@ -190,3 +190,21 @@ export function isPastLocal(date: string, time: string, now: Date = new Date()):
   const local = localParts(now);
   return date < local.date || (date === local.date && time <= local.time);
 }
+
+/** A booked stretch of one day, in minutes from local midnight. */
+export type BusySpan = { start: number; end: number; label: string };
+
+const toMinutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+
+/** The first booked session that a start time of this length would overlap, if any. Touching ends are fine. */
+export function overlapAt(start: string, durationMinutes: number, busy: BusySpan[]): BusySpan | undefined {
+  if (!TIME_OF_DAY.test(start)) return undefined;
+  const s = toMinutes(start);
+  const e = s + Math.max(durationMinutes, 1);
+  return busy.find((b) => s < b.end && e > b.start);
+}
+
+/** "HH:MM" for minutes from midnight (24:00 for the end of the day). */
+export function minutesToClock(m: number): string {
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}

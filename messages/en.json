@@ -147,7 +147,8 @@
     "clearDate": "Clear date",
     "pickTime": "Pick a time",
     "typeToSearch": "Type to search…",
-    "noMatches": "No matches."
+    "noMatches": "No matches.",
+    "takenBy": "Booked: {who}"
   },
   "actions": {
     "save": "Save",
@@ -845,7 +846,8 @@
       "notChosen": "Not chosen yet",
       "book": "Book session",
       "individuals": "Individual students",
-      "groups": "Groups"
+      "groups": "Groups",
+      "clash": "This time overlaps {who}. Pick another time or a shorter length."
     },
     "conflict": {
       "title": "This overlaps {count, plural, one {another session} other {# other sessions}}",

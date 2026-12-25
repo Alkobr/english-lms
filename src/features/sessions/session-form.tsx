@@ -17,6 +17,7 @@ import { minStartTime, TIME_OF_DAY } from "@/lib/schedule";
 import { cn } from "@/lib/utils";
 import { createSession, type ConflictSummary } from "./actions";
 import { ConflictNotice } from "./conflict-notice";
+import { useBusyTimes } from "./use-busy";
 import { SESSION_TYPES, sessionFormSchema } from "./schemas";
 
 const DURATIONS = [30, 45, 60, 90, 120];
@@ -83,6 +84,7 @@ export function SessionForm({
       ? studentOptions.find((o) => o.value === studentValue)?.label
       : targetOptions.find((o) => o.value === targetValue)?.label;
   const minTime = typeof date === "string" ? minStartTime(date) : undefined;
+  const busy = useBusyTimes({ date, start, duration });
 
   const submit = (force: boolean) => {
     form.setValue("force", force);
@@ -136,8 +138,13 @@ export function SessionForm({
           <h3 id="when-heading" className="text-sm font-semibold">{t("sessions.form.when")}</h3>
           <div className="grid gap-4 sm:grid-cols-[auto_auto] sm:justify-start">
             <DateField control={form.control} name="date" required minDate={today} label={t("sessions.fields.date")} error={errorOf("date")} />
-            <TimeField control={form.control} name="start_time" required minTime={minTime} label={t("sessions.fields.startTime")} error={errorOf("start_time")} />
+            <TimeField control={form.control} name="start_time" required minTime={minTime} takenBy={busy.takenBy} label={t("sessions.fields.startTime")} error={errorOf("start_time")} />
           </div>
+          {busy.clash && (
+            <p role="alert" className="rounded-md border border-danger/25 bg-danger-soft px-3 py-2 text-sm text-danger">
+              {t("sessions.form.clash", { who: busy.clash })}
+            </p>
+          )}
           <div className="space-y-2">
             <p className="text-sm font-medium">{t("sessions.fields.duration")}</p>
             <div className="flex flex-wrap items-start gap-1.5">
