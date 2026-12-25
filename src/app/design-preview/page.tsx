@@ -194,8 +194,8 @@ export default async function DesignPreview() {
             <SessionList sessions={sampleSessions} />
             <AttendanceForm sessionId="s" disabled={false} rows={[{ id: "p1", student_id: "1", student_name: "Lina Haddad", attendance: "present", attendance_note: null }, { id: "p2", student_id: "2", student_name: "يوسف خوري", attendance: "pending", attendance_note: null }]} />
           </section>
-          <section className="max-w-4xl" id="session-form">
-            <SessionForm targetOptions={[{ value: "e:1", label: "Lina Haddad · Conversation" }]} studentOptions={[]} defaults={{ date: today }} defaultDuration={60} cancelHref="/design-preview" />
+          <section className="max-w-5xl" id="session-form">
+            <SessionForm targetOptions={[{ value: "e:1", label: "Lina Haddad", hint: "Conversation", group: "Individual" }, { value: "g:1", label: "G-A2 · Evening", group: "Groups" }]} studentOptions={[]} defaults={{ date: today }} defaultDuration={60} cancelHref="/design-preview" />
           </section>
           <section className="max-w-3xl">
             <GroupForm group={{ id: null, code: "", name: "", category_id: null, cefr_level: null, objectives: null, status: "forming", created_on: null, notes: null }} categoryOptions={[{ value: "c", label: "Conversation" }]} />

@@ -74,7 +74,7 @@ export function AddScheduleDialog({
             <SelectField control={form.control} name="weekday" required label={t("sessions.fields.weekday")} options={weekdays} error={errorOf("weekday")} />
             <TimeField control={form.control} name="start_time" required label={t("sessions.fields.startTime")} error={errorOf("start_time")} />
             <TextField register={form.register} name="duration_minutes" type="number" inputMode="numeric" required label={t("sessions.fields.duration")} error={errorOf("duration_minutes")} />
-            <DateField control={form.control} name="effective_from" required label={t("sessions.fields.effectiveFrom")} error={errorOf("effective_from")} />
+            <DateField control={form.control} name="effective_from" required minDate={businessToday()} label={t("sessions.fields.effectiveFrom")} error={errorOf("effective_from")} />
             <DateField control={form.control} name="effective_until" label={t("sessions.fields.effectiveUntil")} description={t("sessions.schedule.untilHint")} error={errorOf("effective_until")} />
             <TextField register={form.register} name="location" label={t("sessions.fields.location")} error={errorOf("location")} />
             <TextField register={form.register} name="meeting_url" type="url" label={t("sessions.fields.meetingUrl")} error={errorOf("meeting_url")} className="sm:col-span-2" />
@@ -136,7 +136,7 @@ export function ChangeScheduleDialog({ schedule }: { schedule: ScheduleSummary }
             <DialogDescription>{t("sessions.schedule.changeHint")}</DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 sm:grid-cols-2">
-            <DateField control={form.control} name="from" required label={t("sessions.fields.changeFrom")} error={errorOf("from")} className="sm:col-span-2" />
+            <DateField control={form.control} name="from" required minDate={businessToday()} label={t("sessions.fields.changeFrom")} error={errorOf("from")} className="sm:col-span-2" />
             <SelectField control={form.control} name="weekday" required label={t("sessions.fields.weekday")} options={weekdays} error={errorOf("weekday")} />
             <TimeField control={form.control} name="start_time" required label={t("sessions.fields.startTime")} error={errorOf("start_time")} />
             <TextField register={form.register} name="duration_minutes" type="number" inputMode="numeric" required label={t("sessions.fields.duration")} error={errorOf("duration_minutes")} />

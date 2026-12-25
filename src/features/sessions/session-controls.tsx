@@ -12,7 +12,10 @@ import { useActionForm } from "@/components/forms/use-action-form";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
+import { businessToday } from "@/lib/dates";
+import { minStartTime } from "@/lib/schedule";
 import { cn } from "@/lib/utils";
+import { useWatch } from "react-hook-form";
 import { rescheduleSession, saveAttendance, saveSessionDetails, setSessionStatus, type ConflictSummary } from "./actions";
 import { ConflictNotice } from "./conflict-notice";
 import { ATTENDANCE, rescheduleSchema, sessionDetailsSchema } from "./schemas";
@@ -148,7 +151,7 @@ export function RescheduleDialog({
   const [conflicts, setConflicts] = useState<ConflictSummary[]>([]);
   const { form, onSubmit, pending, errorOf } = useActionForm({
     schema: rescheduleSchema,
-    defaultValues: { session_id: sessionId, date, start_time: startTime, duration_minutes: duration, force: false },
+    defaultValues: { session_id: sessionId, date: date < businessToday() ? businessToday() : date, start_time: startTime, duration_minutes: duration, force: false },
     action: rescheduleSession,
     onSuccess: (data) => {
       if (data?.moved) {
@@ -159,6 +162,8 @@ export function RescheduleDialog({
       } else setConflicts(data?.conflicts ?? []);
     },
   });
+  const watchedDate = useWatch({ control: form.control, name: "date" });
+  const minTime = typeof watchedDate === "string" ? minStartTime(watchedDate) : undefined;
   return (
     <Dialog
       open={open}
@@ -188,8 +193,8 @@ export function RescheduleDialog({
             <DialogDescription>{t("sessions.actions.rescheduleBody")}</DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 sm:grid-cols-2">
-            <DateField control={form.control} name="date" required label={t("sessions.fields.date")} error={errorOf("date")} className="sm:col-span-2" />
-            <TimeField control={form.control} name="start_time" required label={t("sessions.fields.startTime")} error={errorOf("start_time")} />
+            <DateField control={form.control} name="date" required minDate={businessToday()} label={t("sessions.fields.date")} error={errorOf("date")} className="sm:col-span-2" />
+            <TimeField control={form.control} name="start_time" required minTime={minTime} label={t("sessions.fields.startTime")} error={errorOf("start_time")} />
             <TextField register={form.register} name="duration_minutes" type="number" inputMode="numeric" required label={t("sessions.fields.duration")} error={errorOf("duration_minutes")} />
           </div>
           {conflicts.length > 0 && (

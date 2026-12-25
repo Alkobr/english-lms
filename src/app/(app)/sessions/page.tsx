@@ -36,7 +36,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: Sea
   const href = (v: CalendarView, d: string) => `/sessions?view=${v}&date=${d}`;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <PageHeader
         title={t("pages.sessions.title")}
         description={t("pages.sessions.description")}
@@ -50,24 +50,29 @@ export default async function SessionsPage({ searchParams }: { searchParams: Sea
         }
       />
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border bg-card p-2.5">
         <div className="flex items-center gap-1">
-          <Button variant="outline" size="icon" className="size-8" asChild>
+          <Button variant="ghost" size="icon" className="size-8" asChild>
             <Link href={href(view, stepAnchor(view, anchor, -1))} aria-label={t("sessions.calendar.previous")}>
               <ChevronLeft className="rtl:rotate-180" aria-hidden />
+            </Link>
+          </Button>
+          <Button variant="ghost" size="icon" className="size-8" asChild>
+            <Link href={href(view, stepAnchor(view, anchor, 1))} aria-label={t("sessions.calendar.next")}>
+              <ChevronRight className="rtl:rotate-180" aria-hidden />
             </Link>
           </Button>
           <Button variant="outline" size="sm" asChild>
             <Link href={href(view, today)}>{t("sessions.calendar.today")}</Link>
           </Button>
-          <Button variant="outline" size="icon" className="size-8" asChild>
-            <Link href={href(view, stepAnchor(view, anchor, 1))} aria-label={t("sessions.calendar.next")}>
-              <ChevronRight className="rtl:rotate-180" aria-hidden />
-            </Link>
-          </Button>
         </div>
-        <h2 className="text-[17px] font-semibold tabular-nums">{rangeLabel(view, anchor, locale)}</h2>
-        <nav aria-label={t("sessions.calendar.views")} className="ms-auto flex rounded-md border bg-card p-0.5">
+        <h2 className="text-[17px] font-semibold tabular-nums" aria-live="polite">{rangeLabel(view, anchor, locale)}</h2>
+        <ul className="hidden items-center gap-3 text-xs text-muted-foreground xl:flex" aria-label={t("sessions.calendar.legend")}>
+          <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-primary" aria-hidden />{t("enums.deliveryType.individual")}</li>
+          <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-info" aria-hidden />{t("enums.deliveryType.group")}</li>
+          <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-warning" aria-hidden />{t("enums.sessionType.assessment")}</li>
+        </ul>
+        <nav aria-label={t("sessions.calendar.views")} className="ms-auto flex rounded-md bg-muted p-0.5">
           {CALENDAR_VIEWS.map((v) => (
             <Link
               key={v}
@@ -75,7 +80,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: Sea
               aria-current={v === view ? "page" : undefined}
               className={cn(
                 "rounded-[5px] px-3 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground",
-                v === view && "bg-accent font-medium text-accent-foreground",
+                v === view && "bg-card font-medium text-foreground shadow-sm",
               )}
             >
               {t(`sessions.calendar.view.${v}`)}
@@ -84,11 +89,11 @@ export default async function SessionsPage({ searchParams }: { searchParams: Sea
         </nav>
       </div>
 
-      <ul className="flex flex-wrap gap-4 text-xs text-muted-foreground" aria-label={t("sessions.calendar.legend")}>
-        <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-primary" aria-hidden />{t("enums.deliveryType.individual")}</li>
-        <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-info" aria-hidden />{t("enums.deliveryType.group")}</li>
-        <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-warning" aria-hidden />{t("enums.sessionType.assessment")}</li>
-      </ul>
+      {view !== "list" && (
+        <p className="text-xs text-muted-foreground">
+          {visible.length === 0 ? t("sessions.emptyBody") : t("sessions.calendar.clickHint")}
+        </p>
+      )}
 
       {view === "week" && <TimeGrid days={weekDays(anchor, locale)} sessions={visible} />}
       {view === "day" && <TimeGrid days={[anchor]} sessions={visible} />}
@@ -103,9 +108,6 @@ export default async function SessionsPage({ searchParams }: { searchParams: Sea
         ) : (
           <SessionList sessions={visible} />
         ))}
-      {view !== "list" && visible.length === 0 && (
-        <p className="text-sm text-muted-foreground">{t("sessions.emptyBody")}</p>
-      )}
     </div>
   );
 }
