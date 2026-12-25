@@ -7,7 +7,10 @@ import { createClient } from "@/lib/supabase/server";
 import { runAction } from "@/server/actions/run";
 import { dbErrorKey } from "@/server/db-errors";
 import { googleBusy, runSync } from "@/server/google/sync";
-import { conflictsFor } from "@/server/queries/sessions";
+import { addDays, localParts, type BusySpan } from "@/lib/schedule";
+import { conflictsFor, sessionsInRange } from "@/server/queries/sessions";
+import { sessionWho } from "./session-meta";
+import { z } from "zod";
 import {
   attendanceSchema,
   changeScheduleSchema,
@@ -236,5 +239,29 @@ export async function saveSessionDetails(input: unknown) {
     if (error) return fail(dbErrorKey(error));
     revalidateSessions([`/sessions/${d.session_id}`]);
     return ok();
+  });
+}
+
+const busySchema = z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), exclude: z.uuid().nullable().optional() });
+
+/**
+ * Sessions already booked on a day (not cancelled), as minutes from local midnight, so the time
+ * picker can grey out taken times. Mohammed teaches alone, so any session makes the time taken.
+ */
+export async function busyOnDate(input: unknown) {
+  return runAction(busySchema, input, async ({ date, exclude }) => {
+    const rows = await sessionsInRange(addDays(date, -1), addDays(date, 1));
+    const spans: BusySpan[] = [];
+    for (const s of rows) {
+      if (!s.starts_at || !s.ends_at || s.status === "cancelled" || s.id === exclude) continue;
+      const a = localParts(s.starts_at);
+      const b = localParts(s.ends_at);
+      if (a.date > date || b.date < date) continue;
+      const start = a.date < date ? 0 : a.minutes;
+      const end = b.date > date ? 24 * 60 : b.minutes;
+      if (end > start) spans.push({ start, end, label: sessionWho(s) });
+    }
+    spans.sort((x, y) => x.start - y.start);
+    return ok({ spans });
   });
 }
