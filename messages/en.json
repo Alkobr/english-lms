@@ -190,7 +190,9 @@
     "invalid": "This value is not valid.",
     "endBeforeStart": "The end date must be after the start date.",
     "contactRequired": "Add at least a phone, an email or a social account.",
-    "codeFormat": "Use lowercase English letters, numbers and _ only."
+    "codeFormat": "Use lowercase English letters, numbers and _ only.",
+    "invalidTime": "Choose a time.",
+    "invalidUrl": "Enter a full link starting with https://"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -209,7 +211,11 @@
     "pageTitle": "This page didn't load",
     "pageBody": "Something went wrong while loading it. Your saved data is safe. Try again, or go back to the dashboard.",
     "retry": "Try again",
-    "home": "Go to dashboard"
+    "home": "Go to dashboard",
+    "groupScheduleOnGroup": "Group enrollments follow the group's weekly times. Set them on the group page.",
+    "sessionNotMovable": "Only scheduled sessions can be moved.",
+    "statusNotAllowed": "This status change isn't allowed. A session with attendance can't be cancelled, and a past cancelled session can't be restored.",
+    "attendanceCancelled": "Attendance can't be recorded for a cancelled session."
   },
   "toast": {
     "saved": "Saved.",
@@ -274,6 +280,25 @@
       "B2": "B2 Upper-Intermediate",
       "C1": "C1 Advanced",
       "C2": "C2 Proficient"
+    },
+    "sessionType": {
+      "lesson": "Lesson",
+      "makeup": "Make-up lesson",
+      "assessment": "Assessment"
+    },
+    "sessionStatus": {
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "rescheduled": "Moved",
+      "no_show": "No-show"
+    },
+    "attendance": {
+      "pending": "Not marked",
+      "present": "Present",
+      "late": "Late",
+      "absent": "Absent",
+      "excused": "Excused"
     }
   },
   "students": {
@@ -563,7 +588,6 @@
     },
     "addToGroup": "Add to group",
     "categoryMismatch": "Different course category from this group.",
-    "scheduleLater": "The group's weekly schedule is set up in Phase 4.",
     "searchPlaceholder": "Search by group name or ID"
   },
   "courses": {
@@ -728,6 +752,122 @@
         "i1": "Income, balances and attendance for any date range.",
         "i2": "Export to a spreadsheet."
       }
+    }
+  },
+  "sessions": {
+    "new": "New session",
+    "addOneOff": "Add one-off session",
+    "bookAssessment": "Book assessment",
+    "upcoming": "Upcoming sessions",
+    "recent": "Recent sessions",
+    "past": "Past sessions ({count})",
+    "noneUpcoming": "No upcoming sessions",
+    "noneUpcomingHint": "Set weekly times on an enrollment, or add a one-off session.",
+    "emptyTitle": "No sessions in these weeks",
+    "emptyBody": "Nothing is scheduled in this period. Weekly times create sessions here automatically.",
+    "backToCalendar": "Back to calendar",
+    "detailsTitle": "Place, link and notes",
+    "minutes": "{count} min",
+    "attendedOf": "{attended} of {total} attended",
+    "moved": "Moved",
+    "fromWeekly": "From the weekly times",
+    "fromWeeklyChanged": "From the weekly times, changed for this date only",
+    "previously": "Was {when}",
+    "systemReason": {
+      "schedule_changed": "The weekly time changed",
+      "not_active": "The enrollment or group is not active",
+      "after_end_date": "After the enrollment's end date"
+    },
+    "fields": {
+      "type": "Type",
+      "for": "For",
+      "student": "Student",
+      "title": "Title",
+      "date": "Date",
+      "time": "Time",
+      "startTime": "Start time",
+      "duration": "Length (minutes)",
+      "weekday": "Day",
+      "effectiveFrom": "Starts on",
+      "effectiveUntil": "Ends on",
+      "changeFrom": "New time applies from",
+      "lastDate": "Last session date",
+      "location": "Place",
+      "meetingUrl": "Online meeting link",
+      "notes": "Notes",
+      "reason": "Reason"
+    },
+    "form": {
+      "description": "A single session outside the weekly times: a make-up, an extra lesson or an assessment booking.",
+      "what": "What",
+      "whatHint": "Individual enrollments and groups that are active or starting.",
+      "pickTarget": "Choose a student or group",
+      "pickStudent": "Choose a student",
+      "noTargets": "No active individual enrollments or groups yet.",
+      "when": "When",
+      "where": "Where",
+      "timeZone": "Times are Palestine time (Asia/Hebron)."
+    },
+    "conflict": {
+      "title": "This overlaps {count, plural, one {another session} other {# other sessions}}",
+      "body": "Nothing was saved. Check the times, or save anyway if the overlap is intended.",
+      "saveAnyway": "Save anyway"
+    },
+    "actions": {
+      "complete": "Mark completed",
+      "noShow": "No-show",
+      "noShowTitle": "Mark as no-show",
+      "cancel": "Cancel session",
+      "cancelTitle": "Cancel this session?",
+      "cancelBody": "The session stays in the history as cancelled. Add a reason if it helps later.",
+      "restore": "Restore session",
+      "reopen": "Reopen",
+      "reschedule": "Move this session",
+      "rescheduleBody": "Only this session moves. The weekly time stays the same."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "hint": "Mark each student, then save. You can change it later.",
+      "cancelledHint": "This session is cancelled, so attendance is not recorded.",
+      "none": "No students are linked to this session.",
+      "note": "Note (optional)",
+      "save": "Save attendance",
+      "allPresent": "Mark everyone present"
+    },
+    "calendar": {
+      "today": "Today",
+      "previous": "Previous",
+      "next": "Next",
+      "views": "Calendar view",
+      "legend": "Colours",
+      "more": "+{count} more",
+      "view": {
+        "week": "Week",
+        "day": "Day",
+        "month": "Month",
+        "list": "List"
+      }
+    },
+    "schedule": {
+      "title": "Weekly times",
+      "description": "Sessions for the next 8 weeks are created from these times automatically.",
+      "add": "Add weekly time",
+      "addHint": "The same day and time every week.",
+      "added": "Saved. {count, plural, =0 {No new sessions yet} one {1 session created} other {# sessions created}}.",
+      "empty": "No weekly times yet.",
+      "change": "Change",
+      "changeHint": "From the date you pick, coming sessions move to the new time. Earlier sessions and ones you moved by hand stay as they are.",
+      "end": "End",
+      "endHint": "Sessions after this date are cancelled. Ones you moved by hand stay.",
+      "untilHint": "Leave empty to keep going.",
+      "since": "Since {from}",
+      "between": "{from} to {until}",
+      "ended": "Ended weekly times ({count})",
+      "enrollmentInactive": "Sessions are only created while the enrollment is active.",
+      "groupForming": "Sessions are created once the group is active.",
+      "groupClosed": "This group is closed, so no new sessions are created.",
+      "groupEnrollmentHint": "This is a group enrollment. Its sessions follow the group's weekly times.",
+      "manageFor": "Weekly times: {name}"
     }
   }
 }

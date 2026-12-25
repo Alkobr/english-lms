@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { AssessmentTable } from "@/features/assessments/assessment-table";
 import { EnrollmentTable } from "@/features/enrollments/enrollment-table";
 import { PlanTable } from "@/features/plans/plan-table";
+import { StudentSessions } from "@/features/sessions/student-sessions";
 import { setStudentArchived } from "@/features/students/actions";
 import { ContactsCard, type ContactLink } from "@/features/students/contacts-card";
 import type { Locale } from "@/i18n/config";
@@ -341,7 +342,15 @@ export default async function StudentProfilePage({
         </div>
       )}
 
-      {tab === "sessions" && <PlannedSection phase={4} module="sessions" />}
+      {tab === "sessions" && (
+        <StudentSessions
+          studentId={id}
+          archived={archived}
+          individualEnrollments={enrollments
+            .filter((e) => e.delivery_type === "individual" && !e.archived_at && (e.status === "active" || e.status === "pending"))
+            .map((e) => ({ id: e.id!, label: categoryName(e.category_id) }))}
+        />
+      )}
       {tab === "progress" && <PlannedSection phase={6} />}
       {tab === "payments" && <PlannedSection phase={5} module="payments" />}
 

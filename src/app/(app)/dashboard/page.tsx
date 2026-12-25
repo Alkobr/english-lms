@@ -177,7 +177,7 @@ export default async function DashboardPage() {
                     const start = formatSessionTime(s.startsAt, locale);
                     const end = formatSessionTime(s.endsAt, locale);
                     const who = s.groupLabel ?? s.studentName ?? s.title ?? "";
-                    const href = s.groupId ? `/courses/groups/${s.groupId}` : s.studentId ? `/students/${s.studentId}` : "/sessions";
+                    const href = `/sessions/${s.id}`;
                     return (
                       <li key={s.id} className="flex items-center gap-4 px-5 py-3.5">
                         <div className="w-28 shrink-0 tabular-nums">
