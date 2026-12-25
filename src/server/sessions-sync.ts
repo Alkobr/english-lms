@@ -1,5 +1,7 @@
 import "server-only";
+import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { runSync } from "@/server/google/sync";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
@@ -40,6 +42,9 @@ export async function refreshGeneratedSessions(owner: { enrollmentId?: string; g
     if (endsOn) await cancelFuture(supabase, owner, endsOn, "after_end_date");
   }
   await supabase.rpc("generate_sessions", {});
+  after(async () => {
+    await runSync({ pull: false });
+  });
 }
 
 async function cancelFuture(supabase: Supabase, owner: { enrollmentId?: string; groupId?: string }, after: string | null, reason: string) {

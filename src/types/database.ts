@@ -2306,6 +2306,55 @@ export type Database = {
         Returns: undefined
       }
       business_today: { Args: Record<PropertyKey, never>; Returns: string }
+      calendar_claim_jobs: {
+        Args: { p_limit?: number }
+        Returns: {
+          attempts: number
+          connection_id: string
+          created_at: string
+          id: string
+          last_error: string | null
+          next_attempt_at: string
+          operation: Database["public"]["Enums"]["calendar_job_operation"]
+          payload_hash: string | null
+          session_id: string
+          status: Database["public"]["Enums"]["calendar_job_status"]
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "calendar_sync_jobs"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      calendar_enqueue: {
+        Args: {
+          p_operation: Database["public"]["Enums"]["calendar_job_operation"]
+          p_session_id: string
+        }
+        Returns: undefined
+      }
+      calendar_enqueue_all: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      calendar_forget_refresh_token: {
+        Args: { p_connection_id: string }
+        Returns: undefined
+      }
+      calendar_read_refresh_token: {
+        Args: { p_connection_id: string }
+        Returns: string
+      }
+      calendar_release_stuck_jobs: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      calendar_store_refresh_token: {
+        Args: { p_connection_id: string; p_token: string }
+        Returns: undefined
+      }
       cancel_schedule_sessions_from: {
         Args: { p_from: string; p_schedule_id: string }
         Returns: number

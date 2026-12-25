@@ -215,7 +215,9 @@
     "groupScheduleOnGroup": "تسجيلات المجموعات تتبع مواعيد المجموعة. حدّدها في صفحة المجموعة.",
     "sessionNotMovable": "يمكن نقل الحصص المجدولة فقط.",
     "statusNotAllowed": "هذا التغيير غير مسموح. لا يمكن إلغاء حصة سُجّل فيها حضور، ولا استعادة حصة ملغاة مضى وقتها.",
-    "attendanceCancelled": "لا يمكن تسجيل الحضور لحصة ملغاة."
+    "attendanceCancelled": "لا يمكن تسجيل الحضور لحصة ملغاة.",
+    "calendarNotConfigured": "لم يُجهَّز تقويم Google على هذا الجهاز بعد.",
+    "calendarSyncFailed": "تعذّر الوصول إلى تقويم Google. تغييراتك محفوظة وستُرسل لاحقًا."
   },
   "toast": {
     "saved": "تم الحفظ.",
@@ -776,7 +778,8 @@
     "systemReason": {
       "schedule_changed": "تغيّر الموعد الأسبوعي",
       "not_active": "التسجيل أو المجموعة غير نشطة",
-      "after_end_date": "بعد تاريخ انتهاء التسجيل"
+      "after_end_date": "بعد تاريخ انتهاء التسجيل",
+      "deleted_in_google": "حُذفت من تقويم Google"
     },
     "fields": {
       "type": "النوع",
@@ -811,7 +814,8 @@
     "conflict": {
       "title": "هذا الموعد يتداخل مع {count, plural, one {حصة أخرى} other {# حصص أخرى}}",
       "body": "لم يُحفظ شيء. راجع الأوقات، أو احفظ على أي حال إذا كان التداخل مقصودًا.",
-      "saveAnyway": "احفظ على أي حال"
+      "saveAnyway": "احفظ على أي حال",
+      "busyInGoogle": "مشغول في تقويم Google"
     },
     "actions": {
       "complete": "تمت الحصة",
@@ -868,6 +872,69 @@
       "groupClosed": "هذه المجموعة مغلقة، لذلك لا تُنشأ حصص جديدة.",
       "groupEnrollmentHint": "هذا تسجيل في مجموعة. حصصه تتبع المواعيد الأسبوعية للمجموعة.",
       "manageFor": "المواعيد الأسبوعية: {name}"
+    }
+  },
+  "calendarSync": {
+    "title": "تقويم Google",
+    "description": "تظهر الحصص في تقويم منفصل اسمه \"Classes\". التغييرات تُنقل في الاتجاهين.",
+    "connect": "ربط تقويم Google",
+    "reconnect": "الربط من جديد",
+    "disconnect": "إلغاء الربط",
+    "disconnectTitle": "إلغاء ربط تقويم Google؟",
+    "disconnectBody": "يتوقف التطبيق عن تحديث تقويم Classes. تبقى الأحداث الموجودة حتى تحذف التقويم من Google. الحصص في التطبيق لا تتغير.",
+    "disconnected": "تم إلغاء الربط.",
+    "explain": {
+      "i1": "ينشئ التطبيق تقويمًا اسمه \"Classes\" في حسابك على Google ولا يلمس غيره.",
+      "i2": "يرى أوقات انشغالك في تقويمك الرئيسي (وليس تفاصيل الأحداث) ليحذّرك من التداخل.",
+      "i3": "لا تُرسل أي دعوات، ولا تُشارك أرقام هواتف أو ملاحظات."
+    },
+    "notConfigured": "يحتاج تقويم Google إلى هذه الإعدادات في ملف .env.local على الجهاز الذي يشغّل التطبيق، ثم إعادة تشغيل التطبيق.",
+    "needsReauth": "توقف Google عن قبول صلاحية التطبيق. اضغط \"الربط من جديد\" لتسجيل الدخول إلى Google مرة أخرى.",
+    "account": "حساب Google",
+    "calendar": "التقويم",
+    "calendarName": "Classes",
+    "lastSync": "آخر فحص",
+    "waiting": "تغييرات بانتظار الإرسال",
+    "never": "ليس بعد",
+    "liveUpdates": "يُبلغ Google التطبيقَ بالتغييرات فور حدوثها.",
+    "pollingOnly": "أثناء فتح التطبيق يفحص Google كل 5 دقائق. استخدم \"مزامنة الآن\" للفحص فورًا.",
+    "syncNow": "مزامنة الآن",
+    "syncing": "جارٍ المزامنة…",
+    "synced": "تم. أُرسل {sent} إلى Google، وقُرئ {changes} من Google.",
+    "retry": "إعادة المحاولة",
+    "retried": "تجري إعادة المحاولة.",
+    "failedTitle": "لم تُرسل ({count})",
+    "jobStatus": {
+      "failed": "ستُعاد المحاولة",
+      "dead": "متوقفة"
+    },
+    "conflictsTitle": "للمراجعة ({count})",
+    "conflictKind": {
+      "both_changed": "تغيّرت في التطبيق وفي Google معًا. احتُفظ بنسخة التطبيق.",
+      "deleted_completed_session": "حُذفت في Google، لكن الحصة فيها حضور مسجّل، لذلك أبقاها التطبيق.",
+      "unlinked_event": "حدث أُضيف مباشرة إلى تقويم Classes. التطبيق لا يديره.",
+      "locked_session_changed": "نُقلت في Google بعد اكتمال الحصة. أبقى التطبيق وقتها."
+    },
+    "googleHad": "كان في Google {when}",
+    "useGoogleTime": "استخدام وقت Google",
+    "keepApp": "إبقاء نسخة التطبيق",
+    "resolved": "تم.",
+    "unknownSession": "حصة",
+    "state": {
+      "synced": "متزامنة",
+      "pending": "بانتظار الإرسال",
+      "error": "لم تُرسل",
+      "conflict": "للمراجعة",
+      "unlinked": "ليست في Google"
+    },
+    "result": {
+      "connected": "تم الربط. تُضاف حصصك الآن إلى تقويم Classes.",
+      "denied": "لم يُسمح بالوصول إلى Google.",
+      "invalidState": "انتهت صلاحية رابط الدخول. حاول مرة أخرى.",
+      "missingScopes": "اسمح بكل صلاحيات التقويم المطلوبة، ثم حاول مرة أخرى.",
+      "noRefreshToken": "لم يمنح Google صلاحية دائمة. احذف التطبيق من صلاحيات الجهات الخارجية في حسابك على Google، ثم اربط من جديد.",
+      "failed": "فشل الربط. تحقّق من إعدادات Google وحاول مرة أخرى.",
+      "notConfigured": "لم يُجهَّز تقويم Google على هذا الجهاز بعد."
     }
   }
 }
