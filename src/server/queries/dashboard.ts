@@ -105,8 +105,8 @@ async function overviewData(supabase: Client) {
     supabase.from("group_list").select("id", { count: "exact" }).eq("status", "active").is("archived_at", null).limit(0),
     supabase.from("student_list").select("current_level").is("archived_at", null).limit(5000),
     supabase
-      .from("sessions")
-      .select("id, starts_at, ends_at, session_type, title, student_id, group_id, students(full_name), groups(code, name, cefr_level)", { count: "exact" })
+      .from("session_list")
+      .select("id, starts_at, ends_at, session_type, title, student_id, student_name, group_id, group_code, group_name, group_level", { count: "exact" })
       .eq("status", "scheduled")
       .gte("starts_at", now.toISOString())
       .lt("starts_at", weekAhead)
@@ -203,16 +203,16 @@ async function overviewData(supabase: Client) {
       paymentsDue: due.count ?? 0,
     },
     upcoming: (upcoming.data ?? []).map((s) => ({
-      id: s.id,
-      startsAt: s.starts_at,
-      endsAt: s.ends_at,
-      type: s.session_type,
+      id: s.id!,
+      startsAt: s.starts_at!,
+      endsAt: s.ends_at!,
+      type: s.session_type!,
       title: s.title,
       studentId: s.student_id,
-      studentName: s.students?.full_name ?? null,
+      studentName: s.student_name ?? null,
       groupId: s.group_id,
-      groupLabel: s.groups ? `${s.groups.code} · ${s.groups.name}` : null,
-      groupLevel: s.groups?.cefr_level ?? null,
+      groupLabel: s.group_code ? `${s.group_code} · ${s.group_name}` : null,
+      groupLevel: s.group_level ?? null,
     })),
     paymentsDue: dueRows.map((r) => ({
       key: r.billing_period_id ?? `${r.student_id}-${r.due_date}`,

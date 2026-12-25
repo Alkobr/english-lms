@@ -6,6 +6,7 @@ import { fail, ok } from "@/lib/action-result";
 import { createClient } from "@/lib/supabase/server";
 import { runAction } from "@/server/actions/run";
 import { dbErrorKey } from "@/server/db-errors";
+import { refreshGeneratedSessions } from "@/server/sessions-sync";
 import type { Database } from "@/types/database";
 import { enrollmentSchema, promotesStudent } from "./schemas";
 
@@ -16,6 +17,7 @@ function revalidate(studentId: string) {
   revalidatePath("/students");
   revalidatePath("/courses");
   revalidatePath("/learning-plans", "layout");
+  revalidatePath("/sessions", "layout");
 }
 
 export async function saveEnrollment(input: unknown) {
@@ -30,6 +32,7 @@ export async function saveEnrollment(input: unknown) {
       const { data: row, error } = await supabase.from("enrollments").update(changes).eq("id", id).select("student_id").single();
       if (error || !row) return fail(dbErrorKey(error));
       if (promotesStudent(data.status)) await promoteStudent(row.student_id);
+      await refreshGeneratedSessions({ enrollmentId: id });
       revalidate(row.student_id);
       return ok({ id });
     }
@@ -74,6 +77,7 @@ export async function setEnrollmentArchived(id: string, archived: boolean) {
       .select("student_id")
       .single();
     if (error || !data) return fail(dbErrorKey(error));
+    await refreshGeneratedSessions({ enrollmentId: id });
     revalidate(data.student_id);
     return ok();
   });

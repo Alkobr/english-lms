@@ -2,17 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarClock, Pencil } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
 import { EmptyState } from "@/components/data/empty-state";
 import { LevelBadge, StatusBadge, statusTone, type Tone } from "@/components/data/status-badge";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
+import { SchedulePanel } from "@/features/sessions/schedule-panel";
+import { SessionList } from "@/features/sessions/session-list";
 import { AddMemberDialog, EndMembershipDialog } from "@/features/groups/membership-dialogs";
 import type { Locale } from "@/i18n/config";
 import { businessToday, formatDate } from "@/lib/dates";
 import { localizedName } from "@/lib/i18n-options";
 import { requireStaff } from "@/server/auth/session";
 import { getGroup, groupMembers, groupSuggestions } from "@/server/queries/groups";
+import { defaultSessionMinutes, sessionsAround } from "@/server/queries/sessions";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -30,9 +33,11 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
   const t = await getTranslations();
   const locale = (await getLocale()) as Locale;
   const today = businessToday();
-  const [members, suggestions] = await Promise.all([
+  const [members, suggestions, sessions, defaultDuration] = await Promise.all([
     groupMembers(id),
     g.status === "closed" ? Promise.resolve([]) : groupSuggestions({ category_id: g.category_id, cefr_level: g.cefr_level }),
+    sessionsAround({ groupId: id }),
+    defaultSessionMinutes(),
   ]);
   const current = members.filter((m) => !m.left_on || m.left_on >= today);
   const past = members.filter((m) => m.left_on && m.left_on < today);
@@ -75,10 +80,12 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
           <p className="mt-2 text-sm whitespace-pre-line" dir="auto">{g.objectives}</p>
         </section>
       )}
-      <p className="flex items-center gap-2 rounded-lg border border-dashed bg-card p-4 text-sm text-muted-foreground">
-        <CalendarClock className="size-4" aria-hidden />
-        {t("groups.scheduleLater")}
-      </p>
+      <SchedulePanel
+        groupId={g.id}
+        defaultDuration={defaultDuration}
+        canAdd={g.status !== "closed"}
+        inactiveHint={g.status === "forming" ? t("sessions.schedule.groupForming") : g.status === "closed" ? t("sessions.schedule.groupClosed") : undefined}
+      />
 
       <section className="space-y-3">
         <h2 className="text-[22px] leading-7 font-semibold">{t("groups.members")}</h2>
@@ -134,6 +141,33 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
           )}
         </section>
       )}
+
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-[22px] leading-7 font-semibold">{t("sessions.upcoming")}</h2>
+          {g.status !== "closed" && (
+            <Button variant="outline" size="sm" asChild>
+              <Link href={`/sessions/new?group=${g.id}`}>
+                <Plus aria-hidden />
+                {t("sessions.addOneOff")}
+              </Link>
+            </Button>
+          )}
+        </div>
+        {sessions.upcoming.length === 0 ? (
+          <EmptyState compact title={t("sessions.noneUpcoming")} />
+        ) : (
+          <SessionList sessions={sessions.upcoming} showWho={false} />
+        )}
+        {sessions.past.length > 0 && (
+          <details className="rounded-lg border bg-card p-4">
+            <summary className="cursor-pointer text-sm font-medium">{t("sessions.past", { count: sessions.past.length })}</summary>
+            <div className="mt-3">
+              <SessionList sessions={sessions.past} showWho={false} />
+            </div>
+          </details>
+        )}
+      </section>
 
       {past.length > 0 && (
         <section className="space-y-3">

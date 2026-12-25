@@ -85,4 +85,6 @@ const known = new Set([
   "endBeforeStart",
   "contactRequired",
   "codeFormat",
+  "invalidTime",
+  "invalidUrl",
 ]);

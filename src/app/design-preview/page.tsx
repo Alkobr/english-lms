@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Plus } from "lucide-react";
 import { EmptyState } from "@/components/data/empty-state";
 import { ListToolbar } from "@/components/data/list-toolbar";
@@ -23,6 +23,14 @@ import { StatCard, StatGrid } from "@/components/data/stat-card";
 import { Panel, PanelHeader } from "@/components/layout/panel";
 import { PlannedSection } from "@/components/layout/planned-section";
 import { CEFR_LEVELS } from "@/lib/enums";
+import { MonthGrid, TimeGrid } from "@/features/sessions/calendar-views";
+import { SessionForm } from "@/features/sessions/session-form";
+import { SessionList } from "@/features/sessions/session-list";
+import { AttendanceForm } from "@/features/sessions/session-controls";
+import type { Locale } from "@/i18n/config";
+import { businessToday } from "@/lib/dates";
+import { addDays, weekDays } from "@/lib/schedule";
+import type { SessionRow } from "@/server/queries/sessions";
 
 /**
  * Development-only design review page. It renders the real components with SAMPLE data
@@ -31,6 +39,24 @@ import { CEFR_LEVELS } from "@/lib/enums";
 export default async function DesignPreview() {
   if (process.env.NODE_ENV === "production") notFound();
   const t = await getTranslations();
+  const locale = (await getLocale()) as Locale;
+  const today = businessToday();
+  const at = (dayOffset: number, hhmm: string) => {
+    const [h, m] = hhmm.split(":").map(Number);
+    return new Date(Date.parse(`${addDays(today, dayOffset)}T00:00:00Z`) + ((h - 2) * 60 + m) * 60_000).toISOString();
+  };
+  const sample = (id: string, d: number, from: string, mins: number, extra: Partial<SessionRow>): SessionRow =>
+    ({
+      id, starts_at: at(d, from), ends_at: new Date(Date.parse(at(d, from)) + mins * 60_000).toISOString(), status: "scheduled",
+      session_type: "lesson", category_name_en: "Conversation", category_name_ar: "محادثة", participant_count: 1, attended_count: 0, ...extra,
+    }) as SessionRow;
+  const sampleSessions = [
+    sample("a", 0, "16:00", 60, { student_name: "Lina Haddad", enrollment_id: "e" }),
+    sample("b", 0, "16:30", 45, { student_name: "يوسف خوري", enrollment_id: "e" }),
+    sample("c", 1, "18:00", 90, { group_id: "g", group_code: "G-A2", group_name: "مجموعة المساء", group_level: "A2" }),
+    sample("d", 2, "12:00", 30, { session_type: "assessment", student_name: "Rami Saca", student_id: "3" }),
+    sample("e", 3, "10:00", 60, { student_name: "مريم عيسى", status: "cancelled" }),
+  ];
   const students = [
     { id: "1", name: "Lina Haddad", phone: "0599 555 101", level: "B1", status: "active", enr: 2 },
     { id: "2", name: "يوسف خوري", phone: "0598 555 102", level: "A2", status: "assessed", enr: 0 },
@@ -161,6 +187,15 @@ export default async function DesignPreview() {
           <EmptyState title={t("groups.empty")} description={t("groups.emptyBody")} />
           <section className="max-w-4xl" id="student-form">
             <StudentForm />
+          </section>
+          <section className="space-y-4" id="sessions">
+            <TimeGrid days={weekDays(today, locale)} sessions={sampleSessions} />
+            <MonthGrid anchor={today} sessions={sampleSessions} />
+            <SessionList sessions={sampleSessions} />
+            <AttendanceForm sessionId="s" disabled={false} rows={[{ id: "p1", student_id: "1", student_name: "Lina Haddad", attendance: "present", attendance_note: null }, { id: "p2", student_id: "2", student_name: "يوسف خوري", attendance: "pending", attendance_note: null }]} />
+          </section>
+          <section className="max-w-4xl" id="session-form">
+            <SessionForm targetOptions={[{ value: "e:1", label: "Lina Haddad · Conversation" }]} studentOptions={[]} defaults={{ date: today }} defaultDuration={60} cancelHref="/design-preview" />
           </section>
           <section className="max-w-3xl">
             <GroupForm group={{ id: null, code: "", name: "", category_id: null, cefr_level: null, objectives: null, status: "forming", created_on: null, notes: null }} categoryOptions={[{ value: "c", label: "Conversation" }]} />

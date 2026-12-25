@@ -119,6 +119,13 @@ export type Database = {
             foreignKeyName: "assessments_session_fk"
             columns: ["session_id"]
             isOneToOne: false
+            referencedRelation: "session_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assessments_session_fk"
+            columns: ["session_id"]
+            isOneToOne: false
             referencedRelation: "sessions"
             referencedColumns: ["id"]
           },
@@ -449,6 +456,13 @@ export type Database = {
             foreignKeyName: "calendar_event_mappings_session_id_fkey"
             columns: ["session_id"]
             isOneToOne: true
+            referencedRelation: "session_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "calendar_event_mappings_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: true
             referencedRelation: "sessions"
             referencedColumns: ["id"]
           },
@@ -507,6 +521,13 @@ export type Database = {
             foreignKeyName: "calendar_sync_jobs_session_id_fkey"
             columns: ["session_id"]
             isOneToOne: false
+            referencedRelation: "session_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "calendar_sync_jobs_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
             referencedRelation: "sessions"
             referencedColumns: ["id"]
           },
@@ -550,6 +571,13 @@ export type Database = {
             columns: ["connection_id"]
             isOneToOne: false
             referencedRelation: "google_calendar_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "calendar_sync_log_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "session_list"
             referencedColumns: ["id"]
           },
           {
@@ -1018,6 +1046,13 @@ export type Database = {
             foreignKeyName: "homework_reviewed_in_session_id_fkey"
             columns: ["reviewed_in_session_id"]
             isOneToOne: false
+            referencedRelation: "session_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "homework_reviewed_in_session_id_fkey"
+            columns: ["reviewed_in_session_id"]
+            isOneToOne: false
             referencedRelation: "sessions"
             referencedColumns: ["id"]
           },
@@ -1440,6 +1475,13 @@ export type Database = {
             columns: ["enrollment_id"]
             isOneToOne: false
             referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "session_participants_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "session_list"
             referencedColumns: ["id"]
           },
           {
@@ -2106,6 +2148,83 @@ export type Database = {
           },
         ]
       }
+      session_list: {
+        Row: {
+          attended_count: number | null
+          category_name_ar: string | null
+          category_name_en: string | null
+          ends_at: string | null
+          enrollment_id: string | null
+          group_code: string | null
+          group_id: string | null
+          group_level: Database["public"]["Enums"]["cefr_level"] | null
+          group_name: string | null
+          id: string | null
+          is_exception: boolean | null
+          location: string | null
+          meeting_url: string | null
+          notes: string | null
+          occurrence_date: string | null
+          participant_count: number | null
+          participant_student_ids: string[] | null
+          pending_count: number | null
+          previous_starts_at: string | null
+          recurring_schedule_id: string | null
+          session_type: Database["public"]["Enums"]["session_type"] | null
+          starts_at: string | null
+          status: Database["public"]["Enums"]["session_status"] | null
+          status_reason: string | null
+          student_id: string | null
+          student_name: string | null
+          time_zone: string | null
+          title: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "sessions_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sessions_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sessions_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "enrollment_list"
+            referencedColumns: ["group_id"]
+          },
+          {
+            foreignKeyName: "sessions_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "group_list"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sessions_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sessions_recurring_schedule_id_fkey"
+            columns: ["recurring_schedule_id"]
+            isOneToOne: false
+            referencedRelation: "recurring_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       student_balances: {
         Row: {
           overdue_periods: number | null
@@ -2187,6 +2306,22 @@ export type Database = {
         Returns: undefined
       }
       business_today: { Args: Record<PropertyKey, never>; Returns: string }
+      cancel_schedule_sessions_from: {
+        Args: { p_from: string; p_schedule_id: string }
+        Returns: number
+      }
+      change_schedule_from: {
+        Args: {
+          p_duration_minutes: number
+          p_from: string
+          p_location: string
+          p_meeting_url: string
+          p_schedule_id: string
+          p_start_time: string
+          p_weekday: number
+        }
+        Returns: string
+      }
       create_enrollment: {
         Args: {
           p_category_id: string
@@ -2202,6 +2337,56 @@ export type Database = {
           p_student_id: string
         }
         Returns: string
+      }
+      create_session: {
+        Args: {
+          p_date: string
+          p_duration_minutes: number
+          p_enrollment_id: string
+          p_group_id: string
+          p_location: string
+          p_meeting_url: string
+          p_notes: string
+          p_session_type: Database["public"]["Enums"]["session_type"]
+          p_start_time: string
+          p_student_id: string
+          p_title: string
+        }
+        Returns: string
+      }
+      end_schedule: {
+        Args: { p_last_date: string; p_schedule_id: string }
+        Returns: undefined
+      }
+      generate_sessions: { Args: { p_schedule_id?: string }; Returns: number }
+      local_to_instant: {
+        Args: { p_date: string; p_time: string; p_tz: string }
+        Returns: string
+      }
+      reschedule_session: {
+        Args: {
+          p_date: string
+          p_duration_minutes: number
+          p_session_id: string
+          p_start_time: string
+        }
+        Returns: undefined
+      }
+      session_conflicts: {
+        Args: { p_ends: string; p_exclude_id?: string; p_starts: string }
+        Returns: string[]
+      }
+      set_session_status: {
+        Args: {
+          p_reason: string
+          p_session_id: string
+          p_status: Database["public"]["Enums"]["session_status"]
+        }
+        Returns: undefined
+      }
+      sync_session_participants: {
+        Args: { p_session_ids?: string[] }
+        Returns: undefined
       }
     }
     Enums: {

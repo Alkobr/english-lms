@@ -152,7 +152,7 @@ export function SelectField<T extends FieldValues>({
         name={name}
         render={({ field }) => (
           <Select
-            value={field.value ? String(field.value) : allowEmpty ? NONE : ""}
+            value={field.value !== null && field.value !== undefined && field.value !== "" ? String(field.value) : allowEmpty ? NONE : ""}
             onValueChange={(v) => field.onChange(v === NONE ? null : v)}
           >
             <SelectTrigger
@@ -271,6 +271,66 @@ export function DateField<T extends FieldValues>({
                 />
               </PopoverContent>
             </Popover>
+          );
+        }}
+      />
+      {description && <FieldDescription>{description}</FieldDescription>}
+      <FieldMessage id={`${id}-error`} messageKey={error} />
+    </Field>
+  );
+}
+
+const QUARTER_HOURS = Array.from({ length: (24 - 6) * 4 }, (_, i) => {
+  const minutes = 6 * 60 + i * 15;
+  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+});
+
+/**
+ * Time of day as "HH:MM" (24-hour, Western digits), picked from quarter hours. A list instead of the
+ * browser time input, whose 12/24-hour format and direction follow the OS rather than the app.
+ */
+export function TimeField<T extends FieldValues>({
+  name,
+  label,
+  description,
+  error,
+  required,
+  className,
+  control,
+}: BaseProps<T> & { control: Control<T> }) {
+  const id = `f-${name}`;
+  return (
+    <Field className={className} data-invalid={Boolean(error) || undefined}>
+      <FieldLabel htmlFor={id}>
+        {label}
+        {required && <span aria-hidden className="text-marker">*</span>}
+      </FieldLabel>
+      <Controller
+        control={control}
+        name={name}
+        render={({ field }) => {
+          const value = typeof field.value === "string" ? field.value.slice(0, 5) : "";
+          const options = value && !QUARTER_HOURS.includes(value) ? [...QUARTER_HOURS, value].sort() : QUARTER_HOURS;
+          return (
+            <Select value={value} onValueChange={field.onChange}>
+              <SelectTrigger
+                id={id}
+                dir="ltr"
+                className="w-full tabular-nums sm:w-32"
+                aria-invalid={Boolean(error) || undefined}
+                aria-describedby={error ? `${id}-error` : undefined}
+                onBlur={field.onBlur}
+              >
+                <SelectValue placeholder="--:--" />
+              </SelectTrigger>
+              <SelectContent className="max-h-72">
+                {options.map((o) => (
+                  <SelectItem key={o} value={o} className="tabular-nums">
+                    {o}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           );
         }}
       />

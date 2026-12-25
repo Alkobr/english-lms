@@ -6,7 +6,9 @@ import { PageHeader } from "@/components/layout/page-header";
 import { setEnrollmentArchived } from "@/features/enrollments/actions";
 import { EnrollmentForm } from "@/features/enrollments/enrollment-form";
 import { enrollmentFormOptions } from "@/features/enrollments/enrollment-options";
+import { SchedulePanel } from "@/features/sessions/schedule-panel";
 import { requireStaff } from "@/server/auth/session";
+import { defaultSessionMinutes } from "@/server/queries/sessions";
 import { getEnrollment } from "@/server/queries/enrollments";
 
 export default async function EditEnrollmentPage({ params }: { params: Promise<{ id: string }> }) {
@@ -54,6 +56,20 @@ export default async function EditEnrollmentPage({ params }: { params: Promise<{
         planOptions={opts.planOptions}
         cancelHref={`/students/${e.student_id}?tab=enrollments`}
       />
+      {e.delivery_type === "individual" && !e.archived_at && (
+        <SchedulePanel
+          enrollmentId={e.id}
+          defaultDuration={e.default_duration_minutes ?? (await defaultSessionMinutes())}
+          defaultFrom={e.starts_on}
+          canAdd={e.status === "active" || e.status === "pending"}
+          inactiveHint={e.status !== "active" ? t("sessions.schedule.enrollmentInactive") : undefined}
+        />
+      )}
+      {e.delivery_type === "group" && (
+        <p className="rounded-lg border border-dashed bg-card p-4 text-sm text-muted-foreground">
+          {t("sessions.schedule.groupEnrollmentHint")}
+        </p>
+      )}
     </div>
   );
 }
