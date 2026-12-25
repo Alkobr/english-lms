@@ -4,7 +4,9 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { CategoriesSection } from "@/features/categories/categories-section";
 import { createClient } from "@/lib/supabase/server";
+import { CalendarSyncPanel } from "@/features/calendar-sync/sync-panel";
 import { requireStaff } from "@/server/auth/session";
+import { str, type SearchParams } from "@/server/queries/common";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pages.settings");
@@ -20,8 +22,9 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
-export default async function SettingsPage() {
+export default async function SettingsPage({ searchParams }: { searchParams: SearchParams }) {
   await requireStaff();
+  const calendarResult = str((await searchParams).calendar);
   const t = await getTranslations();
   const locale = await getLocale();
   const supabase = await createClient();
@@ -42,6 +45,8 @@ export default async function SettingsPage() {
       <PageHeader title={t("pages.settings.title")} description={t("pages.settings.description")} />
 
       <div className="grid gap-6 lg:grid-cols-2">
+        <CalendarSyncPanel result={calendarResult} />
+
         <section className="rounded-lg border bg-card p-5" aria-labelledby="general-heading">
           <h2 id="general-heading" className="panel-title text-[15px] leading-[22px] font-semibold">{t("settings.general")}</h2>
           {settings && (

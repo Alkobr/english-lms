@@ -33,12 +33,21 @@ export function ConflictNotice({
           const when = formatSessionTime(c.starts_at, locale);
           return (
             <li key={c.id}>
-              <Link href={`/sessions/${c.id}`} target="_blank" className="hover:underline">
-                <span className="tabular-nums">
-                  {when.day} · <span dir="ltr">{formatClock(c.starts_at, locale)}–{formatClock(c.ends_at, locale)}</span>
-                </span>{" "}
-                · <bdi>{c.label}</bdi>
-              </Link>
+              {c.busy ? (
+                <span>
+                  <span className="tabular-nums">
+                    {when.day} · <span dir="ltr">{formatClock(c.starts_at, locale)}–{formatClock(c.ends_at, locale)}</span>
+                  </span>{" "}
+                  · {t("busyInGoogle")}
+                </span>
+              ) : (
+                <Link href={`/sessions/${c.id}`} target="_blank" className="hover:underline">
+                  <span className="tabular-nums">
+                    {when.day} · <span dir="ltr">{formatClock(c.starts_at, locale)}–{formatClock(c.ends_at, locale)}</span>
+                  </span>{" "}
+                  · <bdi>{c.label}</bdi>
+                </Link>
+              )}
             </li>
           );
         })}

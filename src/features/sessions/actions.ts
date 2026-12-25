@@ -1,10 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { fail, ok } from "@/lib/action-result";
 import { createClient } from "@/lib/supabase/server";
 import { runAction } from "@/server/actions/run";
 import { dbErrorKey } from "@/server/db-errors";
+import { googleBusy, runSync } from "@/server/google/sync";
 import { conflictsFor } from "@/server/queries/sessions";
 import {
   attendanceSchema,
@@ -18,9 +20,13 @@ import {
   statusSchema,
 } from "./schemas";
 
-export type ConflictSummary = { id: string; starts_at: string; ends_at: string; label: string };
+export type ConflictSummary = { id: string; starts_at: string; ends_at: string; label: string; busy: boolean };
 
 function revalidateSessions(extra: string[] = []) {
+  // Send the change to Google after the reply, so saving never waits for Google.
+  after(async () => {
+    await runSync({ pull: false });
+  });
   revalidatePath("/sessions", "layout");
   revalidatePath("/dashboard");
   revalidatePath("/students", "layout");
@@ -40,14 +46,16 @@ async function instant(supabase: Supabase, date: string, time: string, tz?: stri
   return data as string;
 }
 
-async function conflictSummaries(start: string, end: string, excludeId?: string): Promise<ConflictSummary[]> {
-  const rows = await conflictsFor(start, end, excludeId);
-  return rows.map((r) => ({
+async function conflictSummaries(start: string, end: string, excludeId?: string, busyLabel = "Google Calendar"): Promise<ConflictSummary[]> {
+  const [rows, busy] = await Promise.all([conflictsFor(start, end, excludeId), googleBusy(start, end)]);
+  const fromGoogle = busy.map((b, i) => ({ id: `busy-${i}`, starts_at: b.start, ends_at: b.end, label: busyLabel, busy: true }));
+  return [...rows.map((r) => ({
     id: r.id!,
     starts_at: r.starts_at!,
     ends_at: r.ends_at!,
     label: r.group_code ? `${r.group_code} · ${r.group_name ?? ""}` : (r.student_name ?? ""),
-  }));
+    busy: false,
+  })), ...fromGoogle];
 }
 
 // ---------------------------------------------------------------------------

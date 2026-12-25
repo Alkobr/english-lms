@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowLeft, MapPin, Repeat, Video } from "lucide-react";
 import { LevelBadge, StatusBadge } from "@/components/data/status-badge";
+import { SessionSyncStatus } from "@/features/calendar-sync/session-sync-status";
 import { AttendanceForm, DetailsDialog, RescheduleDialog, StatusControls } from "@/features/sessions/session-controls";
 import { sessionCategory, sessionStatusTone, sessionWho } from "@/features/sessions/session-meta";
 import type { Locale } from "@/i18n/config";
@@ -60,6 +61,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
             <span>{t(`enums.sessionType.${s.session_type ?? "lesson"}`)}</span>
             {s.session_type !== "assessment" && <span dir="auto">{sessionCategory(s, locale)}</span>}
             {s.group_level && <LevelBadge level={s.group_level} />}
+            <SessionSyncStatus sessionId={s.id!} cancelled={status === "cancelled"} />
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">

@@ -215,7 +215,9 @@
     "groupScheduleOnGroup": "Group enrollments follow the group's weekly times. Set them on the group page.",
     "sessionNotMovable": "Only scheduled sessions can be moved.",
     "statusNotAllowed": "This status change isn't allowed. A session with attendance can't be cancelled, and a past cancelled session can't be restored.",
-    "attendanceCancelled": "Attendance can't be recorded for a cancelled session."
+    "attendanceCancelled": "Attendance can't be recorded for a cancelled session.",
+    "calendarNotConfigured": "Google Calendar isn't set up on this computer yet.",
+    "calendarSyncFailed": "Couldn't reach Google Calendar. Your changes are saved and will be sent later."
   },
   "toast": {
     "saved": "Saved.",
@@ -776,7 +778,8 @@
     "systemReason": {
       "schedule_changed": "The weekly time changed",
       "not_active": "The enrollment or group is not active",
-      "after_end_date": "After the enrollment's end date"
+      "after_end_date": "After the enrollment's end date",
+      "deleted_in_google": "Deleted in Google Calendar"
     },
     "fields": {
       "type": "Type",
@@ -811,7 +814,8 @@
     "conflict": {
       "title": "This overlaps {count, plural, one {another session} other {# other sessions}}",
       "body": "Nothing was saved. Check the times, or save anyway if the overlap is intended.",
-      "saveAnyway": "Save anyway"
+      "saveAnyway": "Save anyway",
+      "busyInGoogle": "Busy in your Google Calendar"
     },
     "actions": {
       "complete": "Mark completed",
@@ -868,6 +872,69 @@
       "groupClosed": "This group is closed, so no new sessions are created.",
       "groupEnrollmentHint": "This is a group enrollment. Its sessions follow the group's weekly times.",
       "manageFor": "Weekly times: {name}"
+    }
+  },
+  "calendarSync": {
+    "title": "Google Calendar",
+    "description": "Lessons appear in a separate \"Classes\" calendar. Changes go both ways.",
+    "connect": "Connect Google Calendar",
+    "reconnect": "Connect again",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect Google Calendar?",
+    "disconnectBody": "The app stops updating the Classes calendar. Events already there stay until you delete the calendar in Google. Sessions in the app are not changed.",
+    "disconnected": "Disconnected.",
+    "explain": {
+      "i1": "The app creates a calendar called \"Classes\" in your Google account and only touches that calendar.",
+      "i2": "It can see when you're busy in your main calendar (not what the events are), to warn about overlaps.",
+      "i3": "No invitations are sent and no phone numbers or notes are shared."
+    },
+    "notConfigured": "Google Calendar needs these settings in the .env.local file on the computer running the app. Then restart the app.",
+    "needsReauth": "Google stopped accepting the app's access. Click \"Connect again\" to sign in to Google once more.",
+    "account": "Google account",
+    "calendar": "Calendar",
+    "calendarName": "Classes",
+    "lastSync": "Last checked",
+    "waiting": "Changes waiting",
+    "never": "Not yet",
+    "liveUpdates": "Google tells the app about changes as they happen.",
+    "pollingOnly": "While the app is open it checks Google every 5 minutes. Use \"Sync now\" to check right away.",
+    "syncNow": "Sync now",
+    "syncing": "Syncing…",
+    "synced": "Done. {sent} sent to Google, {changes} read from Google.",
+    "retry": "Try again",
+    "retried": "Trying again.",
+    "failedTitle": "Not sent ({count})",
+    "jobStatus": {
+      "failed": "Will retry",
+      "dead": "Stopped"
+    },
+    "conflictsTitle": "To review ({count})",
+    "conflictKind": {
+      "both_changed": "Changed in both the app and Google. The app's version was kept.",
+      "deleted_completed_session": "Deleted in Google, but the session has attendance, so the app kept it.",
+      "unlinked_event": "An event added directly to the Classes calendar. The app doesn't manage it.",
+      "locked_session_changed": "Moved in Google after the session was completed. The app kept its time."
+    },
+    "googleHad": "Google had {when}",
+    "useGoogleTime": "Use Google's time",
+    "keepApp": "Keep the app's version",
+    "resolved": "Done.",
+    "unknownSession": "Session",
+    "state": {
+      "synced": "In sync",
+      "pending": "Waiting to send",
+      "error": "Not sent",
+      "conflict": "To review",
+      "unlinked": "Not in Google"
+    },
+    "result": {
+      "connected": "Connected. Your sessions are being added to the Classes calendar.",
+      "denied": "Google access was not allowed.",
+      "invalidState": "The sign-in link expired. Please try again.",
+      "missingScopes": "Please allow all the requested calendar access, then try again.",
+      "noRefreshToken": "Google didn't give lasting access. Remove the app under your Google Account's third-party access, then connect again.",
+      "failed": "Connecting failed. Check the Google settings and try again.",
+      "notConfigured": "Google Calendar isn't set up on this computer yet."
     }
   }
 }

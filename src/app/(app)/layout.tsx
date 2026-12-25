@@ -3,7 +3,9 @@ import { getTranslations } from "next-intl/server";
 import { AppHeader } from "@/components/layout/app-header";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { SyncHeartbeat } from "@/features/calendar-sync/sync-heartbeat";
 import { requireStaff } from "@/server/auth/session";
+import { calendarConfigured } from "@/server/google/sync";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const staff = await requireStaff();
@@ -18,6 +20,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       >
         {t("skipToContent")}
       </a>
+      {calendarConfigured() && <SyncHeartbeat />}
       <AppSidebar account={{ name: staff.fullName, email: staff.email, role: staff.role }} />
       <SidebarInset>
         <AppHeader />
